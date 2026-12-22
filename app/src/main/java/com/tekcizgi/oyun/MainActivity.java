@@ -86,10 +86,6 @@ public class MainActivity extends AppCompatActivity {
                 window.setAttributes(params);
             }
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            Window window = getWindow();
-            window.getAttributes().setFrameRateCategory(WindowManager.LayoutParams.FRAME_RATE_CATEGORY_HIGH);
-        }
     }
 
     @Override
