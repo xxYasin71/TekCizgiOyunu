@@ -346,11 +346,11 @@
   function getDiffInfo(lvl) {
     if (lvl <= 2) return { key: 'd0', cls: '' };
     if (lvl <= 5) return { key: 'd1', cls: '' };
-    if (lvl <= 10) return { key: 'd2', cls: '' };
-    if (lvl <= 18) return { key: 'd3', cls: '' };
-    if (lvl <= 30) return { key: 'd4', cls: 'nightmare' };
-    if (lvl <= 50) return { key: 'd5', cls: 'nightmare' };
-    if (lvl <= 80) return { key: 'd6', cls: 'nightmare' };
+    if (lvl <= 15) return { key: 'd2', cls: '' };
+    if (lvl <= 40) return { key: 'd3', cls: '' };
+    if (lvl <= 100) return { key: 'd4', cls: 'nightmare' };
+    if (lvl <= 300) return { key: 'd5', cls: 'nightmare' };
+    if (lvl <= 1000) return { key: 'd6', cls: 'nightmare' };
     return { key: 'd7', cls: 'god' };
   }
 
@@ -875,23 +875,24 @@
     const seed = (seedOverride !== null ? seedOverride : LEVEL_SEEDS[(lvl - 1) % LEVEL_SEEDS.length]) >>> 0;
     const rng = mulberry32(seed);
 
-    let cols, rows, density;
-    if (lvl === 1) { cols = 4; rows = 4; density = 0.50; }
-    else if (lvl === 2) { cols = 5; rows = 4; density = 0.55; }
-    else if (lvl <= 5) { cols = 5 + (lvl % 2); rows = 5 + (lvl % 2); density = 0.48 + (lvl - 3) * 0.055; }
-    else if (lvl <= 12) { cols = 6; rows = 8; density = 0.48 + (lvl - 6) * 0.045; }
-    else if (lvl <= 25) { cols = 8; rows = 10; density = 0.52 + (lvl - 13) * 0.025; }
-    else if (lvl <= 50) { cols = 9; rows = 12; density = 0.58 + (lvl - 26) * 0.012; }
-    else {
-      cols = 10 + (lvl % 3);
-      rows = 13 + (lvl % 4);
-      density = Math.min(0.91, 0.66 + Math.min(1, (lvl - 51) / 1800) * 0.25);
-    }
+    // Difficulty grows in deliberate stages: board size, route length and
+    // route complexity all increase instead of merely changing the seed.
+    let rows, cols, density;
+    if (lvl === 1) { rows = 4; cols = 4; density = 0.50; }
+    else if (lvl <= 5) { rows = 5 + (lvl % 2); cols = 5; density = 0.48 + (lvl - 2) * 0.045; }
+    else if (lvl <= 15) { rows = 7 + (lvl % 3); cols = 6 + (lvl % 2); density = 0.52 + (lvl - 6) * 0.022; }
+    else if (lvl <= 40) { rows = 9 + (lvl % 2); cols = 7 + (lvl % 3); density = 0.58 + (lvl - 16) * 0.009; }
+    else if (lvl <= 100) { rows = 10 + (lvl % 3); cols = 8 + (lvl % 3); density = 0.66 + (lvl - 41) * 0.0025; }
+    else if (lvl <= 300) { rows = 11 + (lvl % 3); cols = 9 + (lvl % 3); density = 0.70 + Math.min(0.10, (lvl - 101) * 0.0005); }
+    else if (lvl <= 1000) { rows = 12 + (lvl % 3); cols = 10 + (lvl % 3); density = 0.76 + Math.min(0.10, (lvl - 301) * 0.00014); }
+    else if (lvl <= 2500) { rows = 13 + (lvl % 3); cols = 10 + (lvl % 3); density = 0.82 + Math.min(0.06, (lvl - 1001) * 0.00004); }
+    else { rows = 14 + (lvl % 3); cols = 11 + (lvl % 2); density = 0.87 + Math.min(0.055, (lvl - 2501) * 0.000025); }
 
     const totalCells = rows * cols;
-    const variation = 0.035 + rng() * 0.035;
-    const targetLen = Math.max(6, Math.min(totalCells,
-      Math.round(totalCells * Math.min(0.94, density + variation))));
+    const tier = lvl <= 5 ? 0 : lvl <= 15 ? 1 : lvl <= 40 ? 2 : lvl <= 100 ? 3 : lvl <= 300 ? 4 : lvl <= 1000 ? 5 : lvl <= 2500 ? 6 : 7;
+    const densityJitter = (rng() - 0.5) * (tier < 3 ? 0.08 : 0.045);
+    const targetLen = Math.max(6, Math.min(totalCells - 1,
+      Math.round(totalCells * Math.min(0.94, density + densityJitter))));
 
     const neighbors = (idx) => {
       const r = (idx / cols) | 0, c = idx % cols;
@@ -902,73 +903,99 @@
       if (c > 0) out.push(idx - 1);
       return out;
     };
+    const direction = (a, b) => {
+      const ar = (a / cols) | 0, ac = a % cols;
+      const br = (b / cols) | 0, bc = b % cols;
+      return br < ar ? 0 : bc > ac ? 1 : br > ar ? 2 : 3;
+    };
+    const routeQuality = (path) => {
+      let turns = 0, longest = 1, run = 1;
+      const dirs = [0, 0, 0, 0];
+      let minR = rows, maxR = 0, minC = cols, maxC = 0;
+      for (let i = 0; i < path.length; i++) {
+        const r = (path[i] / cols) | 0, c = path[i] % cols;
+        minR = Math.min(minR, r); maxR = Math.max(maxR, r);
+        minC = Math.min(minC, c); maxC = Math.max(maxC, c);
+        if (i > 0) {
+          const d = direction(path[i - 1], path[i]); dirs[d]++;
+          if (i > 1) {
+            if (d !== direction(path[i - 2], path[i - 1])) { turns++; run = 1; }
+            else { run++; longest = Math.max(longest, run); }
+          }
+        }
+      }
+      const span = ((maxR - minR + 1) * (maxC - minC + 1)) / totalCells;
+      const usedDirs = dirs.filter(v => v > 0).length;
+      const desiredTurns = path.length * (0.28 + tier * 0.035);
+      return 100 - Math.abs(turns - desiredTurns) * 0.8
+        - Math.max(0, longest - (4 - Math.min(2, tier * 0.2))) * 2.1
+        + span * 18 + usedDirs * 2;
+    };
 
-    let solution = null;
-    let bestPath = [];
-    const candidates = [];
-    // Warnsdorff-style randomized growth: prefer cells with fewer exits,
-    // which greatly reduces early dead ends on long paths.
-    for (let attempt = 0; attempt < 24; attempt++) {
+    let solution = null, bestScore = -Infinity;
+    // Restarted randomized self-avoiding walks create distinct silhouettes.
+    // Turn bias increases with difficulty; low-exit preference avoids dead ends.
+    const attempts = tier < 2 ? 36 : 64;
+    const turnBias = 0.04 + tier * 0.035;
+    for (let attempt = 0; attempt < attempts; attempt++) {
       const startIdx = Math.floor(rng() * totalCells);
       const used = new Uint8Array(totalCells);
       const path = [startIdx];
       used[startIdx] = 1;
-
+      let previousDir = -1;
       while (path.length < targetLen) {
-        const options = neighbors(path[path.length - 1]).filter(n => !used[n]);
+        const head = path[path.length - 1];
+        const options = neighbors(head).filter(n => !used[n]);
         if (!options.length) break;
-        let chosen = options[0], bestScore = Infinity;
+        let chosen = -1, chosenScore = Infinity;
         for (let i = 0; i < options.length; i++) {
-          const n = options[i];
+          const n = options[i], d = direction(head, n);
           let exits = 0;
           const next = neighbors(n);
           for (let j = 0; j < next.length; j++) if (!used[next[j]]) exits++;
-          const score = exits + rng() * 1.8;
-          if (score < bestScore) { bestScore = score; chosen = n; }
+          // Keep enough future exits, but encourage frequent, varied turns.
+          const turnCost = previousDir >= 0 && d !== previousDir ? -turnBias : 0;
+          const edgePenalty = ((n % cols === 0 || n % cols === cols - 1) ? 0.08 : 0)
+            + (((n / cols) | 0) === 0 || ((n / cols) | 0) === rows - 1 ? 0.08 : 0);
+          const score = exits * 0.9 + turnCost + edgePenalty + rng() * 1.35;
+          if (score < chosenScore) { chosenScore = score; chosen = n; }
         }
         used[chosen] = 1;
         path.push(chosen);
+        previousDir = direction(head, chosen);
       }
-
-      if (path.length > bestPath.length) bestPath = path;
-      if (path.length === targetLen) candidates.push(path);
+      if (path.length === targetLen) {
+        const score = routeQuality(path) + rng() * 5;
+        if (score > bestScore) { bestScore = score; solution = path.slice(); }
+      }
     }
 
-    if (candidates.length) solution = candidates[Math.floor(rng() * candidates.length)];
-
-    // A deterministic adjacent-cell fallback is kept as a safety net.
+    // Guaranteed valid fallback: a serpentine Hamiltonian route with a
+    // randomized orientation and offset. It is used only if all restarts fail.
     if (!solution) {
-      const fullPath = [];
-      const reverseRows = rng() < 0.5;
-      const reverseCols = rng() < 0.5;
+      const full = [];
+      const flipRows = rng() < 0.5, flipCols = rng() < 0.5;
       for (let rr = 0; rr < rows; rr++) {
-        const r = reverseRows ? rows - 1 - rr : rr;
-        const reverse = ((rr % 2) === 1) !== reverseCols;
+        const r = flipRows ? rows - 1 - rr : rr;
+        const reverse = ((rr % 2) === 1) !== flipCols;
         for (let cc = 0; cc < cols; cc++) {
           const c = reverse ? cols - 1 - cc : cc;
-          fullPath.push(r * cols + c);
+          full.push(r * cols + c);
         }
       }
-      const maxStart = Math.max(0, fullPath.length - targetLen);
+      const maxStart = Math.max(0, full.length - targetLen);
       const offset = Math.floor(rng() * (maxStart + 1));
-      solution = fullPath.slice(offset, offset + targetLen);
+      solution = full.slice(offset, offset + targetLen);
     }
 
-    // Validate the generated route before exposing the level to gameplay.
+    // Final invariant check: no repeats and only orthogonal adjacent moves.
     const seen = new Uint8Array(totalCells);
     for (let i = 0; i < solution.length; i++) {
       const idx = solution[i];
       if (idx < 0 || idx >= totalCells || seen[idx] ||
-          (i > 0 && Math.abs((idx / cols | 0) - (solution[i - 1] / cols | 0)) +
+          (i > 0 && Math.abs(((idx / cols) | 0) - ((solution[i - 1] / cols) | 0)) +
                     Math.abs((idx % cols) - (solution[i - 1] % cols)) !== 1)) {
-        // The fallback is a valid contiguous snake path, trimmed to target.
-        solution = [];
-        for (let r = 0; r < rows; r++) {
-          if (r % 2 === 0) for (let c = 0; c < cols; c++) solution.push(r * cols + c);
-          else for (let c = cols - 1; c >= 0; c--) solution.push(r * cols + c);
-        }
-        solution = solution.slice(0, targetLen);
-        break;
+        throw new Error('Invalid generated route at level ' + lvl);
       }
       seen[idx] = 1;
     }
@@ -981,15 +1008,12 @@
     const animVel = new Float32Array(totalCells);
     const animActive = new Uint8Array(totalCells);
     for (let i = 0; i < solution.length; i++) {
-      const idx = solution[i];
-      gridMask[idx] = 1;
-      solIndex[idx] = i;
+      gridMask[solution[i]] = 1;
+      solIndex[solution[i]] = i;
     }
 
     const hasVignette = (lvl >= 7 && lvl % 4 === 2) || (lvl >= 25 && lvl % 3 === 0);
     const hasTimer = (lvl >= 10 && lvl % 4 === 0) || seedOverride !== null;
-    // Portals are disabled for these path-only boards: ordinary adjacency
-    // must always be enough to complete the level.
     const hasPortal = false;
     const hasLock = lvl >= 5 && lvl % 2 === 1;
     const timeLimit = hasTimer ? Math.max(60, Math.round(solution.length * 2.2)) : 0;
@@ -999,7 +1023,8 @@
     const toCellIdx = (i) => i >= 0 ? solution[i] : -1;
 
     return {
-      level: lvl, rows, cols, solution: solution.map(idx => ({ r: (idx / cols) | 0, c: idx % cols })),
+      level: lvl, rows, cols,
+      solution: solution.map(idx => ({ r: (idx / cols) | 0, c: idx % cols })),
       gridMask, solIndex, cellX, cellY, animScale, animVel, animActive,
       start: { r: (solution[0] / cols) | 0, c: solution[0] % cols },
       bonusCell: toCellIdx(bonusIdx), keyCell: toCellIdx(keyIdx), lockCell: toCellIdx(lockIdx),
