@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-        enableHighRefreshRate();
+        applyDisplayMode(false);
 
         webView = new WebView(this);
         setContentView(webView);
@@ -48,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.addJavascriptInterface(new HapticBridge(), "AndroidHaptic");
+        webView.addJavascriptInterface(new DisplayBridge(), "AndroidDisplay");
 
         webView.loadUrl("file:///android_asset/index.html");
     }
@@ -67,25 +68,34 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void enableHighRefreshRate() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+    private class DisplayBridge {
+        @JavascriptInterface
+        public void setLowPower(boolean lowPower) {
+            runOnUiThread(() -> applyDisplayMode(lowPower));
+        }
+    }
+
+    private void applyDisplayMode(boolean lowPower) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+        try {
             Window window = getWindow();
             Display display = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                    ? getDisplay()
-                    : window.getWindowManager().getDefaultDisplay();
-            if (display != null) {
-                Display.Mode[] modes = display.getSupportedModes();
-                Display.Mode bestMode = display.getMode();
-                for (Display.Mode mode : modes) {
-                    if (mode.getRefreshRate() > bestMode.getRefreshRate()) {
-                        bestMode = mode;
-                    }
+                    ? getDisplay() : window.getWindowManager().getDefaultDisplay();
+            if (display == null) return;
+            Display.Mode[] modes = display.getSupportedModes();
+            if (modes == null || modes.length == 0) return;
+            Display.Mode selected = modes[0];
+            for (Display.Mode mode : modes) {
+                if (lowPower) {
+                    if (Math.abs(mode.getRefreshRate() - 60f) < Math.abs(selected.getRefreshRate() - 60f)) selected = mode;
+                } else if (mode.getRefreshRate() > selected.getRefreshRate()) {
+                    selected = mode;
                 }
-                WindowManager.LayoutParams params = window.getAttributes();
-                params.preferredDisplayModeId = bestMode.getModeId();
-                window.setAttributes(params);
             }
-        }
+            WindowManager.LayoutParams params = window.getAttributes();
+            params.preferredDisplayModeId = selected.getModeId();
+            window.setAttributes(params);
+        } catch (Exception ignored) { }
     }
 
     @Override
