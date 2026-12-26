@@ -3,7 +3,7 @@
 Android WebView tabanlı, Türkçe arayüzlü tek çizgi mantık oyunu.
 
 ## v8 içerik güncellemesi
-- 5.000 deterministik, birbirinden farklı seviye rotası; 18–70 aktif karo.
+- 5.000 deterministik, birbirinden farklı seviye rotası; 10–70 aktif karo (v8.2 üreteci).
 - Rotalar yalnızca yatay/dikey komşu hücrelere ilerler, hücre tekrarı içermez ve tahtada boş alanlar bırakır.
 - Anahtar/kilit, portal, bonus karo ve karanlık görüş mekanikleri.
 - Günlük bulmaca, jeton ve ipucu ödülleri.

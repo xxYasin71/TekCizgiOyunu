@@ -1,42 +1,28 @@
-#!/usr/bin/env node
-// Deterministic verification of all 5,000 Pathoria level seeds.
-function mulberry32(a) {
-    return function() {
-      let x = a += 0x6D2B79F5;
-      x = Math.imul(x ^ (x >>> 15), x | 1);
-      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
-      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function generateWindingPath(rows, cols, target, rng) {
-    const count=rows*cols; let best=[];
-    const around=i=>{const r=Math.floor(i/cols),c=i%cols,a=[];if(r)a.push(i-cols);if(r+1<rows)a.push(i+cols);if(c)a.push(i-1);if(c+1<cols)a.push(i+1);return a;};
-    for(let attempt=0;attempt<8;attempt++){
-      const tree=Array.from({length:count},()=>[]),seen=new Uint8Array(count),root=Math.floor(rng()*count),stack=[root];seen[root]=1;
-      while(stack.length){const u=stack[stack.length-1],opts=around(u).filter(v=>!seen[v]).sort(()=>rng()-.5);if(!opts.length){stack.pop();continue;}const v=opts[0];seen[v]=1;tree[u].push(v);tree[v].push(u);stack.push(v);}
-      function farthest(start){const dist=new Int16Array(count).fill(-1),parent=new Int16Array(count).fill(-1),q=[start];dist[start]=0;let far=start;for(let h=0;h<q.length;h++){const u=q[h];if(dist[u]>dist[far])far=u;for(const v of tree[u])if(dist[v]<0){dist[v]=dist[u]+1;parent[v]=u;q.push(v);}}return {far,parent};}
-      const one=farthest(root),two=farthest(one.far),route=[];let cur=two.far;while(cur!==-1){route.push(cur);if(cur===one.far)break;cur=two.parent[cur];}route.reverse();if(route.length>best.length)best=route;
-      if(best.length>=target)break;
-    }
-    const use=Math.min(target,best.length),slack=best.length-use,offset=slack?Math.floor(rng()*(slack+1)):0,chosen=best.slice(offset,offset+use);
-    if(rng()<0.5)chosen.reverse();return chosen;
-  }
-
-const signatures=new Set(); let minTiles=Infinity,maxTiles=0,minTurnRatio=1,emptyTotal=0;
-for(let level=1;level<=5000;level++){
-  const rng=mulberry32(level*9973+1337); let rows=12,cols=12;
-  if(level===1){rows=5;cols=6;} else if(level<=5){rows=9;cols=9;} else if(level%211===0){rows=12;cols=12;} else if(level%37===0){rows=11;cols=11;}
-  const target=level===1?18:Math.min(70,30+Math.floor(Math.min(level,2500)/55)+Math.floor(rng()*11));
-  const route=generateWindingPath(rows,cols,Math.min(target,rows*cols-8),rng);
-  if(route.length<18||route.length>70) throw new Error('Invalid tile count at level '+level);
-  const signature=rows+'x'+cols+':'+route.join(',');
-  if(signatures.has(signature)) throw new Error('Duplicate route at level '+level); signatures.add(signature);
-  const used=new Set(route); if(used.size!==route.length) throw new Error('Repeated tile at level '+level);
-  for(let i=1;i<route.length;i++){const d=Math.abs(route[i]-route[i-1]);if(!(d===1||d===cols)||d===1&&Math.floor(route[i]/cols)!==Math.floor(route[i-1]/cols))throw new Error('Non-adjacent move at level '+level);}
-  let turns=0;for(let i=2;i<route.length;i++)if(route[i]-route[i-1]!==route[i-1]-route[i-2])turns++;
-  minTurnRatio=Math.min(minTurnRatio,turns/Math.max(1,route.length-2));
-  minTiles=Math.min(minTiles,route.length);maxTiles=Math.max(maxTiles,route.length);emptyTotal+=rows*cols-route.length;
+// Runs the game's own generator for all 5,000 levels.
+const s=require('fs').readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8');
+const cut=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b));
+const gen=new Function('const THEMES=[{}];'+cut('  function mulberry32','  function dateKey')+'return generateLevel;')();
+const seen=new Set();
+for(let l=1;l<=5000;l++){
+  const d=gen(l),r=d.solution.map(p=>p.r*d.cols+p.c);
+  if(new Set(r).size!==r.length)throw Error('repeat '+l);
+  d.solution.forEach((p,i)=>{const q=d.solution[i-1];if(q&&!(r[i-1]===d.portalACell&&r[i]===d.portalBCell)&&Math.abs(p.r-q.r)+Math.abs(p.c-q.c)!==1)throw Error('jump '+l);});
+  if(r[r.length-1]!==d.endCell)throw Error('end '+l);
+  if(d.lockCell>=0&&r.indexOf(d.keyCell)>=r.indexOf(d.lockCell))throw Error('key/lock '+l);
+  seen.add(d.cols+':'+r);
 }
-console.log('PASS: 5,000 unique, solvable routes');
-console.log({levels:signatures.size,minTiles,maxTiles,minTurnRatio:+minTurnRatio.toFixed(3),averageEmptyCells:+(emptyTotal/5000).toFixed(1)});
+if(seen.size!==5000)throw Error('duplicates '+(5000-seen.size));
+console.log('PASS 5000 unique solvable levels');
+for(const [a,b] of [[1,10],[11,20],[21,100]]){let e=0,t=0,m=Date.now();for(let l=a;l<=b;l++){const d=gen(l);e+=d.effort;t+=d.solution.length;}const n=b-a+1;console.log(a+'-'+b,'tiles',(t/n)|0,'effort',(e/n)|0,'ms',((Date.now()-m)/n)|0);}
+// Proof that mechanics matter.
+const N={portal:0,lock:0,ice:0},miss={lock:0,ice:0};
+for(let l=1;l<=5000;l++){
+  const d=gen(l),C=d.cols,p=d.solution.map(x=>x.r*C+x.c),set=new Set(p);
+  const adj=(a,b)=>Math.abs(a-b)===C||(Math.abs(a-b)===1&&(a/C|0)===(b/C|0));
+  const valid=q=>q.length===p.length&&new Set(q).size===q.length&&q.every(v=>set.has(v))&&q[0]===p[0]&&q.at(-1)===p.at(-1)&&q.every((v,i)=>!i||adj(q[i-1],v)||(q[i-1]===d.portalACell&&v===d.portalBCell));
+  const straight=(q,c)=>{const k=q.indexOf(c);return q[k]-q[k-1]===q[k+1]-q[k];};
+  if(d.portalACell>=0){N.portal++;const seen=new Set([p[0]]),st=[p[0]];while(st.length){const u=st.pop();for(const v of set)if(!seen.has(v)&&adj(u,v)){seen.add(v);st.push(v);}}if(seen.size===set.size)throw Error('portal useless '+l);}
+  if(d.lockCell>=0){N.lock++;const q=d.lockProof;if(!valid(q)||q.indexOf(d.keyCell)<q.indexOf(d.lockCell))throw Error('lock useless '+l);}else if(l>=6&&l%3===0)miss.lock++;
+  if(d.iceCell>=0){N.ice++;const q=d.iceProof;if(!straight(p,d.iceCell)||!valid(q)||straight(q,d.iceCell))throw Error('ice useless '+l);}else if(l>=16&&l%4===0)miss.ice++;
+}
+console.log('PASS mechanics',N,'omitted',miss);
