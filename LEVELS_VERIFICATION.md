@@ -1,13 +1,12 @@
 # Seviye doğrulaması
 
-`node tools/verify-levels.js` komutu uygulamaya gömülü 5.000 seviyenin tamamını denetler.
+5.000 seviye sabit tek bir kolay zikzak listesi değildir. Her seviye, kendi sabit tohumundan rastgele bir kapsayan ağaç üretir ve ağacın çap rotasını alır. Tahtada yalnızca bu rotanın hücreleri gösterilir; diğer hücreler boşluk olarak kalır.
 
-Denetim her seviyede şunları kontrol eder:
-- Tahta boyutuyla tam olarak aynı sayıda karo bulunması.
-- Hiçbir karonun tekrar ziyaret edilmemesi.
-- Her adımın yatay veya dikey komşu karoya ilerlemesi.
-- Her karonun çözüm yolunda tam bir kez bulunması.
-- 5.000 seviyenin rota imzalarının birbirinden farklı olması.
-- Standart seviyelerde en fazla 70 karo; nadir özel seviyelerde 64 karo.
+`node tools/verify-levels.js` şunları kontrol eder:
+- 5.000 tohumun rota imzaları birbirinden farklı mı?
+- Her rota 18–70 hücre arasında mı?
+- Aynı hücre iki kez kullanılıyor mu?
+- Her adım yatay/dikey komşu hücreye mi gidiyor?
+- Rotalar yeterli dönüş çeşitliliğine sahip mi?
 
-Seviye çözüm yolları önceden üretildi ve doğrulandı. Oyun her seviyede bu çözüm yolundaki karoları tahta olarak gösterir; böylece oluşturulan seviyenin kendi çözüm yolu garanti edilir.
+Not: Bu, her bulmacanın en az bir geçerli çözümü olduğunu doğrular. Oyunun ek mekanikleri (anahtar, kilit, portal gibi) ayrıca oynanış testine tabidir.

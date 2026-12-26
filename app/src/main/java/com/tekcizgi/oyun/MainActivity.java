@@ -100,10 +100,22 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (webView == null) {
             super.onBackPressed();
+            return;
         }
+        webView.evaluateJavascript(
+                "(!document.querySelector('.modal-bg.open') && !document.getElementById('homeScreen').classList.contains('hidden')).toString()",
+                value -> {
+                    if ("true".equals(value)) {
+                        finish();
+                    } else {
+                        webView.evaluateJavascript(
+                                "window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));",
+                                null
+                        );
+                    }
+                }
+        );
     }
 }

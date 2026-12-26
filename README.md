@@ -1,19 +1,21 @@
-# Tek Çizgi Oyunu
+# ZenPath — Tek Çizgi Bulmaca Oyunu
 
-Android WebView tabanlı tek çizgi bulmaca oyunu.
+Android WebView tabanlı, Türkçe arayüzlü tek çizgi mantık oyunu.
 
-## Bu sürümde
-- 5.000 adet önceden üretilmiş ve doğrulanmış, birbirinden farklı seviye rotası.
-- Her rotada bütün karoları bir kez ziyaret eden, yalnızca yatay/dikey komşu geçişler kullanan garanti çözüm yolu.
-- Zorluk ilerleyişi: başlangıç seviyeleri 16-30 karo, sonraki seviyeler 48-63 karo; standart üst sınır 70 karo.
-- Ana menü, seviye ilerlemesi, jeton ve ipucu ödülleri.
-- Zor seviyelerde ve bonus karolar toplandığında ipucu ödülü.
-- Ses, titreşim ve görsel efekt anahtarları.
-- Düşük güç (60 FPS) ve yüksek güç (cihazın desteklediği en yüksek yenileme modu) seçenekleri.
-- Var olan anahtar/kilit, bonus karo, karanlık alan ve günlük seviye mekanikleri korunur.
+## v8 içerik güncellemesi
+- 5.000 deterministik, birbirinden farklı seviye rotası; 18–70 aktif karo.
+- Rotalar yalnızca yatay/dikey komşu hücrelere ilerler, hücre tekrarı içermez ve tahtada boş alanlar bırakır.
+- Anahtar/kilit, portal, bonus karo ve karanlık görüş mekanikleri.
+- Günlük bulmaca, jeton ve ipucu ödülleri.
+- Yeni Gelişim Merkezi: seviye istatistikleri, başarımlar ve jeton ödülleri.
+- Kozmetik dükkânı: Altın İz, Buz Kristali, Orkide ve Zümrüt çizgi stilleri.
+- Günlük seri ve günlük ödül takibi.
+- Ana menü / seviye seçimi / ayarlar / modal katmanlama düzeltmeleri.
+- Ses, titreşim, efekt ve 60 FPS / maksimum yenileme hızı seçenekleri.
+- ZenPath adı ve yeni Android launcher simgesi.
 
 ## Seviye doğrulama
-Node.js yüklüyken proje kökünde `node tools/verify-levels.js` çalıştır. Komut 5.000 seviyenin rota benzersizliğini, karo sayısını ve komşuluk/çözüm kurallarını kontrol eder.
+Proje kökünde `node tools/verify-levels.js` çalıştır. Araç 5.000 seviye tohumunu yeniden üretir; rota benzersizliğini, aktif karo sayısını, hücre tekrarını ve komşuluk kurallarını denetler.
 
 ## Android APK
-GitHub Actions içindeki **Build Android APK** iş akışını çalıştır. Başarılı derleme sonunda `TekCizgiOyunu-APK` artifact'inden APK indirilebilir.
+GitHub Actions içindeki **Build Android APK** iş akışını çalıştır. Başarılı derlemeden sonra `ZenPath-APK` artifact'ini indir. Bu kaynak paketinin Android Gradle derlemesi bu ortamda çalıştırılmadı.

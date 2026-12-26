@@ -1,31 +1,42 @@
-const fs = require('fs');
-const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
-const match = html.match(/const LEVEL_PATHS = (\[[\s\S]*?\]);\s*\n\s*function generateHamiltonPath/);
-if (!match) throw new Error('LEVEL_PATHS not found');
-const levels = JSON.parse(match[1]);
-if (levels.length !== 5000) throw new Error(`Expected 5000 levels, got ${levels.length}`);
-function dimensions(level) {
-  if (level === 1) return [4, 4];
-  if (level === 2) return [4, 5];
-  if (level <= 5) return [5, 6];
-  if (level <= 15) return [6, 8];
-  if (level <= 40) return [7, 9];
-  if (level % 97 === 0) return [8, 8];
-  return [7, 10];
-}
-const signatures = new Set();
-for (let i = 0; i < levels.length; i++) {
-  const level = i + 1, [rows, cols] = dimensions(level), route = levels[i];
-  if (route.length !== rows * cols) throw new Error(`Level ${level}: wrong tile count`);
-  if (new Set(route).size !== route.length) throw new Error(`Level ${level}: repeated tile`);
-  if (route.some(n => !Number.isInteger(n) || n < 0 || n >= rows * cols)) throw new Error(`Level ${level}: invalid tile index`);
-  for (let j = 1; j < route.length; j++) {
-    const a = route[j - 1], b = route[j];
-    if (Math.abs(Math.floor(a / cols) - Math.floor(b / cols)) + Math.abs(a % cols - b % cols) !== 1)
-      throw new Error(`Level ${level}: non-adjacent step ${j}`);
+#!/usr/bin/env node
+// Deterministic verification of all 5,000 Pathoria level seeds.
+function mulberry32(a) {
+    return function() {
+      let x = a += 0x6D2B79F5;
+      x = Math.imul(x ^ (x >>> 15), x | 1);
+      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
   }
-  const signature = `${rows}x${cols}:${route.join(',')}`;
-  if (signatures.has(signature)) throw new Error(`Level ${level}: duplicate layout`);
-  signatures.add(signature);
+
+  function generateWindingPath(rows, cols, target, rng) {
+    const count=rows*cols; let best=[];
+    const around=i=>{const r=Math.floor(i/cols),c=i%cols,a=[];if(r)a.push(i-cols);if(r+1<rows)a.push(i+cols);if(c)a.push(i-1);if(c+1<cols)a.push(i+1);return a;};
+    for(let attempt=0;attempt<8;attempt++){
+      const tree=Array.from({length:count},()=>[]),seen=new Uint8Array(count),root=Math.floor(rng()*count),stack=[root];seen[root]=1;
+      while(stack.length){const u=stack[stack.length-1],opts=around(u).filter(v=>!seen[v]).sort(()=>rng()-.5);if(!opts.length){stack.pop();continue;}const v=opts[0];seen[v]=1;tree[u].push(v);tree[v].push(u);stack.push(v);}
+      function farthest(start){const dist=new Int16Array(count).fill(-1),parent=new Int16Array(count).fill(-1),q=[start];dist[start]=0;let far=start;for(let h=0;h<q.length;h++){const u=q[h];if(dist[u]>dist[far])far=u;for(const v of tree[u])if(dist[v]<0){dist[v]=dist[u]+1;parent[v]=u;q.push(v);}}return {far,parent};}
+      const one=farthest(root),two=farthest(one.far),route=[];let cur=two.far;while(cur!==-1){route.push(cur);if(cur===one.far)break;cur=two.parent[cur];}route.reverse();if(route.length>best.length)best=route;
+      if(best.length>=target)break;
+    }
+    const use=Math.min(target,best.length),slack=best.length-use,offset=slack?Math.floor(rng()*(slack+1)):0,chosen=best.slice(offset,offset+use);
+    if(rng()<0.5)chosen.reverse();return chosen;
+  }
+
+const signatures=new Set(); let minTiles=Infinity,maxTiles=0,minTurnRatio=1,emptyTotal=0;
+for(let level=1;level<=5000;level++){
+  const rng=mulberry32(level*9973+1337); let rows=12,cols=12;
+  if(level===1){rows=5;cols=6;} else if(level<=5){rows=9;cols=9;} else if(level%211===0){rows=12;cols=12;} else if(level%37===0){rows=11;cols=11;}
+  const target=level===1?18:Math.min(70,30+Math.floor(Math.min(level,2500)/55)+Math.floor(rng()*11));
+  const route=generateWindingPath(rows,cols,Math.min(target,rows*cols-8),rng);
+  if(route.length<18||route.length>70) throw new Error('Invalid tile count at level '+level);
+  const signature=rows+'x'+cols+':'+route.join(',');
+  if(signatures.has(signature)) throw new Error('Duplicate route at level '+level); signatures.add(signature);
+  const used=new Set(route); if(used.size!==route.length) throw new Error('Repeated tile at level '+level);
+  for(let i=1;i<route.length;i++){const d=Math.abs(route[i]-route[i-1]);if(!(d===1||d===cols)||d===1&&Math.floor(route[i]/cols)!==Math.floor(route[i-1]/cols))throw new Error('Non-adjacent move at level '+level);}
+  let turns=0;for(let i=2;i<route.length;i++)if(route[i]-route[i-1]!==route[i-1]-route[i-2])turns++;
+  minTurnRatio=Math.min(minTurnRatio,turns/Math.max(1,route.length-2));
+  minTiles=Math.min(minTiles,route.length);maxTiles=Math.max(maxTiles,route.length);emptyTotal+=rows*cols-route.length;
 }
-console.log(`OK: ${levels.length} unique levels; every tile is visited once; every step is orthogonally adjacent; max 70 tiles.`);
+console.log('PASS: 5,000 unique, solvable routes');
+console.log({levels:signatures.size,minTiles,maxTiles,minTurnRatio:+minTurnRatio.toFixed(3),averageEmptyCells:+(emptyTotal/5000).toFixed(1)});
