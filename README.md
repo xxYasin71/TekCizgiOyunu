@@ -3,12 +3,13 @@
 Android WebView tabanlı, Türkçe arayüzlü tek çizgi mantık oyunu.
 
 ## v8 içerik güncellemesi
-- 5.000 deterministik, birbirinden farklı seviye rotası; 10–70 aktif karo (v8.2 üreteci).
+- 5.000 deterministik seviye; her seviyede tek çözüm rotası hedefi ve alternatif rota araması. Üretilen rota uzunluğu seviyeye göre yaklaşık 11–57 karodur.
 - Rotalar yalnızca yatay/dikey komşu hücrelere ilerler, hücre tekrarı içermez ve tahtada boş alanlar bırakır.
 - Anahtar/kilit, portal, bonus karo ve karanlık görüş mekanikleri.
 - Günlük bulmaca, jeton ve ipucu ödülleri.
 - Yeni Gelişim Merkezi: seviye istatistikleri, başarımlar ve jeton ödülleri.
-- Kozmetik dükkânı: Altın İz, Buz Kristali, Orkide ve Zümrüt çizgi stilleri.
+- Kozmetik dükkânı: Altın İz, Buz Kristali, Orkide ve Zümrüt çizgi stilleri; Yumuşak, Kare, Elmas ve Altıgen karo görünümleri.
+- 10 tematik dünya; her dünyada 500 seviye ve ilerlemeye bağlı kilit açma.
 - Günlük seri ve günlük ödül takibi.
 - Ana menü / seviye seçimi / ayarlar / modal katmanlama düzeltmeleri.
 - Ses, titreşim, efekt ve 60 FPS / maksimum yenileme hızı seçenekleri.

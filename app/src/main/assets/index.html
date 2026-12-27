@@ -193,7 +193,7 @@
   .home-screen.hidden{display:none}.home-card{width:100%;max-width:420px;padding:28px 22px;border:1px solid rgba(255,255,255,.13);border-radius:28px;background:rgba(255,255,255,.065);box-shadow:0 24px 80px #0008;backdrop-filter:blur(18px);text-align:center}
   .home-logo{font-size:13px;letter-spacing:5px;color:#a5b4fc;font-weight:900}.home-title{font-size:38px;line-height:1.05;font-weight:1000;margin:12px 0 8px;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;color:transparent}.home-sub{font-size:13px;color:#aab6ce;margin:0 0 22px}.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 20px}.home-stat{padding:12px 5px;border-radius:14px;background:#ffffff0d}.home-stat b{display:block;font-size:19px}.home-stat span{font-size:10px;color:#aab6ce}
   .home-action{width:100%;padding:15px;border:0;border-radius:15px;font-size:15px;font-weight:900;color:#111827;background:linear-gradient(100deg,#a5b4fc,#67e8f9);margin-top:9px}.home-action.secondary{color:#eef2ff;background:#ffffff12;border:1px solid #ffffff20}
-  .home-extra{display:grid;grid-template-columns:1fr 1fr;gap:8px}.home-extra .home-action{font-size:11px;padding:12px 7px;margin-top:9px}.progress-list{display:grid;gap:8px;text-align:left;margin:12px 0}.progress-item{padding:11px;border-radius:13px;background:#ffffff0c;border:1px solid #ffffff12}.progress-item b{display:block;font-size:13px}.progress-item span{font-size:11px;color:#aab6ce}.progress-item em{float:right;color:#fbbf24;font-style:normal;font-weight:900}.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.shop-item{padding:12px 8px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff0a;color:#fff}.shop-item b{display:block;font-size:13px}.shop-item small{color:#aab6ce}.shop-item button{margin-top:8px;width:100%;padding:8px;border:0;border-radius:9px;background:#67e8f9;color:#101827;font-weight:900}.setting-note{font-size:10px;color:#94a3b8;text-align:left;margin:-3px 0 8px 2px}.setting-row select{max-width:145px;background:#171d2a;color:#fff;border:1px solid #46516a;border-radius:9px;padding:7px}
+  .home-extra{display:grid;grid-template-columns:1fr 1fr;gap:8px}.home-extra .home-action{font-size:11px;padding:12px 7px;margin-top:9px}.progress-list{display:grid;gap:8px;text-align:left;margin:12px 0}.progress-item{padding:11px;border-radius:13px;background:#ffffff0c;border:1px solid #ffffff12}.progress-item b{display:block;font-size:13px}.progress-item span{font-size:11px;color:#aab6ce}.progress-item em{float:right;color:#fbbf24;font-style:normal;font-weight:900}.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.shop-item{padding:12px 8px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff0a;color:#fff}.shop-item b{display:block;font-size:13px}.shop-item small{color:#aab6ce}.shop-item button{margin-top:8px;width:100%;padding:8px;border:0;border-radius:9px;background:#67e8f9;color:#101827;font-weight:900}.shop-section-title{grid-column:1/-1;font-size:11px;font-weight:900;letter-spacing:1px;color:#67e8f9;padding:5px 2px 0}.world-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;max-height:52vh;overflow:auto}.world-item{padding:12px 9px;text-align:left;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0b;color:#fff}.world-item:disabled{opacity:.35}.world-item b{display:block;font-size:12px}.world-item small{display:block;margin-top:5px;color:#aab6ce;font-size:10px}.setting-note{font-size:10px;color:#94a3b8;text-align:left;margin:-3px 0 8px 2px}.setting-row select{max-width:145px;background:#171d2a;color:#fff;border:1px solid #46516a;border-radius:9px;padding:7px}
   .home-open{position:fixed;left:12px;bottom:84px;z-index:5;width:36px;height:36px;border-radius:12px;border:1px solid var(--glass-border);background:#111827aa;color:#fff;font-size:17px}
 </style>
 </head>
@@ -259,7 +259,7 @@
     <button class="home-action" id="btnPlay">OYNA</button>
     <button class="home-action secondary" id="btnHomeLevels">SEVİYELER</button>
     <button class="home-action secondary" id="btnHomeSettings">AYARLAR</button>
-    <div class="home-extra"><button class="home-action secondary" id="btnHomeProgress">GELİŞİM & GÖREVLER</button><button class="home-action secondary" id="btnHomeShop">KOZMETİK DÜKKÂNI</button></div>
+    <div class="home-extra"><button class="home-action secondary" id="btnHomeProgress">GELİŞİM & GÖREVLER</button><button class="home-action secondary" id="btnHomeShop">KOZMETİK DÜKKÂNI</button><button class="home-action secondary" id="btnHomeWorlds">DÜNYALAR</button></div>
   </div>
 </div>
 
@@ -324,9 +324,14 @@
   <button class="btn-secondary" id="btnCloseProgress">KAPAT</button>
 </div></div>
 <div class="modal-bg" id="shopModal"><div class="modal">
-  <h2>Kozmetik Dükkânı</h2><p>Jetonlarını harcayarak çizgi stillerini aç.</p>
+  <h2>Kozmetik Dükkânı</h2><p>Jetonlarını harcayarak çizgi ve karo görünümlerini aç.</p>
   <div class="shop-grid" id="shopGrid"></div>
   <button class="btn-secondary" id="btnCloseShop">KAPAT</button>
+</div></div>
+<div class="modal-bg" id="worldModal"><div class="modal">
+  <h2>Dünyalar</h2><p>Her dünya 500 seviyeden oluşur. Yeni dünyalar ilerledikçe açılır.</p>
+  <div class="world-grid" id="worldGrid"></div>
+  <button class="btn-secondary" id="btnCloseWorlds">KAPAT</button>
 </div></div>
 
 <script>
@@ -336,7 +341,7 @@
 
   const LANGS = {
     tr: { name: 'Türkçe', level: 'SEVİYE', tiles: 'KARE', daily: 'GÜNLÜK', dark: 'KARANLIK', portal: 'PORTAL', lock: 'KİLİT', win: 'Harika!', winDesc: 'bölüm tamamlandı!', bonusMsg: '+1 İpucu!', next: 'SONRAKİ SEVİYE', replay: 'TEKRAR İZLE', fail: 'Süre Doldu!', failDesc: 'Biraz daha hızlı çözmelisin.', retry: 'TEKRAR DENE', selectLevel: 'Seviye Seç', go: 'GİT', close: 'KAPAT', settings: 'Ayarlar', sound: 'Ses', on: 'AÇIK', off: 'KAPALI', brush: 'Fırça', classic: 'Klasik', neon: 'Neon', rainbow: 'Gökkuşağı', language: 'Dil',
-      d0: '🍪 ÇEREZ', d1: '🔥 ISINMA', d2: '🧠 KAFA YAKAN', d3: '🫠 BEYİN ERİYEN', d4: '💀 KABUS', d5: '🌋 CEHENNEM KIYISI', d6: '⚡ SİNİR KRİZİ', d7: '👁️ TANRI MODU' },
+      d0: '🍪 ÇEREZ', d1: '🔥 ISINMA', d2: '🧠 KAFA YAKAN', d3: '🫠 BEYİN ERİYEN', d4: '💀 KABUS', d5: '🌋 CEHENNEM KIYISI', d6: '⚡ SİNİR KRİZİ', d7: '☠️ İMKANSIZ' },
     en: { name: 'English', level: 'LEVEL', tiles: 'TILES', daily: 'DAILY', dark: 'DARK', portal: 'PORTAL', lock: 'LOCK', win: 'Awesome!', winDesc: 'completed!', bonusMsg: '+1 Hint!', next: 'NEXT LEVEL', replay: 'REPLAY', fail: "Time's Up!", failDesc: 'Solve faster.', retry: 'RETRY', selectLevel: 'Select Level', go: 'GO', close: 'CLOSE', settings: 'Settings', sound: 'Sound', on: 'ON', off: 'OFF', brush: 'Brush', classic: 'Classic', neon: 'Neon', rainbow: 'Rainbow', language: 'Language',
       d0: '🍪 COOKIE', d1: '🔥 WARMUP', d2: '🧠 MIND BEND', d3: '🫠 BRAIN MELT', d4: '💀 NIGHTMARE', d5: '🌋 HELLSCAPE', d6: '⚡ MENTAL BREAK', d7: '👁️ GOD MODE' },
     de: { name: 'Deutsch', level: 'LEVEL', tiles: 'FELDER', daily: 'TÄGLICH', dark: 'DUNKEL', portal: 'PORTAL', lock: 'SCHLOSS', win: 'Super!', winDesc: 'geschafft!', bonusMsg: '+1 Tipp!', next: 'NÄCHSTES', replay: 'REPLAY', fail: 'Zeit um!', failDesc: 'Schneller!', retry: 'NOCHMAL', selectLevel: 'Level', go: 'LOS', close: 'SCHLIESSEN', settings: 'Einstellungen', sound: 'Ton', on: 'AN', off: 'AUS', brush: 'Pinsel', classic: 'Klassisch', neon: 'Neon', rainbow: 'Regenbogen', language: 'Sprache',
@@ -377,17 +382,17 @@
   const navLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
   let state = { currentLevel: 1, maxUnlocked: 1, hints: 5, coins: 0, sound: true, haptics: true, effects: true, performanceMode: 'high', brush: 'classic', lang: LANGS[navLang] ? navLang : 'tr' };
   try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved) state = Object.assign(state, saved); } catch (e) {}
-  state.achievements = state.achievements || {}; state.completedLevels = state.completedLevels || []; state.purchasedStyles = state.purchasedStyles || ['classic','neon','rainbow']; state.dailyStreak = state.dailyStreak || 0; state.lastDailyWin = state.lastDailyWin || ''; state.dailyClaimed = state.dailyClaimed || '';
+  state.achievements = state.achievements || {}; state.completedLevels = state.completedLevels || []; state.purchasedStyles = state.purchasedStyles || ['classic','neon','rainbow']; state.purchasedTileStyles = state.purchasedTileStyles || ['rounded']; state.tileStyle = state.tileStyle || 'rounded'; state.dailyStreak = state.dailyStreak || 0; state.lastDailyWin = state.lastDailyWin || ''; state.dailyClaimed = state.dailyClaimed || '';
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
   function t(k) { return (LANGS[state.lang] && LANGS[state.lang][k]) || LANGS.en[k] || k; }
 
+  // One name per level band; board size grows with the bands.
   function getDiffInfo(lvl) {
-    if (lvl <= 2) return { key: 'd0', cls: '' };
-    if (lvl <= 5) return { key: 'd2', cls: '' };
-    if (lvl <= 15) return { key: 'd3', cls: '' };
-    if (lvl <= 40) return { key: 'd4', cls: 'nightmare' };
-    if (lvl <= 100) return { key: 'd5', cls: 'nightmare' };
-    if (lvl <= 500) return { key: 'd6', cls: 'nightmare' };
+    if (lvl <= 10) return { key: 'd0', cls: '' };
+    if (lvl <= 20) return { key: 'd2', cls: '' };
+    if (lvl <= 100) return { key: 'd3', cls: '' };
+    if (lvl <= 500) return { key: 'd4', cls: 'nightmare' };
+    if (lvl <= 2000) return { key: 'd5', cls: 'nightmare' };
     return { key: 'd7', cls: 'god' };
   }
 
@@ -418,76 +423,119 @@
     return rng()<0.5?out.reverse():out;
   }
 
-  // How many moves a plain backtracking solver needs: higher = more traps.
-  function solverEffort(p, rows, cols, key, lock, pa) {
-    const free=new Uint8Array(rows*cols); p.forEach(v=>free[v]=1);
-    const K=p[key], L=p[lock], A=p[pa], B=p[pa+1], end=p[p.length-1]; let nodes=0, got=false;
-    const dfs=(u,n)=>{
-      if(n===p.length) return true;
-      if(++nodes>5000) return true;
-      const c=u%cols, nb=u===A?[B]:[u-cols,u+cols,c?u-1:-1,c+1<cols?u+1:-1];
-      for(const v of nb){
-        if(!free[v]||(v===B&&u!==A)||(v===L&&!got)||(v===end&&n!==p.length-1)) continue;
-        free[v]=0; if(v===K)got=true;
-        const ok=dfs(v,n+1);
-        free[v]=1; if(v===K)got=false;
-        if(ok) return true;
+  const edge = (a, b) => a < b ? a*1024+b : b*1024+a;
+  // Exhaustive search for a solution other than p. Returns it, null (proven unique) or 0 (gave up).
+  function otherSolution(p, G, cap) {
+    const {cols, nb, A, B, K, L, ice, walls} = G, n = p.length, end = p[n-1];
+    const free = new Uint8Array(G.size); p.forEach(v => free[v] = 1); free[p[0]] = 0;
+    const path = [p[0]], seen = new Int32Array(G.size); let nodes = 0, got = false, stamp = 0;
+    const open = (u, v) => !walls.has(edge(u, v));
+    function viable(h) {
+      let left = 0;
+      for (const v of p) {
+        if (!free[v]) continue; left++;
+        if (v === A || v === B) continue;
+        let d = 0; for (const w of nb[v]) if ((free[w] || w === h) && open(v, w)) d++;
+        if (d < (v === end ? 1 : 2)) return false;
       }
-      return false;
-    };
-    free[p[0]]=0; dfs(p[0],1); return nodes;
+      const q = [h]; stamp++; let found = 0;
+      for (let i = 0; i < q.length; i++) {
+        const u = q[i], next = u === A ? nb[u].concat(B) : u === B ? nb[u].concat(A) : nb[u];
+        for (const v of next) if (free[v] && seen[v] !== stamp && (open(u, v) || (u === A && v === B) || (u === B && v === A))) { seen[v] = stamp; q.push(v); found++; }
+      }
+      return found === left;
+    }
+    function dfs(u, depth, same) {
+      if (depth === n) return same ? null : path.slice();
+      if (++nodes > cap) return 0;
+      for (const v of u === A ? [B] : nb[u]) {
+        if (!free[v] || (u !== A && (v === B || !open(u, v))) || (v === L && !got) || (v === end && depth !== n-1)) continue;
+        if (ice[u] && depth > 1 && v - u !== u - path[depth-2]) continue;
+        free[v] = 0; path.push(v); if (v === K) got = true;
+        const r = viable(v) || depth === n-1 ? dfs(v, depth+1, same && v === p[depth]) : null;
+        free[v] = 1; path.pop(); if (v === K) got = false;
+        if (r !== null) return r;
+      }
+      return null;
+    }
+    return dfs(p[0], 1, true);
   }
 
-  // Every lock or ice tile must rule out at least one other real route on the same board.
-  function placeMechanics(p, rows, cols, pa, wantLock, wantIce) {
-    const n=p.length, adj=(a,b)=>Math.abs(a-b)===cols||(Math.abs(a-b)===1&&((a/cols)|0)===((b/cols)|0));
-    const alts=[];
-    for(let i=0;i<n-3;i++)for(let j=i+2;j<n-1;j++){
-      if(pa>=i&&pa<=j) continue;
-      if(adj(p[i],p[j])&&adj(p[i+1],p[j+1])){const q=p.slice(0,i+1).concat(p.slice(i+1,j+1).reverse(),p.slice(j+1)),at=new Int16Array(rows*cols);q.forEach((v,k)=>at[v]=k);alts.push({q,at});}
-    }
-    const out={key:-1,lock:-1,ice:-1,lockProof:null,iceProof:null,miss:0};
-    const free=i=>i>0&&i<n-1&&(pa<0||(i!==pa&&i!==pa+1));
-    if(wantLock){let top=0;
-      for(let x=1;x<n-9;x++)for(let y=x+8;y<n-1;y++){
-        if(!free(x)||!free(y))continue;
-        let c=0,w=null;for(const a of alts)if(a.at[p[x]]>a.at[p[y]]){c++;w=a.q;}
-        if(c>top){top=c;out.key=x;out.lock=y;out.lockProof=w;}
+  // Choose a lock that really matters, then add ice and walls until only p solves the board.
+  function buildPuzzle(p, rows, cols, pa, wantLock, maxIce, rng) {
+    const n = p.length, size = rows*cols, used = new Uint8Array(size); p.forEach(v => used[v] = 1);
+    const nb = [];
+    for (let v=0; v<size; v++) nb[v] = [v-cols, v+cols, v%cols ? v-1 : -1, v%cols < cols-1 ? v+1 : -1].filter(u => u >= 0 && u < size && used[u]);
+    const G = {size, cols, nb, A: pa >= 0 ? p[pa] : -2, B: pa >= 0 ? p[pa+1] : -2, K: -1, L: -1, ice: new Uint8Array(size), walls: new Set()};
+    const near = (a, b) => nb[a].includes(b);
+    let q = null, key = -1, lock = -1;
+    const edgesOf = r => new Set(r.slice(1).map((v, i) => edge(r[i], v)));
+    const own = edgesOf(p), alt = q ? edgesOf(q) : new Set();
+    const straight = (r, k) => r[k] - r[k-1] === r[k+1] - r[k];
+    let ices = 0;
+    for (let step=0; step<400; step++) {
+      const r = otherSolution(p, G, 6000);
+      if (r === null) break;
+      if (r && ices < maxIce) {
+        const c = [];
+        for (let k=1; k<n-1; k++) {
+          const v = p[k];
+          if (G.ice[v] || !straight(p, k) || v === G.K || v === G.L || v === G.A || v === G.B) continue;
+          const m = r.indexOf(v);
+          if (m > 0 && m < n-1 && !straight(r, m) && (!q || straight(q, q.indexOf(v)))) c.push(v);
+        }
+        if (c.length) { G.ice[c[(rng()*c.length)|0]] = 1; ices++; continue; }
       }
-      if(!top)out.miss++;
+      let c = [];
+      if (r) for (let i=1; i<n; i++) { const e = edge(r[i-1], r[i]); if (near(r[i-1], r[i]) && !own.has(e) && !alt.has(e)) c.push(e); }
+      if (!c.length) for (const v of p) for (const u of nb[v]) { const e = edge(u, v); if (u > v && !own.has(e) && !alt.has(e) && !G.walls.has(e)) c.push(e); }
+      if (!c.length) { if (!q) break; q = null; key = lock = -1; G.K = G.L = -1; alt.clear(); continue; }
+      G.walls.add(c[(rng()*c.length)|0]);
     }
-    if(wantIce){let top=0;
-      for(let x=1;x<n-1;x++){
-        if(!free(x)||x===out.key||x===out.lock||p[x]-p[x-1]!==p[x+1]-p[x])continue;
-        let c=0,w=null;for(const a of alts){const k=a.at[p[x]];if(a.q[k]-a.q[k-1]!==a.q[k+1]-a.q[k]){c++;w=a.q;}}
-        if(c>top){top=c;out.ice=x;out.iceProof=w;}
+    // A lock takes over from one blocker: without it a second solution exists, with it only p remains.
+    if (wantLock) {
+      const blockers = [...G.walls].map(e => [() => G.walls.delete(e), () => G.walls.add(e)]);
+      for (const v of p) if (G.ice[v]) blockers.push([() => G.ice[v] = 0, () => G.ice[v] = 1]);
+      for (let b=0; b<blockers.length && lock < 0; b++) {
+        const [remove, restore] = blockers[b];
+        remove();
+        const r = otherSolution(p, G, 6000);
+        if (r) {
+          const at = new Map(r.map((v, k) => [v, k]));
+          let tries = 0;
+          for (let x=1; x<n-2 && lock<0 && tries<6; x++) for (let y=n-2; y>x+2 && tries<6; y--) {
+            if (x === pa || x === pa+1 || y === pa || y === pa+1 || at.get(p[x]) < at.get(p[y])) continue;
+            tries++; G.K = p[x]; G.L = p[y];
+            if (otherSolution(p, G, 6000) === null) { key = x; lock = y; q = r; break; }
+            G.K = G.L = -1;
+          }
+        }
+        if (lock < 0) restore();
       }
-      if(!top)out.miss++;
     }
-    return out;
+    return {key, lock, lockProof: q, ice: G.ice, walls: G.walls, ices: p.reduce((t, v) => t + G.ice[v], 0), G};
   }
 
   function generateLevel(lvl, seedOverride = null) {
     const seed = seedOverride !== null ? seedOverride : (lvl * 9973 + 1337);
     const rng = mulberry32(seed);
     const boss = lvl % 20 === 0;
-    const target = (lvl<=10 ? 9+lvl+Math.floor(rng()*3) : lvl<=20 ? 26+Math.floor((lvl-11)*0.8) : 42+Math.min(12,Math.floor(lvl/250))+Math.floor(rng()*4)) + (boss&&lvl>20?6:0);
-    const tries = lvl<=10 ? 2 : lvl<=20 ? 8 : 24;
-    const hasPortal = lvl >= 8 && lvl % 5 === 0, wantLock = lvl >= 6 && lvl % 3 === 0, wantIce = lvl >= 16 && lvl % 4 === 0;
-    // Portal boards are two islands separated by an empty row: impossible without teleporting.
-    const half = hasPortal ? Math.ceil(target/2) : target, area = Math.ceil(half/0.88);
-    const cols = Math.ceil(Math.sqrt(area)), h = Math.ceil(area/cols), rows = hasPortal ? h*2+1 : h;
-    const portalAIdx = hasPortal ? half-1 : -1;
+    const target = (lvl<=10 ? 9+lvl+Math.floor(rng()*3) : lvl<=20 ? 26+Math.floor((lvl-11)*0.8) : (lvl<=100 ? 40 : lvl<=500 ? 46 : lvl<=2000 ? 50 : 54) + Math.floor(rng()*4)) + (boss&&lvl>20?4:0);
+    const hasPortal = lvl >= 8 && lvl % 5 === 0, wantLock = lvl >= 6 && lvl % 3 === 0;
+    const half = hasPortal ? Math.ceil(target/2) : target, area = Math.ceil(half/(lvl<=10 ? 0.75 : 0.76));
+    const cols = Math.min(8, Math.ceil(Math.sqrt(area*(hasPortal ? 1.2 : 0.75)))), h = Math.ceil(area/cols), rows = hasPortal ? h*2+1 : h;
+    const portalAIdx = hasPortal ? half-1 : -1, portalBIdx = hasPortal ? half : -1;
+    const maxIce = lvl <= 10 ? 0 : lvl <= 20 ? 2 : 7;
     let best = null;
-    for (let k=0; k<tries || (k<80 && best.miss); k++) {
+    for (let k=0; k<(lvl<=20 ? 4 : 2); k++) {
       let p = generateWindingPath(h, cols, half, rng);
       if (hasPortal) p = p.concat(generateWindingPath(h, cols, target-half, rng).map(v => v+(h+1)*cols));
-      const m = placeMechanics(p, rows, cols, portalAIdx, wantLock, wantIce);
-      const sc = solverEffort(p, rows, cols, -1, -1, portalAIdx);
-      if (!best || m.miss < best.miss || (m.miss === best.miss && sc > best.sc)) best = Object.assign(m, {p, sc});
+      const m = buildPuzzle(p, rows, cols, portalAIdx, wantLock, maxIce, rng);
+      // Fewer walls means more tempting routes.
+      const sc = m.ices*2 - m.walls.size - (wantLock && m.lock < 0 ? 100 : 0);
+      if (!best || sc > best.sc) best = Object.assign(m, {p, sc});
     }
-    const flatRoute = best.p, score = best.sc;
-    const keyIdx = best.key, lockIdx = best.lock, portalBIdx = hasPortal ? half : -1;
+    const flatRoute = best.p, keyIdx = best.key, lockIdx = best.lock;
     const solution = flatRoute.map(idx => ({ r: Math.floor(idx / cols), c: idx % cols }));
     // Flat lookup tables for O(1) zero-GC hit testing.
     const gridMask = new Uint8Array(rows * cols);
@@ -500,7 +548,7 @@
     const bonusIdx = solution.length > 20 ? Math.floor(solution.length * (0.38 + rng()*0.18)) : -1;
     const toCellIdx = i => i >= 0 ? solution[i].r*cols+solution[i].c : -1;
     return { level:lvl, rows, cols, solution, gridMask, solIndex, cellX, cellY, animScale, animVel, animActive,
-      start:solution[0], boss, effort:score, endCell:toCellIdx(solution.length-1), iceCell:toCellIdx(best.ice), lockProof:best.lockProof, iceProof:best.iceProof, bonusCell:toCellIdx(bonusIdx), keyCell:toCellIdx(keyIdx), lockCell:toCellIdx(lockIdx),
+      start:solution[0], boss, effort:best.walls.size, endCell:toCellIdx(solution.length-1), ice:best.ice, walls:best.walls, lockProof:best.lockProof, check:best.G, bonusCell:toCellIdx(bonusIdx), keyCell:toCellIdx(keyIdx), lockCell:toCellIdx(lockIdx),
       portalACell:toCellIdx(portalAIdx), portalBCell:toCellIdx(portalBIdx), hasVignette, hasTimer, timeLimit:0,
       heavyMode:solution.length>=64, theme:THEMES[[8,1,5,3,9,6,4,11,0,10][Math.floor((lvl-1)/50)%10]] };
   }
@@ -514,6 +562,11 @@
     {id:'gold',name:'Altın İz',price:180,color:'#fbbf24'}, {id:'ice',name:'Buz Kristali',price:180,color:'#67e8f9'},
     {id:'orchid',name:'Orkide',price:220,color:'#e879f9'}, {id:'emerald',name:'Zümrüt',price:220,color:'#34d399'}
   ];
+  const TILE_STYLES = [
+    {id:'rounded',name:'Yumuşak',price:0}, {id:'square',name:'Kare',price:140},
+    {id:'diamond',name:'Elmas',price:180}, {id:'hex',name:'Altıgen',price:220}
+  ];
+  const WORLD_NAMES = ['Gece Bahçesi','Buz Geçidi','Neon Liman','Mor Orman','Kayıp Tapınak','Yıldız Yolu','Kor Vadi','Derin Deniz','Bulut Kenti','Sonsuzluk'];
   const QUESTS=[['wins','Günlük: 3 bölüm bitir',3,30],['clean','Günlük: ipucusuz 1 bölüm',1,20],['bonus','Günlük: 1 bonus topla',1,15],['w','Haftalık etkinlik: 15 bölüm',15,150]];
   function quests() {
     const day=dateKey(), m=new Date(); m.setDate(m.getDate()-(m.getDay()+6)%7); const week=dateKey(m);
@@ -531,9 +584,54 @@
     const claimed=state.dailyClaimed===dateKey(); const daily=document.getElementById('btnClaimDaily'); daily.disabled=!state.lastDailyWin||state.lastDailyWin!==dateKey()||claimed; daily.textContent=claimed?'BUGÜN ALINDI':(state.lastDailyWin===dateKey()?'GÜNLÜK ÖDÜLÜ AL (+40 JETON)':'ÖNCE GÜNLÜK BULMACAYI BİTİR'); daily.style.opacity=daily.disabled?'.5':'1';
     document.getElementById('progressModal').classList.add('open');
   }
+  function openWorlds() {
+    const grid = document.getElementById('worldGrid'); grid.innerHTML = '';
+    WORLD_NAMES.forEach((name, i) => {
+      const start = i * 500 + 1, end = (i + 1) * 500;
+      const unlocked = !!state.testAll || state.maxUnlocked >= start;
+      const done = (state.completedLevels || []).filter(v => v >= start && v <= end).length;
+      const btn = document.createElement('button'); btn.className = 'world-item'; btn.disabled = !unlocked;
+      btn.innerHTML = `<b>${unlocked ? '🌌' : '🔒'} ${i + 1}. ${name}</b><small>${start}–${end} • ${done}/500 tamamlandı</small>`;
+      if (unlocked) btn.addEventListener('click', () => {
+        document.getElementById('worldModal').classList.remove('open');
+        homeScreen.classList.add('hidden');
+        loadLevel(Math.max(start, Math.min(end, state.maxUnlocked)), false);
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('worldModal').classList.add('open');
+  }
+
   function openShop() {
-    const grid=document.getElementById('shopGrid'); grid.innerHTML='';
-    SHOP_STYLES.forEach(item=>{const owned=state.purchasedStyles.includes(item.id);const el=document.createElement('div');el.className='shop-item';el.innerHTML=`<b style="color:${item.color}">◆ ${item.name}</b><small>${owned?'Sahipsin':item.price+' jeton'}</small><button ${owned?'':'data-buy="'+item.id+'"'}>${owned?'AÇILDI':'SATIN AL'}</button>`;const b=el.querySelector('button');if(owned){b.textContent=state.brush===item.id?'SEÇİLİ':'KULLAN';b.addEventListener('click',()=>{state.brush=item.id;saveState();openShop();});}else b.addEventListener('click',()=>{if((state.coins||0)<item.price){b.textContent='YETERSİZ JETON';return;}state.coins-=item.price;state.purchasedStyles.push(item.id);state.brush=item.id;saveState();openShop();syncHomeStats();});grid.appendChild(el);});
+    const grid = document.getElementById('shopGrid');
+    grid.innerHTML = '<div class="shop-section-title">ÇİZGİ STİLLERİ</div>';
+    SHOP_STYLES.forEach(item => {
+      const owned = state.purchasedStyles.includes(item.id);
+      const el = document.createElement('div'); el.className = 'shop-item';
+      el.innerHTML = `<b style="color:${item.color}">◆ ${item.name}</b><small>${owned ? 'Sahipsin' : item.price + ' jeton'}</small><button>${owned ? (state.brush === item.id ? 'SEÇİLİ' : 'KULLAN') : 'SATIN AL'}</button>`;
+      el.querySelector('button').addEventListener('click', () => {
+        if (!owned) {
+          if ((state.coins || 0) < item.price) { el.querySelector('button').textContent = 'YETERSİZ JETON'; return; }
+          state.coins -= item.price; state.purchasedStyles.push(item.id);
+        }
+        state.brush = item.id; saveState(); openShop(); syncHomeStats();
+      });
+      grid.appendChild(el);
+    });
+    const heading = document.createElement('div'); heading.className = 'shop-section-title'; heading.textContent = 'KARO GÖRÜNÜMLERİ'; grid.appendChild(heading);
+    TILE_STYLES.forEach(item => {
+      const owned = state.purchasedTileStyles.includes(item.id);
+      const el = document.createElement('div'); el.className = 'shop-item';
+      el.innerHTML = `<b>▦ ${item.name}</b><small>${owned ? 'Sahipsin' : item.price + ' jeton'}</small><button>${owned ? (state.tileStyle === item.id ? 'SEÇİLİ' : 'KULLAN') : 'SATIN AL'}</button>`;
+      el.querySelector('button').addEventListener('click', () => {
+        if (!owned) {
+          if ((state.coins || 0) < item.price) { el.querySelector('button').textContent = 'YETERSİZ JETON'; return; }
+          state.coins -= item.price; state.purchasedTileStyles.push(item.id);
+        }
+        state.tileStyle = item.id; boardDirty = true; saveState(); openShop(); syncHomeStats();
+      });
+      grid.appendChild(el);
+    });
     document.getElementById('shopModal').classList.add('open');
   }
 
@@ -622,8 +720,7 @@
 
   function renderHeaderMeta() {
     if (!levelData) return;
-    const WORLDS=['Gece Bahçesi','Buz Geçidi','Neon Liman','Mor Orman','Kayıp Tapınak','Yıldız Yolu','Kor Vadi','Derin Deniz','Bulut Kenti','Sonsuzluk'];
-    levelTitle.textContent = isDailyMode ? t('daily') : (t('level') + ' ' + levelData.level + ' • ' + (levelData.boss ? 'BOSS' : WORLDS[Math.floor((levelData.level-1)/50)%10]));
+    levelTitle.textContent = isDailyMode ? t('daily') : (t('level') + ' ' + levelData.level + '');
     const d = getDiffInfo(levelData.level);
     diffBanner.className = 'diff-banner ' + d.cls;
     diffBanner.textContent = `${t(d.key)} • ${levelData.solution.length} ${t('tiles')}`;
@@ -632,6 +729,9 @@
     if (levelData.hasVignette) badgesEl.innerHTML += `<span class="badge vignette">${t('dark')}</span>`;
     if (levelData.hasTimer) badgesEl.innerHTML += `<span class="badge timer">${levelData.timeLimit}s</span>`;
     if (levelData.portalACell >= 0) badgesEl.innerHTML += `<span class="badge portal">${t('portal')}</span>`;
+    if (levelData.boss) badgesEl.innerHTML += '<span class="badge timer">BOSS</span>';
+    if (levelData.walls.size) badgesEl.innerHTML += '<span class="badge lock">TURUNCU = DUVAR</span>';
+    if (levelData.ice.some(x => x)) badgesEl.innerHTML += '<span class="badge portal">❄ BUZ: DÖNÜŞ YOK</span>';
     if (levelData.lockCell >= 0) badgesEl.innerHTML += `<span class="badge lock">${t('lock')}</span>`;
   }
 
@@ -693,10 +793,11 @@
       timerWrap.classList.remove('active'); timerLabel.classList.remove('active');
     }
 
+    document.getElementById('tip')?.remove();
     updateProgress();
     resizeBoard(); bakeStaticBoard();
-    const tip = levelData.portalACell >= 0 && lvl <= 10 ? 'PORTAL: İlk halkaya girince diğerine ışınlanırsın. Sonra çıkış portalının yanından devam et.' : ({1:'Tüm karoları tek çizgiyle geç. Beyaz kare BİTİŞ: en son oraya gir. Çıkmazda geri sürükle.',6:'KİLİT: Önce anahtarı al.',16:'BUZ: Buz karosunda dönemezsin, düz devam etmelisin.',14:'KARANLIK: Yalnızca çizginin çevresini görürsün.',20:'BOSS bölümü: ödül iki kat.'})[lvl];
-    if (tip && !daily) { const d=document.createElement('div'); d.textContent=tip; d.style.cssText='position:fixed;left:16px;right:16px;bottom:90px;padding:12px;border-radius:14px;background:#111827ee;border:1px solid #67e8f9;font-size:13px;text-align:center;z-index:50;pointer-events:none'; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
+    const tip = levelData.portalACell >= 0 && lvl <= 10 ? 'PORTAL: İlk halkaya girince diğerine ışınlanırsın. Sonra çıkış portalının yanından devam et.' : ({1:'Tüm karoları tek çizgiyle geç. Beyaz kare BİTİŞ: en son oraya gir. Çıkmazda geri sürükle.',6:'KİLİT: Önce anahtarı al.',11:'BUZ: Buz karosunda dönemezsin, düz devam etmelisin.',14:'KARANLIK: Yalnızca çizginin çevresini görürsün.',20:'BOSS bölümü: ödül iki kat.'})[lvl];
+    if (tip && !daily) { document.getElementById('tip')?.remove(); const d=document.createElement('div'); d.id='tip'; d.textContent=tip; d.style.cssText='position:fixed;left:16px;right:16px;bottom:90px;padding:12px;border-radius:14px;background:#111827ee;border:1px solid #67e8f9;font-size:13px;text-align:center;z-index:50;pointer-events:none'; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
     headX = levelData.cellX[sIdx]; headY = levelData.cellY[sIdx];
     levelData.animScale[sIdx] = 1.15; levelData.animActive[sIdx] = 1;
   }
@@ -714,6 +815,20 @@
     c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
     c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
     c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function tilePath(c, x, y, w, h, style) {
+    if (style === 'rounded') { roundRectPath(c, x, y, w, h, Math.max(3, w * 0.2)); return; }
+    c.beginPath();
+    if (style === 'diamond') {
+      c.moveTo(x + w/2, y); c.lineTo(x + w, y + h/2); c.lineTo(x + w/2, y + h); c.lineTo(x, y + h/2);
+    } else if (style === 'hex') {
+      c.moveTo(x + w*0.25, y); c.lineTo(x + w*0.75, y); c.lineTo(x + w, y + h/2);
+      c.lineTo(x + w*0.75, y + h); c.lineTo(x + w*0.25, y + h); c.lineTo(x, y + h/2);
+    } else {
+      c.rect(x, y, w, h);
+    }
     c.closePath();
   }
 
@@ -737,7 +852,7 @@
         levelData.cellY[idx] = cy;
 
         offCtx.fillStyle = th.tileOff;
-        roundRectPath(offCtx, cx - tileSize * 0.5, cy - tileSize * 0.5, tileSize, tileSize, rad);
+        tilePath(offCtx, cx - tileSize * 0.5, cy - tileSize * 0.5, tileSize, tileSize, state.tileStyle || 'rounded');
         offCtx.fill();
 
         if (idx === levelData.portalACell || idx === levelData.portalBCell) {
@@ -770,6 +885,7 @@
       (maxH - gap * (levelData.rows - 1)) / levelData.rows
     ));
 
+    tileSize = Math.min(52, Math.floor(tileSize * 0.93));
     const bw = levelData.cols * tileSize + (levelData.cols - 1) * gap;
     const bh = levelData.rows * tileSize + (levelData.rows - 1) * gap;
     offsetX = (viewW - bw) * 0.5; offsetY = (viewH - bh) * 0.5;
@@ -809,9 +925,11 @@
       const r1 = (headIdx / cols) | 0, c1 = headIdx % cols;
       const r2 = (idx / cols) | 0, c2 = idx % cols;
       if ((Math.abs(r1 - r2) + Math.abs(c1 - c2)) === 1) {
-        if (idx === levelData.portalBCell || (idx === levelData.endCell && path.length !== levelData.solution.length - 1)) return;
-        if (iceBlocks(headIdx, idx)) { if (state.effects) shakeTime = 0.16; haptic(20, 140); return; }
-        if (idx === levelData.lockCell && !keyCollected) {
+        if (idx === levelData.portalBCell) return;
+        if (idx === levelData.endCell && path.length !== levelData.solution.length - 1) { note('Beyaz kare bitiş: en son oraya gir.'); return; }
+        if (levelData.walls.has(edge(headIdx, idx))) return;
+        if (iceBlocks(headIdx, idx)) { note('❄ Buzda dönemezsin: girdiğin yönde düz devam et.'); if (state.effects) shakeTime = 0.16; haptic(20, 140); return; }
+        if (idx === levelData.lockCell && !keyCollected) { note('🔒 Kilitli: önce anahtarı al.');
           shakeTime = 0.16; playTone(150, 0.1, 0.07, 'sawtooth'); haptic(25, 160); return;
         }
         path.push(idx); pathSet[idx] = 1;
@@ -823,7 +941,7 @@
 
         if (idx === levelData.keyCell && !keyCollected) { keyCollected = true; spawnParticles(cx, cy, '#38bdf8', 14); }
         if (idx === levelData.bonusCell && !bonusCollected) { bonusCollected = true; spawnParticles(cx, cy, '#fde047', 16); }
-        if (idx === levelData.portalACell) { const b = levelData.portalBCell; path.push(b); pathSet[b] = 1; headX = levelData.cellX[b]; headY = levelData.cellY[b]; isDragging = false; }
+        if (idx === levelData.portalACell) { const b = levelData.portalBCell; path.push(b); pathSet[b] = 1; headX = levelData.cellX[b]; headY = levelData.cellY[b]; warpT = performance.now(); spawnParticles(cx, cy, '#22d3ee', 24); spawnParticles(headX, headY, '#c084fc', 24); playTone(520, 0.18, 0.06, 'sine'); setTimeout(() => playTone(1040, 0.25, 0.05, 'sine'), 110); haptic(30, 150); }
         updateProgress();
 
         if (path.length === levelData.solution.length) {
@@ -927,7 +1045,7 @@
       const idx = path[i];
       const cx = levelData.cellX[idx], cy = levelData.cellY[idx];
       const size = act[idx] ? tileSize * scales[idx] : tileSize;
-      roundRectPath(ctx, cx - size * 0.5, cy - size * 0.5, size, size, rad);
+      tilePath(ctx, cx - size * 0.5, cy - size * 0.5, size, size, state.tileStyle || 'rounded');
       ctx.fill();
     }
 
@@ -950,10 +1068,17 @@
     const ex = levelData.cellX[levelData.endCell], ey = levelData.cellY[levelData.endCell];
     ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, tileSize*0.09);
     ctx.strokeRect(ex - tileSize*0.22, ey - tileSize*0.22, tileSize*0.44, tileSize*0.44);
-    if (levelData.iceCell >= 0) {
-      const ix = levelData.cellX[levelData.iceCell], iy = levelData.cellY[levelData.iceCell];
-      ctx.fillStyle = 'rgba(186,230,253,0.45)'; ctx.fillRect(ix - tileSize*0.5, iy - tileSize*0.5, tileSize, tileSize);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `${(tileSize*0.5)|0}px sans-serif`; ctx.fillText('❄', ix, iy);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `${(tileSize*0.55)|0}px sans-serif`;
+    for (let v=0; v<levelData.ice.length; v++) if (levelData.ice[v]) {
+      const x = levelData.cellX[v], y = levelData.cellY[v];
+      ctx.fillStyle = 'rgba(186,230,253,0.5)'; ctx.fillRect(x - tileSize*0.5, y - tileSize*0.5, tileSize, tileSize);
+      ctx.fillStyle = '#fff'; ctx.fillText('❄', x, y);
+    }
+    ctx.strokeStyle = '#fb923c'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(4, tileSize*0.14);
+    for (const e of levelData.walls) {
+      const a = (e/1024)|0, b = e%1024, x = (levelData.cellX[a]+levelData.cellX[b])/2, y = (levelData.cellY[a]+levelData.cellY[b])/2;
+      const dx = b-a === 1 ? 0 : tileSize*0.45, dy = b-a === 1 ? tileSize*0.45 : 0;
+      ctx.beginPath(); ctx.moveTo(x-dx, y-dy); ctx.lineTo(x+dx, y+dy); ctx.stroke();
     }
     // Hint path
     if (hintPath.length > 1) {
@@ -965,7 +1090,7 @@
       ctx.beginPath();
       for (let i = 0; i < hintPath.length; i++) {
         const p = hintPath[i], idx = p.r * cols + p.c;
-        if (i === 0) ctx.moveTo(levelData.cellX[idx], levelData.cellY[idx]);
+        if (i === 0 || idx === levelData.portalBCell) ctx.moveTo(levelData.cellX[idx], levelData.cellY[idx]);
         else ctx.lineTo(levelData.cellX[idx], levelData.cellY[idx]);
       }
       ctx.stroke(); ctx.setLineDash([]);
@@ -979,7 +1104,7 @@
       ctx.beginPath();
       for (let i = 0; i < path.length; i++) {
         const idx = path[i];
-        if (i === 0) ctx.moveTo(levelData.cellX[idx], levelData.cellY[idx]);
+        if (i === 0 || idx === levelData.portalBCell) ctx.moveTo(levelData.cellX[idx], levelData.cellY[idx]);
         else ctx.lineTo(levelData.cellX[idx], levelData.cellY[idx]);
       }
       ctx.stroke();
@@ -991,6 +1116,18 @@
       ctx.beginPath(); ctx.arc(headX, headY, Math.max(4, tileSize * 0.22), 0, 6.2831853); ctx.fill();
     }
 
+    // Portals stay visible above the path; swirl on teleport.
+    [[levelData.portalACell,'#22d3ee'],[levelData.portalBCell,'#c084fc']].forEach(([cell,color], side) => {
+      if (cell < 0) return;
+      const x = levelData.cellX[cell], y = levelData.cellY[cell], spin = now*0.004*(side ? -1 : 1);
+      ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, tileSize*0.09);
+      for (let k=0;k<3;k++) { ctx.beginPath(); ctx.arc(x, y, tileSize*0.34, spin+k*2.094, spin+k*2.094+1.3); ctx.stroke(); }
+      const w = (now - warpT) / 700;
+      if (warpT && w >= 0 && w < 1 && state.effects) for (let k=0;k<3;k++) {
+        const q = (w + k/3) % 1; ctx.globalAlpha = 1-w;
+        ctx.beginPath(); ctx.arc(x, y, tileSize*(side ? 0.2+q*1.6 : 1.8-q*1.6), 0, 6.2831853); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+    });
     // Pooled particles
     for (let i = 0; i < POOL_SIZE; i++) {
       const lf = pLife[i];
@@ -1012,10 +1149,18 @@
   }
 
   let dragId = null, lastX = 0, lastY = 0;
-  function iceBlocks(h, n) { return h === levelData.iceCell && path.length > 1 && n - h !== h - path[path.length-2]; }
+  let warpT = 0, noteEl = null, noteAt = 0;
+  function note(text) {
+    if (Date.now() - noteAt < 1200) return; noteAt = Date.now();
+    if (noteEl) noteEl.remove();
+    const d = noteEl = document.createElement('div'); d.textContent = text;
+    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:90px;padding:12px;border-radius:14px;background:#111827;border:1px solid #67e8f9;font-size:13px;text-align:center;z-index:50;pointer-events:none';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
+  }
+  function iceBlocks(h, n) { return levelData.ice[h] && path.length > 1 && n - h !== h - path[path.length-2]; }
   function isDeadEnd() {
     const h = path[path.length-1], cols = levelData.cols, c = h % cols;
-    return ![h-cols, h+cols, c ? h-1 : -1, c+1 < cols ? h+1 : -1].some(n => n >= 0 && levelData.gridMask[n] && !pathSet[n] && !iceBlocks(h, n) && n !== levelData.portalBCell && !(n === levelData.endCell && path.length !== levelData.solution.length - 1) && !(n === levelData.lockCell && !keyCollected));
+    return ![h-cols, h+cols, c ? h-1 : -1, c+1 < cols ? h+1 : -1].some(n => n >= 0 && levelData.gridMask[n] && !pathSet[n] && !levelData.walls.has(edge(h, n)) && !iceBlocks(h, n) && n !== levelData.portalBCell && !(n === levelData.endCell && path.length !== levelData.solution.length - 1) && !(n === levelData.lockCell && !keyCollected));
   }
   function deadEndReset() {
     const used = hintsUsed;
@@ -1054,9 +1199,16 @@
   document.getElementById('btnReplay').addEventListener('click', () => { document.getElementById('winModal').classList.remove('open'); replayActive = true; replayIdx = 1; replayAcc = 0; });
   document.getElementById('btnRetry').addEventListener('click', () => { document.getElementById('failModal').classList.remove('open'); loadLevel(state.currentLevel, isDailyMode); });
   document.getElementById('btnHint').addEventListener('click', () => {
-    if (isWon || isFailed || state.hints <= 0) return;
+    if (isWon || isFailed) return;
+    if (state.hints <= 0) {
+      if ((state.coins||0) < 50) { note('İpucu kalmadı. 1 ipucu = 50 jeton.'); return; }
+      state.coins -= 50; state.hints = 1; note('50 jetonla 1 ipucu alındı.');
+    }
     state.hints -= 1; hintsUsed += 1; hintCountEl.textContent = state.hints; saveState();
-    hintPath = levelData.solution.slice(0, Math.min(levelData.solution.length, path.length + 8));
+    const sol = levelData.solution; let ok = 0;
+    while (ok < path.length && sol[ok].r * levelData.cols + sol[ok].c === path[ok]) ok++;
+    if (ok < path.length) note('Yolun ' + ok + '. karodan sonra sapmış: kesikli çizgiye geri dön.');
+    hintPath = sol.slice(0, Math.min(sol.length, ok + 6));
   });
 
   const BRUSHES = ['classic', 'neon', 'rainbow'];
@@ -1112,6 +1264,7 @@
   document.getElementById('btnHomeSettings').addEventListener('click',()=>{buildLangButtons();syncBrushButtons();settingsModal.classList.add('open');});
   document.getElementById('btnHomeProgress').addEventListener('click',()=>openProgress());
   document.getElementById('btnHomeShop').addEventListener('click',()=>openShop());
+  document.getElementById('btnHomeWorlds').addEventListener('click',()=>openWorlds());
   document.getElementById('btnToggleHaptics').textContent=state.haptics?'AÇIK':'KAPALI';
   document.getElementById('btnToggleEffects').textContent=state.effects?'AÇIK':'KAPALI';
   syncHomeStats();
@@ -1120,6 +1273,7 @@
   document.getElementById('btnCloseSettings').addEventListener('click', () => settingsModal.classList.remove('open'));
   document.getElementById('btnCloseProgress').addEventListener('click',()=>document.getElementById('progressModal').classList.remove('open'));
   document.getElementById('btnCloseShop').addEventListener('click',()=>document.getElementById('shopModal').classList.remove('open'));
+  document.getElementById('btnCloseWorlds').addEventListener('click',()=>document.getElementById('worldModal').classList.remove('open'));
   document.getElementById('btnClaimDaily').addEventListener('click',()=>{if(state.lastDailyWin===dateKey()&&state.dailyClaimed!==dateKey()){state.dailyClaimed=dateKey();state.coins=(state.coins||0)+40;state.hints=(state.hints||0)+1;saveState();openProgress();syncHomeStats();}});
 
   document.querySelectorAll('.modal-bg').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg&&bg.id!=='winModal')bg.classList.remove('open');}));
