@@ -483,20 +483,20 @@
 
 
 /* v14.5 Lucky Chest: replace the former CSS-box chest with a bespoke sculpted illustration */
-.lucky-chest-scene{width:min(92vw,390px);height:280px;perspective:none;display:grid;place-items:center;filter:none}
-.lucky-chest-art{position:relative;width:100%;height:100%;overflow:visible;transform:translateY(4px) rotate(-1deg);transform-origin:50% 70%;animation:luckyChestIdle 3.1s ease-in-out infinite;filter:none}
-.chest-tap-target.tap-bounce.lucky-chest-art{animation:luckyChestHit .62s cubic-bezier(.18,.8,.25,1)}
-.chest-tap-target.rarity-rise.lucky-chest-art{animation:luckyChestUpgrade .95s cubic-bezier(.16,.85,.25,1)}
-.chest-screen.opening.lucky-chest-art{animation:luckyChestOpen .9s ease-in-out forwards}
-.lucky-chest-lid{will-change:transform;transform-box:fill-box;transform-origin:50% 100%;transition:transform .82s cubic-bezier(.18,.78,.22,1)}
+.lucky-chest-scene{width:min(92vw,390px);height:280px;perspective:none;display:grid;place-items:center;filter:drop-shadow(0 25px 24px #0008)}
+.lucky-chest-art{position:relative;width:100%;height:100%;overflow:visible;transform:translateY(4px) rotate(-1deg);transform-origin:50% 70%;animation:luckyChestIdle 3.1s ease-in-out infinite;filter:drop-shadow(0 8px 5px #0005);backface-visibility:hidden}
+.chest-tap-target.tap-bounce .lucky-chest-art{animation:luckyChestHit .62s cubic-bezier(.18,.8,.25,1)}
+.chest-tap-target.rarity-rise .lucky-chest-art{animation:luckyChestUpgrade .95s cubic-bezier(.18,.8,.25,1)}
+.chest-screen.opening .lucky-chest-art{animation:luckyChestOpen 1.05s cubic-bezier(.18,.8,.22,1) forwards}
+.lucky-chest-lid{will-change:transform;transform-box:fill-box;transform-origin:50% 100%;transition:transform .82s cubic-bezier(.18,.78,.22,1);backface-visibility:hidden}
 .chest-screen.opening .lucky-chest-lid{transform:translateY(-42px) rotate(-34deg)}
 .lucky-chest-scene:after{content:"";position:absolute;left:50%;top:45%;width:30px;height:30px;border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 28px 18px var(--chest-main),0 0 90px 42px var(--chest-main)}
 .chest-screen.opening .lucky-chest-scene:after{animation:chestCoreFlash .95s ease-out .28s both}
 @keyframes chestCoreFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:.9;transform:translate(-50%,-80%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-150%) scale(5)}}
-.chest-screen.rarity-1.lucky-chest-art{filter:drop-shadow(0 0 13px #dceaff88) drop-shadow(0 8px 5px #0005)}
-.chest-screen.rarity-2.lucky-chest-art{filter:none}
-.chest-screen.rarity-3.lucky-chest-art{filter:none}
-.chest-screen.rarity-4.lucky-chest-art{filter:none}
+.chest-screen.rarity-1 .lucky-chest-art{filter:drop-shadow(0 0 13px #dceaff88) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-2 .lucky-chest-art{filter:sepia(.15) saturate(1.35) drop-shadow(0 0 19px #ff9b3d) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-3 .lucky-chest-art{filter:hue-rotate(35deg) saturate(1.3) drop-shadow(0 0 24px #b879ff) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-4 .lucky-chest-art{filter:hue-rotate(125deg) saturate(1.2) drop-shadow(0 0 28px #fff) drop-shadow(0 8px 5px #0005)}
 .chest-screen.rarity-1 .lucky-chest-art #lcWood{stop-color:#f5fbff}.chest-screen.rarity-1 .lucky-chest-art #lcLid{stop-color:#e4edf8}
 .chest-screen.rarity-2 .lucky-chest-art #lcWood{stop-color:#ffb34f}.chest-screen.rarity-2 .lucky-chest-art #lcLid{stop-color:#ffdc8a}
 .chest-screen.rarity-3 .lucky-chest-art #lcWood{stop-color:#bd82f0}.chest-screen.rarity-3 .lucky-chest-art #lcLid{stop-color:#ead0ff}
