@@ -298,6 +298,41 @@
 .chest-visual{font-size:64px;line-height:1.25;margin:8px auto;text-shadow:0 8px 20px #0002;animation:chestFloat 1.8s ease-in-out infinite}
 .chest-stars{font-size:24px;letter-spacing:4px;margin:4px 0}.chest-visual.legendary{background:linear-gradient(120deg,#fff,#e7d9ff,#b8fff4,#fff0bd,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #fff)}.chest-steps{font-size:12px;color:var(--muted,#aab4ca);margin:5px 0 14px}
 @keyframes chestFloat{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes chestBurst{0%{opacity:0;transform:scale(.65)}35%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.35)}}
+/* Dedicated full-screen chest opening experience */
+#chestModal{padding:0;align-items:stretch;justify-content:stretch;background:#090d18;z-index:180;backdrop-filter:none}
+#chestModal.open{display:flex}
+.chest-screen{--chest-main:#d9e1e8;--chest-glow:rgba(217,225,232,.22);position:relative;width:100%;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 20px);color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 43%,var(--chest-glow),transparent 48%),linear-gradient(165deg,#202b3c,#101827 62%,#090f1b);transition:background .45s ease}
+.chest-screen:before,.chest-screen:after{content:"";position:absolute;pointer-events:none;border-radius:50%;width:280px;height:280px;border:1px solid color-mix(in srgb,var(--chest-main),transparent 68%);opacity:.28;top:34%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 24px color-mix(in srgb,var(--chest-main),transparent 92%),0 0 0 50px color-mix(in srgb,var(--chest-main),transparent 95%)}
+.chest-screen:after{width:360px;height:360px;opacity:.13;transform:translate(-50%,-50%) rotate(24deg)}
+.chest-screen.rarity-1{--chest-main:#d9e1e8;--chest-glow:rgba(217,225,232,.2);background:radial-gradient(ellipse at 50% 43%,#d9e1e82b,transparent 48%),linear-gradient(165deg,#283443,#121b2a 65%,#090f1b)}
+.chest-screen.rarity-2{--chest-main:#ff9b3d;--chest-glow:rgba(255,155,61,.28);background:radial-gradient(ellipse at 50% 43%,#ff9b3d42,transparent 48%),linear-gradient(165deg,#49301f,#211a20 65%,#100f18)}
+.chest-screen.rarity-3{--chest-main:#a66be8;--chest-glow:rgba(166,107,232,.3);background:radial-gradient(ellipse at 50% 43%,#a66be84a,transparent 48%),linear-gradient(165deg,#342448,#19172e 65%,#0d1020)}
+.chest-screen.rarity-4{--chest-main:#f8f4ff;--chest-glow:rgba(207,224,255,.34);background:radial-gradient(ellipse at 50% 43%,#e7d9ff65,transparent 48%),radial-gradient(ellipse at 12% 10%,#b8fff42a,transparent 35%),linear-gradient(165deg,#3b3a53,#1b2037 65%,#0d1423)}
+/* The chest shell itself changes material with rarity, not just the backdrop. */
+.chest-screen.rarity-1 #chestBodyGrad stop:nth-child(1){stop-color:#f7fbff}.chest-screen.rarity-1 #chestBodyGrad stop:nth-child(2){stop-color:#aebdce}.chest-screen.rarity-1 #chestBodyGrad stop:nth-child(3){stop-color:#536477}
+.chest-screen.rarity-1 #chestLidGrad stop:nth-child(1){stop-color:#fff}.chest-screen.rarity-1 #chestLidGrad stop:nth-child(2){stop-color:#dce6f0}.chest-screen.rarity-1 #chestLidGrad stop:nth-child(3){stop-color:#8495a8}
+.chest-screen.rarity-2 #chestBodyGrad stop:nth-child(1){stop-color:#ffe0a0}.chest-screen.rarity-2 #chestBodyGrad stop:nth-child(2){stop-color:#e77d27}.chest-screen.rarity-2 #chestBodyGrad stop:nth-child(3){stop-color:#813b20}
+.chest-screen.rarity-3 #chestBodyGrad stop:nth-child(1){stop-color:#f0d6ff}.chest-screen.rarity-3 #chestBodyGrad stop:nth-child(2){stop-color:#9856d5}.chest-screen.rarity-3 #chestBodyGrad stop:nth-child(3){stop-color:#45206f}
+.chest-screen.rarity-3 #chestLidGrad stop:nth-child(1){stop-color:#fff0ff}.chest-screen.rarity-3 #chestLidGrad stop:nth-child(2){stop-color:#bd83ed}.chest-screen.rarity-3 #chestLidGrad stop:nth-child(3){stop-color:#63358f}
+.chest-screen.rarity-4 #chestBodyGrad stop:nth-child(1){stop-color:#fff}.chest-screen.rarity-4 #chestBodyGrad stop:nth-child(2){stop-color:#d8e8ff}.chest-screen.rarity-4 #chestBodyGrad stop:nth-child(3){stop-color:#a9b4d5}
+.chest-screen.rarity-4 #chestLidGrad stop:nth-child(1){stop-color:#fff}.chest-screen.rarity-4 #chestLidGrad stop:nth-child(2){stop-color:#e8dfff}.chest-screen.rarity-4 #chestLidGrad stop:nth-child(3){stop-color:#b8fff4}
+.chest-screen.rarity-4 #chestMetalGrad stop:nth-child(1){stop-color:#fff}.chest-screen.rarity-4 #chestMetalGrad stop:nth-child(2){stop-color:#f3c8f4}.chest-screen.rarity-4 #chestMetalGrad stop:nth-child(3){stop-color:#a9e9e6}
+
+.chest-close{position:absolute;z-index:3;right:18px;top:calc(env(safe-area-inset-top) + 12px);width:42px;height:42px;border-radius:50%;border:1px solid #ffffff35;background:#ffffff16;color:#fff;font-size:29px;line-height:1;box-shadow:0 5px 18px #0004}
+.chest-screen-head{position:relative;z-index:1;margin:5px 0 10px}.chest-kicker{font-size:10px;letter-spacing:.22em;font-weight:1000;color:var(--chest-main);opacity:.9}.chest-screen-head h2{font-size:28px;letter-spacing:-.03em;margin:7px 0 4px;color:#fff}.chest-screen-head p{margin:0;color:#d6dce8;font-size:12px}
+.chest-content{position:relative;z-index:1;min-height:23px;margin:0 0 2px;font-size:12px;color:#ffffffb8}
+.chest-tap-target{position:relative;z-index:1;width:min(82vw,340px);height:min(45vh,310px);min-height:230px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chest-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 20px #0008);animation:chestIdle 2.5s ease-in-out infinite;transform-origin:50% 80%}
+.chest-lid-group{transform-box:fill-box;transform-origin:50% 100%;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.chest-screen.rarity-2 .chest-svg{filter:drop-shadow(0 0 17px #ff9b3d77) drop-shadow(0 22px 20px #0008)}.chest-screen.rarity-3 .chest-svg{filter:drop-shadow(0 0 20px #b879ff88) drop-shadow(0 22px 20px #0008)}.chest-screen.rarity-4 .chest-svg{filter:drop-shadow(0 0 24px #e9e2ffbb) drop-shadow(0 22px 20px #0008)}
+.chest-tap-target.tap-bounce .chest-svg{animation:chestBounce .48s cubic-bezier(.2,.8,.3,1)}.chest-tap-target.rarity-rise .chest-svg{animation:chestRise .85s cubic-bezier(.18,.8,.2,1)}.chest-tap-target.opening .chest-svg{animation:chestOpenShake .7s ease-in-out forwards}.chest-tap-target.opening .chest-lid-group{transform:translateY(-31px) rotate(-18deg)}
+.chest-tap-hint{position:absolute;bottom:12px;font-size:10px;letter-spacing:.16em;font-weight:1000;color:#fff9;text-shadow:0 2px 5px #0008}
+.chest-stars{position:relative;z-index:1;font-size:25px;letter-spacing:6px;margin:0;color:var(--chest-main);text-shadow:0 0 18px var(--chest-glow)}.chest-rarity-name{position:relative;z-index:1;font-size:15px;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 14px;color:var(--chest-main)}
+.chest-tap-marks{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;min-height:54px;align-items:center}.chest-mark{padding:0;cursor:pointer;appearance:none;-webkit-appearance:none;width:47px;height:47px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--chest-main),white 25%);background:linear-gradient(145deg,#ffffff25,#00000020);color:#fff;font-size:21px;font-weight:1000;box-shadow:0 5px 0 #0004,inset 0 1px #fff6;transition:transform .28s,opacity .28s,background .28s}.chest-mark.spent{opacity:.24;transform:scale(.68);background:#0005;border-color:#ffffff30;box-shadow:inset 0 2px 7px #0008}.chest-mark.spent:after{content:"";width:12px;height:3px;background:#fff8;border-radius:3px}
+.chest-step-caption{position:relative;z-index:1;margin:10px 0 4px;font-size:12px;color:#e0e6ef}.chest-reward-message{position:relative;z-index:1;min-height:34px;margin-top:6px;padding:0 12px;color:#fff;font-size:13px;font-weight:800}
+@keyframes chestIdle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}@keyframes chestBounce{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-24px) rotate(-7deg) scale(1.05)}55%{transform:translateY(3px) rotate(5deg) scale(.98)}78%{transform:translateY(-8px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}@keyframes chestRise{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-38px) rotate(9deg) scale(1.12)}58%{transform:translateY(-15px) rotate(-8deg) scale(1.08)}100%{transform:translateY(0) rotate(0) scale(1)}}@keyframes chestOpenShake{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-8px) rotate(-5deg)}45%{transform:translateY(0) rotate(5deg)}70%{transform:translateY(-5px) rotate(-3deg)}}
+@media(max-height:690px){.chest-tap-target{height:37vh;min-height:185px}.chest-screen{padding-top:calc(env(safe-area-inset-top) + 15px)}.chest-screen-head h2{font-size:24px}.chest-mark{width:42px;height:42px}}
+
 #pikoDock{pointer-events:none}#pikoBubble,#pikoAvatar{pointer-events:auto}
 
 
@@ -494,10 +529,38 @@
   <div class="inventory-tabs" id="inventoryTabs"><button class="inventory-tab active" data-inv="themes">Temalar</button><button class="inventory-tab" data-inv="effects">Efektler</button><button class="inventory-tab" data-inv="hints">İpuçları</button><button class="inventory-tab" data-inv="other">Diğer</button></div>
   <div class="inventory-grid" id="inventoryGrid"></div><button class="btn-secondary" id="btnCloseInventory">KAPAT</button>
 </div></div>
-<div class="modal-bg" id="chestModal"><div class="modal">
-  <h2>🎁 Sandık Koleksiyonu</h2><p id="chestCountText">Biriktirdiğin sandıkları aç.</p><div id="chestContents"></div>
-  <button class="btn-primary" id="btnChestAction">SANDIĞI SEÇ</button><button class="btn-secondary" id="btnCloseChests">KAPAT</button>
-</div></div>
+<div class="modal-bg" id="chestModal" aria-label="Sandık açma ekranı">
+  <section class="chest-screen rarity-1" id="chestScreen">
+    <button class="chest-close" id="btnCloseChests" aria-label="Sandıkları kapat">×</button>
+    <div class="chest-screen-head"><div class="chest-kicker">ZENPATH • ÖDÜL ODASI</div><h2>Sandığını Aç</h2><p id="chestCountText">Biriktirdiğin sandıkları aç.</p></div>
+    <div id="chestContents" class="chest-content"></div>
+    <button class="chest-tap-target" id="chestTapTarget" type="button" aria-label="Sandığa dokun">
+      <svg class="chest-svg" viewBox="0 0 240 190" role="img" aria-label="Özel tasarım sandık">
+        <defs>
+          <linearGradient id="chestBodyGrad" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#ffcb73"/><stop offset=".5" stop-color="#dc792e"/><stop offset="1" stop-color="#8d3c1d"/></linearGradient>
+          <linearGradient id="chestLidGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe5a3"/><stop offset=".45" stop-color="#f49a42"/><stop offset="1" stop-color="#a94e25"/></linearGradient>
+          <linearGradient id="chestMetalGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4c9"/><stop offset=".5" stop-color="#d7a64d"/><stop offset="1" stop-color="#8e642c"/></linearGradient>
+          <filter id="chestSvgShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <ellipse cx="120" cy="166" rx="83" ry="12" fill="#000" opacity=".25" filter="url(#chestSvgShadow)"/>
+        <g class="chest-lid-group"><path d="M39 78 Q40 36 79 27 L160 27 Q199 37 201 78 L190 96 L50 96Z" fill="url(#chestLidGrad)" stroke="#713b22" stroke-width="7"/><path d="M56 72 Q61 43 84 39 L156 39 Q180 43 185 72" fill="none" stroke="#fff2c5" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M42 78 H198" stroke="url(#chestMetalGrad)" stroke-width="10"/></g>
+        <path d="M45 83 H195 L187 154 Q185 163 176 163 H64 Q55 163 53 154Z" fill="url(#chestBodyGrad)" stroke="#713b22" stroke-width="7"/>
+        <path d="M66 91 V154 M174 91 V154" stroke="url(#chestMetalGrad)" stroke-width="12"/>
+        <path d="M48 111 H192" stroke="#6e351e" stroke-width="5" opacity=".65"/>
+        <path d="M110 87 H130 V164 H110Z" fill="url(#chestMetalGrad)" stroke="#805329" stroke-width="3"/>
+        <rect x="103" y="112" width="34" height="37" rx="10" fill="url(#chestMetalGrad)" stroke="#805329" stroke-width="4"/>
+        <circle cx="120" cy="129" r="5" fill="#74431f"/><path d="M120 133 V140" stroke="#74431f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M63 94 L63 149 M177 94 L177 149" stroke="#fff0bf" stroke-width="2" opacity=".45"/>
+      </svg>
+      <span class="chest-tap-hint" id="chestTapHint">DOKUN VE ŞANSINI DENE</span>
+    </button>
+    <div class="chest-stars" id="chestStars"></div>
+    <div class="chest-rarity-name" id="chestRarityName">Sıradan Sandık</div>
+    <div class="chest-tap-marks" id="chestTapMarks" aria-label="Sandık dokunuş hakları"></div>
+    <p class="chest-step-caption" id="chestStepCaption">4 dokunuş hakkın var.</p>
+    <div class="chest-reward-message" id="chestRewardMessage" aria-live="polite"></div>
+  </section>
+</div>
 <div id="pikoDock" class="hidden" aria-live="polite">
  <div id="pikoBubble"><button id="pikoClose" aria-label="Mesajı kapat">×</button><strong>PIKO • YOL ARKADAŞIN</strong><span id="pikoText">Merhaba! Birlikte bütün yolları bulacağız.</span></div>
  <svg id="pikoAvatar" viewBox="0 0 120 120" role="img" aria-label="Piko, sevimli yeşil geko rehber"><defs><linearGradient id="pikoSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8f27a"/><stop offset="1" stop-color="#65c878"/></linearGradient><linearGradient id="pikoBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c5"/><stop offset="1" stop-color="#f4d99a"/></linearGradient></defs><path d="M26 82 C7 91 10 109 28 105 C42 102 38 91 29 94" fill="none" stroke="#75c978" stroke-width="10" stroke-linecap="round"/><ellipse cx="62" cy="74" rx="35" ry="29" fill="url(#pikoSkin)"/><ellipse cx="63" cy="82" rx="22" ry="15" fill="url(#pikoBelly)"/><path d="M36 65 C27 48 35 24 57 19 C80 13 98 29 94 51 C91 69 73 76 54 71Z" fill="url(#pikoSkin)"/><ellipse cx="48" cy="43" rx="13" ry="16" fill="#fff"/><ellipse cx="78" cy="41" rx="13" ry="16" fill="#fff"/><ellipse cx="51" cy="45" rx="6" ry="9" fill="#283b39"/><ellipse cx="75" cy="43" rx="6" ry="9" fill="#283b39"/><circle cx="53" cy="42" r="2.5" fill="#fff"/><circle cx="77" cy="40" r="2.5" fill="#fff"/><path d="M57 58 Q65 65 75 57" fill="none" stroke="#8c5948" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="56" r="5" fill="#ff9b91" opacity=".8"/><circle cx="88" cy="54" r="5" fill="#ff9b91" opacity=".8"/><path d="M43 94l-5 8m26-2v8m20-13 7 7" stroke="#65b96d" stroke-width="7" stroke-linecap="round"/></svg>
@@ -862,15 +925,45 @@
   document.querySelectorAll('.inventory-tab').forEach(b=>b.addEventListener('click',()=>{inventoryCategory=b.dataset.inv;renderInventory();}));
   function openChests(){selectedChestIndex=0;renderChest();document.getElementById('chestModal').classList.add('open');}
   function chestColor(r){return ['#d9e1e8','#ff9b3d','#a66be8','#f8f4ff'][r-1]||'#d9e1e8';}
-  function renderChest(){const box=document.getElementById('chestContents'),btn=document.getElementById('btnChestAction');box.innerHTML='';const list=state.chests||[];document.getElementById('chestCountText').textContent=list.length+' sandık bekliyor';if(!list.length){box.innerHTML='<div class="chest-visual">🧰</div><p>Henüz sandığın yok. Her 5 yeni bölümde bir sandık kazanırsın. 7 günlük giriş serisinin son günü Efsanevi sandık verir.</p>';btn.textContent='TAMAM';btn.disabled=true;return;}btn.disabled=false;selectedChestIndex=Math.min(selectedChestIndex,list.length-1);const c=list[selectedChestIndex];const rarity=Math.max(1,Math.min(4,c.rarity||1));const names=['Sıradan','Nadir','Epik','Efsanevi'];const kindNames={hint:'İpucu Sandığı',cosmetic:'Kozmetik Sandığı',master:'Usta Sandığı',daily:'Günlük Efsanevi Sandık'};const required=rarity===4?1:4;box.innerHTML=`<div class="chest-visual ${rarity===4?'legendary':''}" style="filter:drop-shadow(0 0 16px ${chestColor(rarity)});">${rarity===4?'👑🎁':rarity===3?'💜🎁':rarity===2?'🧡🎁':'🎁'}</div><div class="chest-stars" style="color:${chestColor(rarity)}">${'★'.repeat(rarity)}</div><b>${names[rarity-1]} • ${kindNames[c.kind]||'Ödül Sandığı'}</b><div class="chest-steps">${c.taps||0}/${required} dokunuş • ${rarity===4?'Efsanevi sandıkta 1 hazırlık dokunuşu':'Her dokunuş nadirliği yükseltme şansı verir'}</div>`;btn.textContent=(c.taps||0)<required?'SANDIĞI YÜKSELT':'SANDIĞI AÇ';}
-  function chestBurst(rarity){const colors=['#e8edf2','#ff9b3d','#a66be8','#f7f4ff'];const tones=[[440,554],[523,659,784],[392,523,784,988],[523,659,784,1047,1318]][rarity-1]||[440];tones.forEach((n,i)=>setTimeout(()=>playTone(n,.22,.055,'sine'),i*75));if(!state.effects)return;const fx=document.createElement('div');fx.textContent=rarity===4?'✦ ✧ ✦':'✦ ✧';fx.style.cssText=`position:fixed;inset:0;z-index:170;display:grid;place-items:center;pointer-events:none;font-size:${48+rarity*14}px;font-weight:1000;color:${colors[rarity-1]};text-shadow:0 0 12px ${colors[rarity-1]},0 0 35px ${colors[rarity-1]};background:radial-gradient(circle,${colors[rarity-1]}33,transparent 68%);animation:chestBurst .85s ease-out forwards`;document.body.appendChild(fx);setTimeout(()=>fx.remove(),900);}
-  function chestAction(){const list=state.chests||[];if(!list.length)return;const c=list[selectedChestIndex],required=c.rarity===4?1:4;c.taps=c.taps||0;if(c.taps<required){c.taps++;const chance=c.rarity===4?0.0:.24;if(c.rarity<4&&Math.random()<chance){c.rarity++;if(c.rarity===4)c.taps=0;playTone(740,.22,.06,'sine');pikoSay(['Sandığın nadirliği yükseldi! Güzel bir sürpriz yaklaşıyor.','Işıltısı arttı! Şansımız yükseliyor!']);}saveState();renderChest();return;}
-    const rarity=c.rarity||1,kind=c.kind||'hint';let reward='';chestBurst(rarity);
-    if(kind==='cosmetic'){const owned=state.purchasedStyles||['classic'];const candidates=SHOP_STYLES.filter(x=>!owned.includes(x.id));if(candidates.length){const item=candidates[Math.floor(Math.random()*candidates.length)];owned.push(item.id);state.inventory.push({id:item.id,type:'effect',name:item.name});reward=item.name+' efekti';}else{state.coins+=rarity*180;reward=(rarity*180)+' jeton';}}
-    else if(kind==='master'||kind==='daily'){const coins=[100,240,500,900][rarity-1],hints=[1,2,5,8][rarity-1];state.coins+=coins;state.hints+=hints;reward=coins+' jeton + '+hints+' ipucu';if(rarity===4&&Math.random()<.5){const candidates=SHOP_THEMES.filter(x=>!(state.ownedThemes||[]).includes(x.id));if(candidates.length){const th=candidates[0];state.ownedThemes.push(th.id);state.inventory.push({id:th.id,type:'theme',name:th.name,index:th.index});reward+=' + '+th.name+' teması';}}}
-    else{const coins=[60,150,320,650][rarity-1],hints=[2,3,5,8][rarity-1];if(Math.random()<.55){state.hints+=hints;reward=hints+' ipucu';}else{state.coins+=coins;reward=coins+' jeton';}}
-    list.splice(selectedChestIndex,1);saveState();syncHomeStats();pikoSay('Sandığı açtık! Ödülün: '+reward,6500);renderChest();}
-  document.getElementById('btnChestAction').addEventListener('click',chestAction);
+  function renderChest(){
+    const box=document.getElementById('chestContents'),screen=document.getElementById('chestScreen'),tap=document.getElementById('chestTapTarget'),marks=document.getElementById('chestTapMarks'),hint=document.getElementById('chestTapHint');
+    const list=state.chests||[];document.getElementById('chestCountText').textContent=list.length+' sandık bekliyor';
+    document.getElementById('chestRewardMessage').textContent='';
+    box.textContent='';marks.innerHTML='';tap.className='chest-tap-target';
+    if(!list.length){screen.className='chest-screen rarity-1';tap.disabled=true;tap.style.display='none';document.getElementById('chestStars').textContent='';document.getElementById('chestRarityName').textContent='Sandık kalmadı';document.getElementById('chestStepCaption').textContent='Yeni sandıklar kazandığında burada görünecek.';hint.textContent='';box.innerHTML='<div style="font-size:54px;margin:12px 0 4px">✧</div>';return;}
+    tap.disabled=false;tap.style.display='';selectedChestIndex=Math.min(selectedChestIndex,list.length-1);
+    const c=list[selectedChestIndex],rarity=Math.max(1,Math.min(4,Number(c.rarity)||1)),required=rarity===4?1:4,taps=Math.min(required,Number(c.taps)||0);
+    const names=['Sıradan','Nadir','Epik','Efsanevi'];const kindNames={hint:'İpucu Sandığı',cosmetic:'Kozmetik Sandığı',master:'Usta Sandığı',daily:'Günlük Sandık'};
+    screen.className='chest-screen rarity-'+rarity;
+    document.getElementById('chestStars').textContent='★'.repeat(rarity);
+    document.getElementById('chestRarityName').textContent=names[rarity-1]+' • '+(kindNames[c.kind]||'Ödül Sandığı');
+    for(let i=0;i<required;i++){const m=document.createElement('button');m.type='button';m.className='chest-mark'+(i<taps?' spent':'');m.textContent=i<taps?'':'?';m.setAttribute('aria-label',i<taps?'Kullanıldı':'Dokunuş hakkı');m.disabled=i<taps;m.addEventListener('click',chestAction);marks.appendChild(m);}
+    const left=required-taps;
+    document.getElementById('chestStepCaption').textContent=left>0?(rarity===4?'Efsanevi sandık için 1 dokunuş hakkın var.':left+' dokunuş hakkın kaldı. Her dokunuş nadirliği yükseltebilir.'):'Hakların doldu! Bir sonraki dokunuşta sandık açılacak.';
+    hint.textContent=left>0?'DOKUN VE ŞANSINI DENE':'SANDIĞI AÇMAK İÇİN DOKUN';
+  }
+  function chestBurst(rarity){const colors=['#e8edf2','#ff9b3d','#a66be8','#f7f4ff'];const tones=[[440,554],[523,659,784],[392,523,784,988],[523,659,784,1047,1318]][rarity-1]||[440];tones.forEach((n,i)=>setTimeout(()=>playTone(n,.22,.055,'sine'),i*75));const fx=document.createElement('div');fx.textContent=rarity===4?'✦ ✧ ✦ ✧ ✦':'✦ ✧ ✦';fx.style.cssText=`position:fixed;inset:0;z-index:190;display:grid;place-items:center;pointer-events:none;font-size:${48+rarity*14}px;font-weight:1000;color:${colors[rarity-1]};text-shadow:0 0 12px ${colors[rarity-1]},0 0 35px ${colors[rarity-1]};background:radial-gradient(circle,${colors[rarity-1]}55,transparent 68%);animation:chestBurst 1s ease-out forwards`;document.body.appendChild(fx);setTimeout(()=>fx.remove(),1050);}
+  let chestActionBusy=false;
+  function chestAction(){
+    const list=state.chests||[];if(!list.length||chestActionBusy)return;const c=list[selectedChestIndex];if(!c)return;
+    const rarity=Math.max(1,Math.min(4,Number(c.rarity)||1)),required=rarity===4?1:4;c.taps=Math.max(0,Number(c.taps)||0);
+    const tap=document.getElementById('chestTapTarget');tap.classList.remove('tap-bounce','rarity-rise','opening');
+    if(c.taps<required){c.taps++;let upgraded=false;const chance=rarity===4?0:.24;if(rarity<4&&Math.random()<chance){c.rarity=rarity+1;upgraded=true;if(c.rarity===4)c.taps=0;playTone(740,.22,.06,'sine');chestBurst(c.rarity);}
+      void tap.offsetWidth;tap.classList.add(upgraded?'rarity-rise':'tap-bounce');
+      if(upgraded){document.getElementById('chestRewardMessage').textContent='✦ Nadirlik yükseldi! '+(['','Sıradan','Nadir','Epik','Efsanevi'][c.rarity])+' sandık!';}
+      else{playTone(260+ c.taps*95,.12,.05,'triangle');}
+      saveState();renderChest();if(upgraded){tap.classList.add('rarity-rise');document.getElementById('chestRewardMessage').textContent='✦ Nadirlik yükseldi! '+(['','Sıradan','Nadir','Epik','Efsanevi'][c.rarity])+' sandık!';}else{tap.classList.add('tap-bounce');}return;
+    }
+    // The next touch after the question marks are spent opens the chest.
+    chestActionBusy=true;tap.classList.add('opening');playTone(180,.18,.07,'sine');setTimeout(()=>{
+      const openRarity=Math.max(1,Math.min(4,Number(c.rarity)||1)),kind=c.kind||'hint';let reward='';chestBurst(openRarity);
+      if(kind==='cosmetic'){const owned=state.purchasedStyles||['classic'];const candidates=SHOP_STYLES.filter(x=>!owned.includes(x.id));if(candidates.length){const item=candidates[Math.floor(Math.random()*candidates.length)];owned.push(item.id);state.purchasedStyles=owned;state.inventory.push({id:item.id,type:'effect',name:item.name});reward=item.name+' efekti';}else{state.coins+=openRarity*180;reward=(openRarity*180)+' jeton';}}
+      else if(kind==='master'||kind==='daily'){const coins=[100,240,500,900][openRarity-1],hints=[1,2,5,8][openRarity-1];state.coins+=coins;state.hints+=hints;reward=coins+' jeton + '+hints+' ipucu';if(openRarity===4&&Math.random()<.5){const candidates=SHOP_THEMES.filter(x=>!(state.ownedThemes||[]).includes(x.id));if(candidates.length){const th=candidates[0];state.ownedThemes.push(th.id);state.inventory.push({id:th.id,type:'theme',name:th.name,index:th.index});reward+=' + '+th.name+' teması';}}}
+      else{const coins=[60,150,320,650][openRarity-1],hints=[2,3,5,8][openRarity-1];if(Math.random()<.55){state.hints+=hints;reward=hints+' ipucu';}else{state.coins+=coins;reward=coins+' jeton';}}
+      list.splice(selectedChestIndex,1);saveState();syncHomeStats();document.getElementById('chestRewardMessage').textContent='🎉 Kazandın: '+reward; pikoSay('Sandığı açtık! Ödülün: '+reward,6500);chestActionBusy=false;renderChest();document.getElementById('chestRewardMessage').textContent='🎉 Kazandın: '+reward;
+    },760);
+  }
+  document.getElementById('chestTapTarget').addEventListener('click',chestAction);
   document.getElementById('btnCloseChests').addEventListener('click',()=>document.getElementById('chestModal').classList.remove('open'));
   document.getElementById('btnCloseInventory').addEventListener('click',()=>document.getElementById('inventoryModal').classList.remove('open'));
   document.getElementById('btnHomeInventory').addEventListener('click',openInventory);document.getElementById('btnHomeChests').addEventListener('click',openChests);
@@ -1340,12 +1433,21 @@
     ctx.save();ctx.lineCap='round';
     for (const e of levelData.walls) {
       const a=(e/1024)|0,b=e%1024,x=(levelData.cellX[a]+levelData.cellX[b])/2,y=(levelData.cellY[a]+levelData.cellY[b])/2;
-      const horizontal=b-a===1, dx=horizontal?tileSize*.40:tileSize*.105, dy=horizontal?tileSize*.105:tileSize*.40;
-      const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);g.addColorStop(0,wallColor);g.addColorStop(1,th.tileOff||wallColor);
-      ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=tileSize*.035;ctx.fillStyle=g;
-      roundRectPath(ctx,x-dx,y-dy,dx*2,dy*2,Math.max(2,tileSize*.06));ctx.fill();
-      ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.42)';ctx.lineWidth=Math.max(1,tileSize*.018);
-      ctx.beginPath();if(horizontal){ctx.moveTo(x-dx*.62,y);ctx.lineTo(x+dx*.62,y);}else{ctx.moveTo(x,y-dy*.62);ctx.lineTo(x,y+dy*.62);}ctx.stroke();
+      // A wall sits ON the blocked edge: horizontal neighbours need a vertical barrier,
+      // vertical neighbours need a horizontal barrier. This makes the blocked passage unmistakable.
+      const horizontal=b-a===1, dx=horizontal?tileSize*.105:tileSize*.43, dy=horizontal?tileSize*.43:tileSize*.105;
+      const depth=Math.max(3,tileSize*.055), radius=Math.max(3,tileSize*.075);
+      ctx.save();ctx.shadowColor='rgba(0,0,0,.48)';ctx.shadowBlur=tileSize*.13;ctx.shadowOffsetY=tileSize*.045;
+      ctx.fillStyle='#713b20';roundRectPath(ctx,x-dx-depth*.5,y-dy-depth*.5,dx*2+depth,dy*2+depth,radius+2);ctx.fill();
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);g.addColorStop(0,'#ffe09a');g.addColorStop(.22,'#ffb34f');g.addColorStop(.58,'#f0782d');g.addColorStop(1,'#b84920');
+      ctx.fillStyle=g;roundRectPath(ctx,x-dx,y-dy,dx*2,dy*2,radius);ctx.fill();
+      ctx.strokeStyle='#7b351d';ctx.lineWidth=Math.max(1.8,tileSize*.045);roundRectPath(ctx,x-dx,y-dy,dx*2,dy*2,radius);ctx.stroke();
+      ctx.strokeStyle='rgba(255,245,210,.92)';ctx.lineWidth=Math.max(1.2,tileSize*.025);ctx.lineCap='round';
+      ctx.beginPath();if(horizontal){ctx.moveTo(x,y-dy*.72);ctx.lineTo(x,y+dy*.72);}else{ctx.moveTo(x-dx*.72,y);ctx.lineTo(x+dx*.72,y);}ctx.stroke();
+      // Raised rivets at both ends emphasize the exact blocked edge.
+      ctx.fillStyle='#ffe5ad';for(const sign of [-1,1]){ctx.beginPath();ctx.arc(horizontal?x:x+sign*dx*.72,horizontal?y+sign*dy*.72:y,Math.max(1.5,tileSize*.035),0,Math.PI*2);ctx.fill();}
+      ctx.restore();
     }ctx.restore();
     const G = levelData.check;
     // Every special tile receives the same material language as the selected theme:

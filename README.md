@@ -33,3 +33,7 @@ This is a partial implementation, not the complete redesign originally requested
 ## 13.1 güncellemesi
 
 13.1 ile Piko mesajları kapatılabilir ve daha az yer kaplayan bir alana taşındı; oyun içi uyarılar Piko'ya yönlendirildi. Envanter, sandık koleksiyonu, 1.500 jetonluk Rota Taraması, marketten alınan Neon/Gökkuşağı efektleri ve tema ile değişen karo yüzeyleri eklendi. Ayrıntılar için `UPDATE_13_1.md` ve `TEST_REPORT_13_1.md` dosyalarına bakın.
+
+
+## 14.2 sandık odası ve duvar
+Tam ekran animasyonlu sandık açma deneyimi ve kenar yönü belirginleştirilmiş turuncu duvar çizimi eklendi. Ayrıntılar ve test sınırları için `UPDATE_14_2.md`.
