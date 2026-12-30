@@ -268,32 +268,17 @@
   .steps-meter{font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)}
   @media(max-width:380px){.shop-grid{gap:6px}.shop-item{padding:10px 7px}}
 
-/* ZENPATH 13.0 — complete visual system refresh */
-:root{--ui-ink:#242333;--ui-paper:#fff8eb;--ui-coral:#ff765e;--ui-gold:#ffc85a;--ui-mint:#78d6ad;--ui-shadow:0 18px 48px #090b1680}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#ffb36b20,transparent 32%),radial-gradient(ellipse at 88% 92%,#74d9bd20,transparent 34%),var(--bg);color:#fff}
-header{background:linear-gradient(180deg,#171827ee,#171827bb);border-bottom:1px solid #ffffff1b;backdrop-filter:blur(16px)}
-.icon-btn{border:1px solid #ffffff24!important;border-radius:15px!important;background:linear-gradient(145deg,#ffffff20,#ffffff08)!important;box-shadow:0 4px 0 #0003,inset 0 1px #fff3!important}
-.level-title{letter-spacing:.08em;font-weight:1000;text-shadow:0 2px 14px #0005}
-.bars{padding:10px 14px}.progress-wrap{height:12px!important;border-radius:99px!important;background:#ffffff1a!important;border:1px solid #ffffff20;overflow:hidden}.progress-fill{border-radius:99px;background:linear-gradient(90deg,#ffb65e,#ff765e,#7ddbb7)!important;box-shadow:0 0 16px #ff9b6270}
-.steps-meter{border-radius:14px!important;background:linear-gradient(120deg,#fff1df,#ffe0b4)!important;color:#49352e!important;box-shadow:0 4px 0 #b77d55!important;border:1px solid #fff8e8!important}
-#board-container{filter:drop-shadow(0 14px 28px #0003)}
-footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top:1px solid #ffffff1c!important;backdrop-filter:blur(16px)}
-.pill-btn,.hint-btn{border-radius:15px!important;border:1px solid #ffffff36!important;box-shadow:0 4px 0 #0004,0 8px 18px #0003,inset 0 1px #fff5!important}
-.home-screen{background:radial-gradient(circle at 15% 15%,#ffb45c50,transparent 32%),radial-gradient(circle at 85% 82%,#65cda950,transparent 34%),linear-gradient(145deg,#202638,#3a3445 58%,#523c3a)!important}
-.home-card{max-height:92dvh;overflow:auto;border:1px solid #fff7df66!important;border-radius:32px!important;background:linear-gradient(150deg,#fff9ecf2,#f6e8d9f2)!important;color:#3d3440!important;box-shadow:0 28px 90px #090b1680,inset 0 2px #fff!important;padding:25px 22px!important}
-.home-logo{color:#b75d46!important;letter-spacing:3px}.home-title{background:linear-gradient(100deg,#8e4e43,#e87954 48%,#d59b42)!important;-webkit-background-clip:text!important;color:transparent!important;font-size:42px!important;text-shadow:none!important}.home-sub{color:#77656a!important}.home-stat{background:linear-gradient(145deg,#fff,#f5dfc9)!important;border:1px solid #e8cbb2!important;box-shadow:0 3px 0 #d6b59a}.home-stat b{color:#71483e!important}.home-stat span{color:#94786d!important}
-.home-action{background:linear-gradient(105deg,#ffbd64,#ff805e)!important;color:#432c2c!important;border:1px solid #fff8!important;border-radius:16px!important;box-shadow:0 5px 0 #b85e48,0 10px 18px #8b483322!important}.home-action.secondary{background:linear-gradient(145deg,#fff,#f4e2d0)!important;color:#674b48!important;border:1px solid #e6cbb5!important;box-shadow:0 4px 0 #d5b59b!important}
-.modal-bg{backdrop-filter:blur(9px);background:#111522b8!important}.modal{border:1px solid #fff8!important;border-radius:26px!important;background:linear-gradient(150deg,#fff9ef,#f3e4d5)!important;color:#40333b!important;box-shadow:0 24px 80px #07091499,inset 0 2px #fff!important}.modal p{color:#806e6c}.btn-primary{background:linear-gradient(100deg,#ffb95d,#ff765e)!important;color:#432d2b!important;border-radius:14px!important;box-shadow:0 4px 0 #b95d47!important}.btn-secondary{background:#fff!important;color:#70514a!important;border:1px solid #e3c7b2!important;border-radius:14px!important;box-shadow:0 3px 0 #d7b9a0!important}
-.shop-tabs{gap:7px}.shop-tab{border-radius:13px!important;background:#f0dfd0!important;color:#795b53!important;border:1px solid #e2c7b3!important}.shop-tab.active{background:linear-gradient(100deg,#ffb95d,#ff8062)!important;color:#422e2d!important}.shop-item{background:linear-gradient(145deg,#fff,#f3e3d3)!important;color:#49383a!important;border:1px solid #e7cdb7!important;box-shadow:0 7px 0 #d7bba4!important}.shop-item small{color:#92786e!important}.shop-item button{background:linear-gradient(100deg,#ffbd64,#ff8060)!important;color:#482f2b!important;border-radius:10px!important}
-.setting-row,.progress-item,.lvl-cell{border-radius:13px!important}.setting-row{background:#fff8!important;border:1px solid #e8d1bd!important;color:#5a4543!important;padding:10px!important}.setting-row select{background:#fff!important;color:#49383a!important;border-color:#dfc5b0!important}
+/* Preserve the established ZenPath interface. Piko and new feature panels
+   receive local styling only; core menus, board, buttons and dialogs retain
+   the existing theme system. */
 /* Piko companion and guided learning */
-#pikoDock{position:fixed;right:8px;bottom:142px;z-index:95;display:flex;align-items:flex-end;gap:6px;max-width:min(270px,76vw);pointer-events:none}
+#pikoDock{position:fixed;right:8px;bottom:142px;z-index:70;display:flex;align-items:flex-end;gap:6px;max-width:min(270px,76vw);pointer-events:none}
 #pikoAvatar{width:58px;height:58px;flex:0 0 58px;filter:drop-shadow(0 7px 8px #0005);animation:pikoBob 2.7s ease-in-out infinite;pointer-events:auto;cursor:pointer}
 #pikoBubble{position:relative;pointer-events:auto;background:linear-gradient(145deg,#fffdf5,#ffe9d1);color:#49383a;border:2px solid #fff;border-radius:15px 15px 5px 15px;padding:8px 27px 8px 10px;box-shadow:0 5px 16px #0003;font-size:11px;line-height:1.28;max-width:190px;max-height:74px;overflow:auto;transform-origin:bottom right;animation:pikoPop .22s ease-out}
 #pikoBubble strong{display:block;color:#c45f4b;font-size:10px;letter-spacing:.06em;margin-bottom:2px}
 #pikoClose{position:absolute;right:4px;top:4px;width:21px;height:21px;border:0;border-radius:50%;background:#ead7c5;color:#62453e;font-size:15px;line-height:1;font-weight:900;padding:0;cursor:pointer}#pikoDock.hidden{display:none}
 #pikoBubble button{margin-top:7px;border:0;border-radius:9px;background:#ff9b62;color:#432e2b;font-weight:900;padding:6px 10px;font-size:11px}
-#pikoHelp{position:fixed;right:12px;bottom:84px;z-index:94;border:2px solid #fff8;border-radius:50%;width:48px;height:48px;background:linear-gradient(145deg,#a8e7b9,#f4d879);color:#31513e;font-size:25px;box-shadow:0 5px 0 #658b69,0 9px 20px #0004}
+#pikoHelp{position:fixed;right:12px;bottom:84px;z-index:69;border:2px solid #fff8;border-radius:50%;width:48px;height:48px;background:linear-gradient(145deg,#a8e7b9,#f4d879);color:#31513e;font-size:25px;box-shadow:0 5px 0 #658b69,0 9px 20px #0004}
 #pikoDock.hidden{display:none}#pikoHelp.hidden{display:none}
 #pikoTutorial{position:fixed;inset:0;z-index:160;background:#101522d9;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:20px}#pikoTutorial.open{display:flex}
 .piko-panel{width:min(440px,100%);border-radius:28px;padding:20px;background:linear-gradient(150deg,#fffaf0,#f4e0ca);color:#49383a;border:2px solid #fff;box-shadow:0 28px 90px #0009;text-align:center}
@@ -307,14 +292,14 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 .shop-tab,.inventory-tab{flex:1;min-width:max-content;padding:9px 10px;border:1px solid #e2c7b3;border-radius:12px;background:#f0dfd0;color:#795b53;font-weight:900;font-size:11px}
 .shop-tab.active,.inventory-tab.active{background:linear-gradient(100deg,#ffb95d,#ff8062);color:#422e2d}
 .inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;text-align:left}
-.inventory-item{padding:11px;border-radius:14px;background:linear-gradient(145deg,#fff,#f3e3d3);border:1px solid #e7cdb7;box-shadow:0 4px 0 #d7bba4;color:#49383a;min-width:0}
-.inventory-item b{display:block;font-size:12px}.inventory-item small{display:block;color:#92786e;font-size:10px;margin:4px 0 8px;overflow-wrap:anywhere}
-.inventory-item button{width:100%;border:0;border-radius:9px;padding:8px;background:linear-gradient(100deg,#ffbd64,#ff8060);color:#482f2b;font-weight:900;font-size:10px}
+.inventory-item{padding:11px;border-radius:14px;background:var(--panel,#17213a);border:1px solid var(--border,#ffffff24);box-shadow:0 4px 0 #0003;color:var(--text,#fff);min-width:0}
+.inventory-item b{display:block;font-size:12px}.inventory-item small{display:block;color:var(--muted,#aab4ca);font-size:10px;margin:4px 0 8px;overflow-wrap:anywhere}
+.inventory-item button{width:100%;border:0;border-radius:9px;padding:8px;background:var(--accent,#8b5cf6);color:#fff;font-weight:900;font-size:10px}
 .chest-visual{font-size:64px;line-height:1.25;margin:8px auto;text-shadow:0 8px 20px #0002;animation:chestFloat 1.8s ease-in-out infinite}
-.chest-stars{font-size:24px;letter-spacing:4px;margin:4px 0}.chest-visual.legendary{background:linear-gradient(120deg,#fff,#e7d9ff,#b8fff4,#fff0bd,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #fff)}.chest-steps{font-size:12px;color:#806e6c;margin:5px 0 14px}
+.chest-stars{font-size:24px;letter-spacing:4px;margin:4px 0}.chest-visual.legendary{background:linear-gradient(120deg,#fff,#e7d9ff,#b8fff4,#fff0bd,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #fff)}.chest-steps{font-size:12px;color:var(--muted,#aab4ca);margin:5px 0 14px}
 @keyframes chestFloat{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes chestBurst{0%{opacity:0;transform:scale(.65)}35%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.35)}}
 #pikoDock{pointer-events:none}#pikoBubble,#pikoAvatar{pointer-events:auto}
-#board-container{background:var(--board-panel,linear-gradient(145deg,#1b2948,#090d22))!important;border:1px solid var(--board-border,#ffffff24)!important;box-shadow:inset 0 0 34px #0003,0 12px 28px #0003!important}.setting-row,.setting-note,.modal p,.modal h2{color:var(--ui-text,#49383a)}.setting-row{color:var(--ui-text,#49383a)!important}.setting-row{background:var(--ui-row,#fff8)!important;border-color:var(--ui-border,#e8d1bd)!important}.setting-row select{color:var(--ui-text,#49383a)!important;background:var(--ui-control,#fff)!important;border-color:var(--ui-border,#dfc5b0)!important}
+
 </style>
 </head>
 <body>
@@ -1172,7 +1157,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
           saveState();
           document.getElementById('winTitle').textContent = t('win');
           document.getElementById('winDesc').textContent = `${t('level')} ${state.currentLevel} ${t('winDesc')}` + (bonusCollected ? ' ' + t('bonusMsg') : '') + `\n+${coinReward} jeton` + (hintReward ? ' • +1 ipucu' : '');
-          setTimeout(() => document.getElementById('winModal').classList.add('open'), 240); pikoSay(PIKO_LINES.success,6200);
+          setTimeout(() => { pikoDock.classList.add('hidden'); pikoHelp.classList.add('hidden'); document.getElementById('winModal').classList.add('open'); }, 240);
         }
       }
     }
@@ -1466,7 +1451,19 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 
   document.getElementById('btnRestart').addEventListener('click', () => loadLevel(state.currentLevel, isDailyMode));
   document.getElementById('btnDaily').addEventListener('click', () => { homeScreen.classList.add('hidden'); loadLevel(1, true); });
-  document.getElementById('btnNext').addEventListener('click', () => { document.getElementById('winModal').classList.remove('open'); loadLevel(state.currentLevel + 1, false); });
+  document.getElementById('btnNext').addEventListener('click', () => {
+    const winModal = document.getElementById('winModal');
+    if (!isWon) return;
+    if (state.currentLevel >= MAX_LEVELS) {
+      winModal.classList.remove('open'); pikoSay('5000 seviyenin tamamını bitirdin! Muhteşem bir yolculuktu.', 7000); return;
+    }
+    const nextLevel = Math.min(MAX_LEVELS, Number(state.currentLevel || 1) + 1);
+    winModal.classList.remove('open');
+    pikoDock.classList.add('hidden'); pikoHelp.classList.remove('hidden');
+    state.currentLevel = nextLevel; state.maxUnlocked = Math.max(state.maxUnlocked || 1, nextLevel);
+    state.saved = null; saveState(); syncHomeStats();
+    loadLevel(nextLevel, false);
+  });
   document.getElementById('btnReplay').addEventListener('click', () => { document.getElementById('winModal').classList.remove('open'); replayActive = true; replayIdx = 1; replayAcc = 0; });
   function spendHint() {
     if (isWon || isFailed) return false;
