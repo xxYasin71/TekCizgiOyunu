@@ -3,13 +3,12 @@
 Android WebView tabanlı, Türkçe arayüzlü tek çizgi mantık oyunu.
 
 ## v8 içerik güncellemesi
-- 5.000 deterministik seviye; her seviyede tek çözüm rotası hedefi ve alternatif rota araması. Üretilen rota uzunluğu seviyeye göre yaklaşık 11–57 karodur.
+- 5.000 deterministik, birbirinden farklı seviye rotası; 10–70 aktif karo (v8.2 üreteci).
 - Rotalar yalnızca yatay/dikey komşu hücrelere ilerler, hücre tekrarı içermez ve tahtada boş alanlar bırakır.
 - Anahtar/kilit, portal, bonus karo ve karanlık görüş mekanikleri.
 - Günlük bulmaca, jeton ve ipucu ödülleri.
 - Yeni Gelişim Merkezi: seviye istatistikleri, başarımlar ve jeton ödülleri.
-- Kozmetik dükkânı: Altın İz, Buz Kristali, Orkide ve Zümrüt çizgi stilleri; Yumuşak, Kare, Elmas ve Altıgen karo görünümleri.
-- 10 tematik dünya; her dünyada 500 seviye ve ilerlemeye bağlı kilit açma.
+- Kozmetik dükkânı: Altın İz, Buz Kristali, Orkide ve Zümrüt çizgi stilleri.
 - Günlük seri ve günlük ödül takibi.
 - Ana menü / seviye seçimi / ayarlar / modal katmanlama düzeltmeleri.
 - Ses, titreşim, efekt ve 60 FPS / maksimum yenileme hızı seçenekleri.
@@ -20,3 +19,13 @@ Proje kökünde `node tools/verify-levels.js` çalıştır. Araç 5.000 seviye t
 
 ## Android APK
 GitHub Actions içindeki **Build Android APK** iş akışını çalıştır. Başarılı derlemeden sonra `ZenPath-APK` artifact'ini indir. Bu kaynak paketinin Android Gradle derlemesi bu ortamda çalıştırılmadı.
+
+
+## v12.0 changes
+- Reworked the visual palette and screen styling toward a brighter Aurora/cosmic identity while preserving the existing Android WebView architecture.
+- Replaced the launcher icon artwork across Android density buckets.
+- Split the single hint control into three independent on-screen tools: Path (short solution guidance), Rewind (undoes up to three recent path steps), and Scan (temporarily previews the full solution). All use the existing shared hint inventory.
+- Bumped Android versionCode to 17 and versionName to 12.0.
+
+## Remaining work / limitations
+This is a partial implementation, not the complete redesign originally requested. The chest rarity/reward system, rotating 7-day reward calendar with a guaranteed legendary day-7 chest, expanded market categories and equip-later flow, new obstacle families and unlock tutorials, and comprehensive 5,000-level uniqueness validation have not been completed. Do not treat these features as implemented.

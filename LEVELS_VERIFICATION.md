@@ -4,9 +4,9 @@
 
 `node tools/verify-levels.js` şunları kontrol eder:
 - 5.000 tohumun rota imzaları birbirinden farklı mı?
-- Her rota, seviye bandına göre beklenen uzunluk aralığında mı (yaklaşık 11–57 hücre)?
+- Her rota 18–70 hücre arasında mı?
 - Aynı hücre iki kez kullanılıyor mu?
 - Her adım yatay/dikey komşu hücreye mi gidiyor?
 - Rotalar yeterli dönüş çeşitliliğine sahip mi?
 
-Araç, bulunan alternatif bir çözümde veya arama sınırına ulaşıldığında testi başarısız sayar; böylece yalnızca çözülebilirlik değil, tek çözüm iddiası da kontrol edilir. Portal ve kilit etkileşimleri ayrıca gerçek cihazda oynanış testine tabidir.
+Not: Bu, her bulmacanın en az bir geçerli çözümü olduğunu doğrular. Oyunun ek mekanikleri (anahtar, kilit, portal gibi) ayrıca oynanış testine tabidir.

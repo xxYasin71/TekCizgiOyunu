@@ -10,8 +10,8 @@ android {
         applicationId "com.tekcizgi.oyun"
         minSdk 23
         targetSdk 34
-        versionCode 14
-        versionName "10.0"
+        versionCode 21
+        versionName "13.0"
     }
 
     buildTypes {

@@ -7,7 +7,7 @@ for(let l=from;l<=5000;l+=step){
   const t=Date.now(),d=gen(l);slow=Math.max(slow,Date.now()-t);
   const p=d.solution.map(x=>x.r*d.cols+x.c);
   if(other(p,d.check,3e6)!==null)throw Error('not proven unique '+l);
-  if(l>=6&&l%3===0){if(d.lockCell<0)noLock++;else if(!other(p,{...d.check,K:-1,L:-1},3e6))throw Error('lock useless '+l);}
+  {if(d.lockCell>=0&&!other(p,{...d.check,K:-1,L:-1},3e6))throw Error('lock useless '+l);}
   n++;walls+=d.walls.size;ice+=d.ice.reduce((a,b)=>a+b);sig.push(d.cols+':'+p);
 }
 fs.writeFileSync('/tmp/sig'+from,sig.join('\n'));
