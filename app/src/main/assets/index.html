@@ -297,7 +297,7 @@
 .inventory-item button{width:100%;border:0;border-radius:9px;padding:8px;background:var(--accent,#8b5cf6);color:#fff;font-weight:900;font-size:10px}
 .chest-visual{font-size:64px;line-height:1.25;margin:8px auto;text-shadow:0 8px 20px #0002;animation:chestFloat 1.8s ease-in-out infinite}
 .chest-stars{font-size:24px;letter-spacing:4px;margin:4px 0}.chest-visual.legendary{background:linear-gradient(120deg,#fff,#e7d9ff,#b8fff4,#fff0bd,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #fff)}.chest-steps{font-size:12px;color:var(--muted,#aab4ca);margin:5px 0 14px}
-@keyframes chestFloat{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes chestBurst{0%{opacity:0;transform:scale(.65)}35%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes chestFloat{50%{transform:translateY(-5px) rotate(2deg)}}
 /* Dedicated full-screen chest opening experience */
 #chestModal{padding:0;align-items:stretch;justify-content:stretch;background:#090d18;z-index:180;backdrop-filter:none}
 #chestModal.open{display:flex}
@@ -445,6 +445,41 @@
 @keyframes chestOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes pearlFlow{to{background-position:220% 50%}}
 @keyframes rewardFade{from{opacity:0}to{opacity:1}}@keyframes rewardSpin{to{transform:rotate(360deg)}}@keyframes rewardPop{0%{opacity:0;transform:translateY(50px) scale(.65) rotateX(20deg)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}@keyframes rewardIconFloat{50%{transform:translateY(-9px) scale(1.04)}}
 @media(max-height:690px){.chest-3d-scene{transform:scale(.82)}.reward-card{padding:20px}.reward-big-icon{width:110px;height:110px;font-size:62px;margin:10px auto}}
+
+/* v14.4: premium sculpted chest materials + non-star particle burst */
+.chest-screen{background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--chest-main),transparent 82%),transparent 55%),linear-gradient(160deg,#101a2c 0%,#090e1b 68%,#070b14 100%)}
+.chest-screen .chest-3d-scene{filter:drop-shadow(0 28px 22px #0009)}
+.chest-3d{width:202px;height:156px;transform:rotateX(-10deg) rotateY(-31deg) rotateZ(-1deg);}
+.chest-base-3d{left:8px;width:180px;height:108px}
+.base-front{border-width:6px;border-radius:13px 12px 18px 16px;box-shadow:inset 0 7px 12px #fff8,inset 0 -16px 18px #25152288,0 5px 9px #0008}
+.base-front:before{content:"";position:absolute;inset:8px 12px;border:1px solid #fff8;border-radius:7px;box-shadow:inset 0 0 0 3px #0002,0 0 14px #fff2;pointer-events:none}
+.base-front:after{content:"";position:absolute;left:50%;top:12px;width:44px;height:44px;transform:translateX(-50%) rotate(45deg);border:3px solid #fff9;background:radial-gradient(circle at 35% 28%,#fff, color-mix(in srgb,var(--chest-main),white 35%) 25%,color-mix(in srgb,var(--chest-main),black 18%) 75%);box-shadow:0 0 10px var(--chest-main),inset 0 0 8px #fff9;clip-path:polygon(50% 0,90% 25%,100% 70%,50% 100%,0 70%,10% 25%)}
+.base-side{right:-29px;width:29px;height:96px;filter:brightness(.78)}
+.base-top{width:172px;left:4px;border-width:5px;box-shadow:inset 0 4px 8px #fff8,0 3px 8px #0005}
+.base-band{left:74px;width:30px;background:linear-gradient(90deg,#fff9d7,#e6c36e 28%,#76502e 52%,#f8df9b 78%,#80582f);border-left:3px solid #4a3422;border-right:3px solid #4a3422;box-shadow:0 0 12px #fff7, inset 0 0 5px #fff9}
+.chest-lid-3d{left:7px;width:182px;height:75px}
+.lid-front{width:182px;height:58px;border-width:6px;border-radius:18px 18px 8px 8px;box-shadow:inset 0 7px 11px #fff9,inset 0 -10px 15px #25152288,0 5px 8px #0007}
+.lid-front:after{content:"";position:absolute;left:50%;top:7px;width:45px;height:32px;transform:translateX(-50%);border:2px solid #fff9;border-radius:50% 50% 42% 42%;box-shadow:0 0 12px #fff8,inset 0 0 9px #fff8}
+.lid-top{left:5px;width:172px;height:56px;border-width:5px;box-shadow:inset 0 5px 10px #fff9,0 4px 8px #0006}
+.lid-side{right:-25px;width:27px;height:53px}
+.lid-band{left:74px;width:30px;background:linear-gradient(90deg,#fff9d7,#e6c36e 28%,#76502e 52%,#f8df9b 78%,#80582f);box-shadow:0 0 13px #fff8}
+.chest-lock-3d{left:70px;top:35px;width:38px;height:43px;border:4px solid #76502c;border-radius:10px;background:linear-gradient(145deg,#fff9d8,#d7a64f 48%,#704522);box-shadow:0 5px 10px #160e0b, inset 0 2px 5px #fff;}
+.chest-lock-3d:before{left:7px;top:-19px;width:14px;height:20px;border:4px solid #f6df9e;border-bottom:0;box-shadow:0 -2px 5px #fff8}
+.chest-lock-3d b{left:12px;top:14px;width:6px;height:12px;background:#49301e;box-shadow:0 0 0 2px #f8e1a5}
+.chest-screen.rarity-1 .base-front:after,.chest-screen.rarity-1 .lid-front:after{filter:drop-shadow(0 0 8px #fff)}
+.chest-screen.rarity-2 .base-front:after,.chest-screen.rarity-2 .lid-front:after{filter:drop-shadow(0 0 12px #ff9b3d)}
+.chest-screen.rarity-3 .base-front:after,.chest-screen.rarity-3 .lid-front:after{filter:drop-shadow(0 0 15px #c78aff)}
+.chest-screen.rarity-4 .base-front:after,.chest-screen.rarity-4 .lid-front:after{filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 25px #b8fff4)}
+.chest-particle-burst{position:fixed;inset:0;z-index:191;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 48%,#fff2,transparent 43%);animation:chestBurstFade 1.35s ease-out forwards}
+.chest-burst-ring{position:absolute;width:30px;height:30px;border:3px solid var(--chest-main,#fff);border-radius:50%;box-shadow:0 0 22px currentColor;animation:chestRingExpand .9s cubic-bezier(.12,.7,.25,1) forwards}
+.chest-burst-flash{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 35px 20px #fff,0 0 90px 45px #fff8;animation:chestFlash .5s ease-out forwards}
+.chest-particle{position:absolute;left:50%;top:48%;width:var(--size);height:var(--size);background:var(--particle-color);box-shadow:0 0 9px var(--particle-color),0 0 18px var(--particle-color);opacity:0;animation:chestParticleFly 1.05s cubic-bezier(.12,.68,.22,1) var(--delay) forwards}
+.chest-particle.orb{border-radius:50%}.chest-particle.shard{border-radius:2px;transform:rotate(45deg) scaleY(1.8)}
+@keyframes chestRingExpand{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:scale(19)}}
+@keyframes chestFlash{0%{opacity:0;transform:scale(.1)}25%{opacity:.9;transform:scale(1.8)}100%{opacity:0;transform:scale(8)}}
+@keyframes chestParticleFly{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05) rotate(260deg)}}
+@keyframes chestBurstFade{0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0}}
+
 
 </style>
 </head>
@@ -987,7 +1022,24 @@
     document.getElementById('chestStepCaption').textContent=left>0?(rarity===4?'Efsanevi sandık için 1 dokunuş hakkın var.':left+' dokunuş hakkın kaldı. Her dokunuş nadirliği yükseltebilir.'):'Hakların doldu! Bir sonraki dokunuşta sandık açılacak.';
     hint.textContent=left>0?'DOKUN VE ŞANSINI DENE':'SANDIĞI AÇMAK İÇİN DOKUN';
   }
-  function chestBurst(rarity){const colors=['#e8edf2','#ff9b3d','#a66be8','#f7f4ff'];const tones=[[440,554],[523,659,784],[392,523,784,988],[523,659,784,1047,1318]][rarity-1]||[440];tones.forEach((n,i)=>setTimeout(()=>playTone(n,.22,.055,'sine'),i*75));const fx=document.createElement('div');fx.textContent=rarity===4?'✦ ✧ ✦ ✧ ✦':'✦ ✧ ✦';fx.style.cssText=`position:fixed;inset:0;z-index:190;display:grid;place-items:center;pointer-events:none;font-size:${48+rarity*14}px;font-weight:1000;color:${colors[rarity-1]};text-shadow:0 0 12px ${colors[rarity-1]},0 0 35px ${colors[rarity-1]};background:radial-gradient(circle,${colors[rarity-1]}55,transparent 68%);animation:chestBurst 1s ease-out forwards`;document.body.appendChild(fx);setTimeout(()=>fx.remove(),1050);}
+  function chestBurst(rarity){
+    const palettes=[['#f4f7ff','#c9d8e8','#ffffff'],['#ffb35c','#ff7a28','#ffe3a8'],['#d9a5ff','#9d55f0','#f5d5ff'],['#ffffff','#b8fff4','#ffd8f4','#d8dfff']];
+    const tones=[[440,554],[523,659,784],[392,523,784,988],[523,659,784,1047,1318]][rarity-1]||[440];
+    tones.forEach((n,i)=>setTimeout(()=>playTone(n,.22,.055,'sine'),i*75));
+    const fx=document.createElement('div');fx.className='chest-particle-burst';fx.setAttribute('aria-hidden','true');
+    const ring=document.createElement('i');ring.className='chest-burst-ring';fx.appendChild(ring);
+    const flash=document.createElement('i');flash.className='chest-burst-flash';fx.appendChild(flash);
+    const colors=palettes[rarity-1]||palettes[0];
+    for(let i=0;i<64;i++){
+      const p=document.createElement('i');p.className='chest-particle';
+      const angle=(Math.PI*2*i/64)+(Math.random()-.5)*.22, distance=90+Math.random()*230;
+      p.style.setProperty('--dx',Math.cos(angle)*distance+'px');p.style.setProperty('--dy',Math.sin(angle)*distance+'px');
+      p.style.setProperty('--delay',Math.random()*.16+'s');p.style.setProperty('--size',(3+Math.random()*6)+'px');
+      p.style.setProperty('--particle-color',colors[Math.floor(Math.random()*colors.length)]);
+      p.classList.add(Math.random()>.72?'shard':'orb');fx.appendChild(p);
+    }
+    document.body.appendChild(fx);setTimeout(()=>fx.remove(),1500);
+  }
   function showChestReward(reward,rarity){
     const overlay=document.getElementById('chestRewardOverlay'),icon=document.getElementById('chestRewardIcon'),title=document.getElementById('chestRewardTitle'),detail=document.getElementById('chestRewardDetail');
     const isHint=/ipucu/i.test(reward),isCoin=/jeton/i.test(reward),isTheme=/tema/i.test(reward),isEffect=/efekti/i.test(reward);
