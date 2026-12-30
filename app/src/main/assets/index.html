@@ -944,7 +944,7 @@
 
   let levelData = null, isDailyMode = false;
   let path = [], pathSet = new Uint8Array(0), savedWinPath = [], hintPath = [];
-  let isDragging = false, isWon = false, isFailed = false, bonusCollected = false, keyCollected = false, hintsUsed = 0;
+  let isDragging = false, isWon = false, isFailed = false, isResetting = false, bonusCollected = false, keyCollected = false, hintsUsed = 0;
   let tileSize = 40, gap = 4, offsetX = 0, offsetY = 0, dpr = 1, viewW = 0, viewH = 0;
   let timeLeft = 0, lastTickSec = 0, shakeTime = 0, headX = 0, headY = 0;
   let lastTime = performance.now(), frameCount = 0, fpsTimer = 0, lastRenderedAt = 0;
@@ -1018,7 +1018,7 @@
     for (let i = 0; i < POOL_SIZE; i++) pLife[i] = 0;
 
     bonusCollected = false; keyCollected = false; hintsUsed = 0;
-    isWon = false; isFailed = false; isDragging = false; replayActive = false;
+    isWon = false; isFailed = false; isResetting = false; isDragging = false; replayActive = false;
     lastVigX = -999; lastVigY = -999;
 
     hintCountEl.textContent = state.hints;
@@ -1153,7 +1153,7 @@
   }
 
   function tryMoveTo(idx) {
-    if (idx < 0 || isWon || isFailed || replayActive) return;
+    if (idx < 0 || isWon || isFailed || isResetting || replayActive) return;
     const cols = levelData.cols;
     const headIdx = path[path.length - 1];
 
@@ -1199,7 +1199,8 @@
         if (path.length === levelData.solution.length) {
           isWon = true; savedWinPath = path.slice();
           if (isDailyMode && state.lastDailyWin !== dateKey()) { const y = new Date(); y.setDate(y.getDate()-1); state.dailyStreak = state.lastDailyWin === dateKey(y) ? state.dailyStreak+1 : 1; state.lastDailyWin = dateKey(); } vignetteOverlay.classList.remove('active');
-          if (!isDailyMode) { const isNewClear = !state.completedLevels.includes(state.currentLevel); if (isNewClear) { state.completedLevels.push(state.currentLevel); state.totalWins = (state.totalWins || 0) + 1; } unlockAchievement('first'); if ((state.totalWins || 0) >= 10) unlockAchievement('ten'); if ((state.totalWins || 0) >= 50) unlockAchievement('fifty'); if (hintsUsed === 0) { state.noHintWins = (state.noHintWins || 0) + 1; if (state.noHintWins >= 10) unlockAchievement('focus'); } if (bonusCollected) { state.bonusWins = (state.bonusWins || 0) + 1; if (state.bonusWins >= 10) unlockAchievement('collector'); } } else { const today = dateKey(); if (state.lastDailyWin !== today) { const y = new Date(); y.setDate(y.getDate()-1); state.dailyStreak = state.lastDailyWin === dateKey(y) ? (state.dailyStreak||0)+1 : 1; state.lastDailyWin = today; state.dailyClaimed = ''; } }
+          const isNewClear = !isDailyMode && !state.completedLevels.includes(state.currentLevel);
+          if (!isDailyMode) { if (isNewClear) { state.completedLevels.push(state.currentLevel); state.totalWins = (state.totalWins || 0) + 1; } unlockAchievement('first'); if ((state.totalWins || 0) >= 10) unlockAchievement('ten'); if ((state.totalWins || 0) >= 50) unlockAchievement('fifty'); if (hintsUsed === 0) { state.noHintWins = (state.noHintWins || 0) + 1; if (state.noHintWins >= 10) unlockAchievement('focus'); } if (bonusCollected) { state.bonusWins = (state.bonusWins || 0) + 1; if (state.bonusWins >= 10) unlockAchievement('collector'); } } else { const today = dateKey(); if (state.lastDailyWin !== today) { const y = new Date(); y.setDate(y.getDate()-1); state.dailyStreak = state.lastDailyWin === dateKey(y) ? (state.dailyStreak||0)+1 : 1; state.lastDailyWin = today; state.dailyClaimed = ''; } }
           spawnParticles(cx, cy, '#fde047', 22); haptic(35, 200);
           const stars = hintsUsed === 0 ? 3 : hintsUsed === 1 ? 2 : 1;
           if (!isDailyMode) { state.stars = state.stars || {}; state.stars[state.currentLevel] = Math.max(stars, state.stars[state.currentLevel] || 0); }
@@ -1478,18 +1479,55 @@
     return ![h-cols, h+cols, c ? h-1 : -1, c+1 < cols ? h+1 : -1].some(n => n >= 0 && levelData.gridMask[n] && !pathSet[n] && !levelData.walls.has(edge(h, n)) && !iceBlocks(h, n) && n !== levelData.portalBCell && !(n === levelData.endCell && path.length !== levelData.solution.length - 1) && !(n === levelData.lockCell && !keyCollected));
   }
   function deadEndReset() {
-    const used = hintsUsed; state.saved = null;
-    loadLevel(state.currentLevel, isDailyMode); hintsUsed = used;
-    playTone(130, 0.25, 0.09, 'sawtooth'); haptic(120, 220); pikoSay(PIKO_LINES.dead,5200);
+    if (isResetting || isWon) return;
+    const used = hintsUsed;
+    state.saved = null;
+    isResetting = true;
+    isDragging = false;
+    dragId = null;
+    playTone(130, 0.25, 0.09, 'sawtooth');
+    haptic(120, 220);
+    pikoSay(PIKO_LINES.dead, 4200);
+
+    // Keep the failed route visible and rapidly rewind it tile by tile.
     if (state.effects) {
-      const f = document.createElement('div');
-      f.style.cssText = 'position:fixed;inset:0;background:#ef4444;pointer-events:none;z-index:60';
-      document.body.appendChild(f);
-      f.animate([{opacity:.55},{opacity:0}], 350).onfinish = () => f.remove();
+      const flash = document.createElement('div');
+      flash.className = 'dead-end-flash';
+      flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle at center,rgba(248,65,78,.22),rgba(220,38,38,.08));pointer-events:none;z-index:60;opacity:1';
+      document.body.appendChild(flash);
+      flash.animate([{opacity:.9},{opacity:0}], {duration:420,easing:'ease-out',fill:'forwards'}).onfinish = () => flash.remove();
     }
+
+    let lastStep = 0;
+    const rewind = (now) => {
+      if (!isResetting) return;
+      if (!lastStep) lastStep = now;
+      // Remove one or two tiles per beat so long routes still rewind quickly.
+      if (now - lastStep >= 24) {
+        const removeCount = path.length > 24 ? 2 : 1;
+        for (let n=0; n<removeCount && path.length>1; n++) {
+          const removed = path.pop();
+          pathSet[removed] = 0;
+        }
+        const head = path[path.length-1];
+        headX = levelData.cellX[head];
+        headY = levelData.cellY[head];
+        updateProgress();
+        lastStep = now;
+      }
+      if (path.length > 1) {
+        requestAnimationFrame(rewind);
+      } else {
+        loadLevel(state.currentLevel, isDailyMode);
+        hintsUsed = used;
+        isResetting = false;
+        updateProgress();
+      }
+    };
+    requestAnimationFrame(rewind);
   }
   canvas.addEventListener('pointerdown', e => {
-    if (dragId !== null) return;
+    if (dragId !== null || isResetting || isWon || isFailed) return;
     dragId = e.pointerId; isDragging = true; lastX = e.clientX; lastY = e.clientY;
     tryMoveTo(getCellIdxAt(lastX, lastY));
   }, { passive: true });
@@ -1501,7 +1539,7 @@
     lastX = e.clientX; lastY = e.clientY;
   }, { passive: true });
   function endDrag(e, lifted) {
-    if (e.pointerId !== dragId) return;
+    if (e.pointerId !== dragId || isResetting) return;
     dragId = null; isDragging = false;
     if (!isDailyMode && !isWon) { state.saved = { l: state.currentLevel, p: path.slice() }; saveState(); }
     if (lifted && !isWon && !isFailed && !replayActive && path.length > 1 && isDeadEnd()) deadEndReset();
