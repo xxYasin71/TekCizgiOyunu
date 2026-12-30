@@ -287,10 +287,11 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 .shop-tabs{gap:7px}.shop-tab{border-radius:13px!important;background:#f0dfd0!important;color:#795b53!important;border:1px solid #e2c7b3!important}.shop-tab.active{background:linear-gradient(100deg,#ffb95d,#ff8062)!important;color:#422e2d!important}.shop-item{background:linear-gradient(145deg,#fff,#f3e3d3)!important;color:#49383a!important;border:1px solid #e7cdb7!important;box-shadow:0 7px 0 #d7bba4!important}.shop-item small{color:#92786e!important}.shop-item button{background:linear-gradient(100deg,#ffbd64,#ff8060)!important;color:#482f2b!important;border-radius:10px!important}
 .setting-row,.progress-item,.lvl-cell{border-radius:13px!important}.setting-row{background:#fff8!important;border:1px solid #e8d1bd!important;color:#5a4543!important;padding:10px!important}.setting-row select{background:#fff!important;color:#49383a!important;border-color:#dfc5b0!important}
 /* Piko companion and guided learning */
-#pikoDock{position:fixed;right:12px;bottom:82px;z-index:95;display:flex;align-items:flex-end;gap:8px;max-width:min(310px,82vw);pointer-events:none}
-#pikoAvatar{width:76px;height:76px;flex:0 0 76px;filter:drop-shadow(0 7px 8px #0005);animation:pikoBob 2.7s ease-in-out infinite;pointer-events:auto;cursor:pointer}
-#pikoBubble{pointer-events:auto;background:linear-gradient(145deg,#fffdf5,#ffe9d1);color:#49383a;border:2px solid #fff;border-radius:19px 19px 5px 19px;padding:10px 12px;box-shadow:0 8px 24px #0004;font-size:12px;line-height:1.35;max-width:220px;transform-origin:bottom right;animation:pikoPop .22s ease-out}
-#pikoBubble strong{display:block;color:#c45f4b;font-size:11px;letter-spacing:.06em;margin-bottom:3px}
+#pikoDock{position:fixed;right:8px;bottom:142px;z-index:95;display:flex;align-items:flex-end;gap:6px;max-width:min(270px,76vw);pointer-events:none}
+#pikoAvatar{width:58px;height:58px;flex:0 0 58px;filter:drop-shadow(0 7px 8px #0005);animation:pikoBob 2.7s ease-in-out infinite;pointer-events:auto;cursor:pointer}
+#pikoBubble{position:relative;pointer-events:auto;background:linear-gradient(145deg,#fffdf5,#ffe9d1);color:#49383a;border:2px solid #fff;border-radius:15px 15px 5px 15px;padding:8px 27px 8px 10px;box-shadow:0 5px 16px #0003;font-size:11px;line-height:1.28;max-width:190px;max-height:74px;overflow:auto;transform-origin:bottom right;animation:pikoPop .22s ease-out}
+#pikoBubble strong{display:block;color:#c45f4b;font-size:10px;letter-spacing:.06em;margin-bottom:2px}
+#pikoClose{position:absolute;right:4px;top:4px;width:21px;height:21px;border:0;border-radius:50%;background:#ead7c5;color:#62453e;font-size:15px;line-height:1;font-weight:900;padding:0;cursor:pointer}#pikoDock.hidden{display:none}
 #pikoBubble button{margin-top:7px;border:0;border-radius:9px;background:#ff9b62;color:#432e2b;font-weight:900;padding:6px 10px;font-size:11px}
 #pikoHelp{position:fixed;right:12px;bottom:84px;z-index:94;border:2px solid #fff8;border-radius:50%;width:48px;height:48px;background:linear-gradient(145deg,#a8e7b9,#f4d879);color:#31513e;font-size:25px;box-shadow:0 5px 0 #658b69,0 9px 20px #0004}
 #pikoDock.hidden{display:none}#pikoHelp.hidden{display:none}
@@ -298,8 +299,22 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 .piko-panel{width:min(440px,100%);border-radius:28px;padding:20px;background:linear-gradient(150deg,#fffaf0,#f4e0ca);color:#49383a;border:2px solid #fff;box-shadow:0 28px 90px #0009;text-align:center}
 .piko-panel h2{margin:6px 0;color:#b65d49;font-size:22px}.piko-panel p{font-size:14px;line-height:1.55;color:#715b57;min-height:62px}.piko-panel .piko-art{width:124px;height:112px;margin:auto;display:block;filter:drop-shadow(0 8px 8px #8d685044)}.piko-progress{display:flex;justify-content:center;gap:6px;margin:12px}.piko-progress i{width:8px;height:8px;border-radius:50%;background:#d9c4b1}.piko-progress i.active{background:#ed8a5c;transform:scale(1.25)}.piko-actions{display:flex;gap:8px}.piko-actions button{flex:1;border:0;border-radius:13px;padding:12px;background:#ead8c7;color:#6a5049;font-weight:900}.piko-actions button.primary{background:linear-gradient(100deg,#ffbd64,#ff8060);color:#432e2b}
 @keyframes pikoBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}@keyframes pikoPop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
-@media(max-width:390px){#pikoAvatar{width:62px;height:62px;flex-basis:62px}#pikoDock{bottom:78px;right:7px}#pikoBubble{font-size:11px;max-width:190px}.home-card{padding:19px 15px!important}}
+@media(max-width:390px){#pikoAvatar{width:48px;height:48px;flex-basis:48px}#pikoDock{bottom:132px;right:5px;max-width:78vw}#pikoBubble{font-size:10px;max-width:175px}.home-card{padding:19px 15px!important}}
 
+
+/* Inventory, chest and responsive Piko message layer */
+.shop-tabs,.inventory-tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0;padding:2px 0}
+.shop-tab,.inventory-tab{flex:1;min-width:max-content;padding:9px 10px;border:1px solid #e2c7b3;border-radius:12px;background:#f0dfd0;color:#795b53;font-weight:900;font-size:11px}
+.shop-tab.active,.inventory-tab.active{background:linear-gradient(100deg,#ffb95d,#ff8062);color:#422e2d}
+.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;text-align:left}
+.inventory-item{padding:11px;border-radius:14px;background:linear-gradient(145deg,#fff,#f3e3d3);border:1px solid #e7cdb7;box-shadow:0 4px 0 #d7bba4;color:#49383a;min-width:0}
+.inventory-item b{display:block;font-size:12px}.inventory-item small{display:block;color:#92786e;font-size:10px;margin:4px 0 8px;overflow-wrap:anywhere}
+.inventory-item button{width:100%;border:0;border-radius:9px;padding:8px;background:linear-gradient(100deg,#ffbd64,#ff8060);color:#482f2b;font-weight:900;font-size:10px}
+.chest-visual{font-size:64px;line-height:1.25;margin:8px auto;text-shadow:0 8px 20px #0002;animation:chestFloat 1.8s ease-in-out infinite}
+.chest-stars{font-size:24px;letter-spacing:4px;margin:4px 0}.chest-visual.legendary{background:linear-gradient(120deg,#fff,#e7d9ff,#b8fff4,#fff0bd,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #fff)}.chest-steps{font-size:12px;color:#806e6c;margin:5px 0 14px}
+@keyframes chestFloat{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes chestBurst{0%{opacity:0;transform:scale(.65)}35%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.35)}}
+#pikoDock{pointer-events:none}#pikoBubble,#pikoAvatar{pointer-events:auto}
+#board-container{background:var(--board-panel,linear-gradient(145deg,#1b2948,#090d22))!important;border:1px solid var(--board-border,#ffffff24)!important;box-shadow:inset 0 0 34px #0003,0 12px 28px #0003!important}.setting-row,.setting-note,.modal p,.modal h2{color:var(--ui-text,#49383a)}.setting-row{color:var(--ui-text,#49383a)!important}.setting-row{background:var(--ui-row,#fff8)!important;border-color:var(--ui-border,#e8d1bd)!important}.setting-row select{color:var(--ui-text,#49383a)!important;background:var(--ui-control,#fff)!important;border-color:var(--ui-border,#dfc5b0)!important}
 </style>
 </head>
 <body>
@@ -351,7 +366,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
     <div class="hint-tools" aria-label="İpucu araçları">
       <button class="hint-btn" id="btnHintPath" aria-label="Yol ipucu"><span>➜</span><small>YOL</small><i class="hint-count" id="hintCount">5</i></button>
       <button class="hint-btn hint-blue" id="btnHintUndo" aria-label="Geri sar"><span>↶</span><small>GERİ SAR</small></button>
-      <button class="hint-btn hint-purple" id="btnHintScan" aria-label="Tam yolu tara"><span>◉</span><small>TARA</small></button>
+      <button class="hint-btn hint-purple" id="btnHintScan" aria-label="Rota taraması 1500 jeton"><span>◉</span><small>1500 ◈</small></button>
     </div>
     <div class="pill-btn" id="fpsPill">FPS</div>
   </footer>
@@ -366,7 +381,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
     <button class="home-action" id="btnPlay">OYNA</button>
     <button class="home-action secondary" id="btnHomeLevels">SEVİYELER</button>
     <button class="home-action secondary" id="btnHomeSettings">AYARLAR</button>
-    <div class="home-extra"><button class="home-action secondary" id="btnHomeProgress">GELİŞİM & GÖREVLER</button><button class="home-action secondary" id="btnHomeShop">KOZMETİK DÜKKÂNI</button></div>
+    <div class="home-extra"><button class="home-action secondary" id="btnHomeProgress">GELİŞİM & GÖREVLER</button><button class="home-action secondary" id="btnHomeShop">KOZMETİK DÜKKÂNI</button><button class="home-action secondary" id="btnHomeInventory">🎒 ENVANTER</button><button class="home-action secondary" id="btnHomeChests">🎁 SANDIKLAR</button></div>
   </div>
 </div>
 
@@ -380,13 +395,6 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
   </div>
 </div>
 
-<div class="modal-bg" id="failModal">
-  <div class="modal">
-    <h2 id="failTitle">Süre Doldu!</h2>
-    <p id="failDesc">Biraz daha hızlı çözmelisin.</p>
-    <button class="btn-primary" id="btnRetry">TEKRAR DENE</button>
-  </div>
-</div>
 
 <div class="modal-bg" id="levelModal">
   <div class="modal">
@@ -432,14 +440,23 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 </div></div>
 <div class="modal-bg" id="shopModal"><div class="modal">
   <h2>ZenPath Dükkânı</h2><p>Çizgi efektlerini, oyun temalarını ve ipucu paketlerini keşfet.</p>
-  <div class="shop-tabs" id="shopTabs"><button class="shop-tab active" data-category="trails">Çizgi</button><button class="shop-tab" data-category="themes">Temalar</button><button class="shop-tab" data-category="hints">İpuçları</button></div>
+  <div class="shop-tabs" id="shopTabs"><button class="shop-tab active" data-category="trails">Çizgi</button><button class="shop-tab" data-category="themes">Temalar</button><button class="shop-tab" data-category="hints">İpuçları</button><button class="shop-tab" data-category="effects">Efektler</button></div>
   <div class="shop-grid" id="shopGrid"></div>
   <button class="btn-secondary" id="btnCloseShop">KAPAT</button>
 </div></div>
 
 
+<div class="modal-bg" id="inventoryModal"><div class="modal">
+  <h2>🎒 Envanterim</h2><p>Sahip olduğun her şeyi buradan yönet.</p>
+  <div class="inventory-tabs" id="inventoryTabs"><button class="inventory-tab active" data-inv="themes">Temalar</button><button class="inventory-tab" data-inv="effects">Efektler</button><button class="inventory-tab" data-inv="hints">İpuçları</button><button class="inventory-tab" data-inv="other">Diğer</button></div>
+  <div class="inventory-grid" id="inventoryGrid"></div><button class="btn-secondary" id="btnCloseInventory">KAPAT</button>
+</div></div>
+<div class="modal-bg" id="chestModal"><div class="modal">
+  <h2>🎁 Sandık Koleksiyonu</h2><p id="chestCountText">Biriktirdiğin sandıkları aç.</p><div id="chestContents"></div>
+  <button class="btn-primary" id="btnChestAction">SANDIĞI SEÇ</button><button class="btn-secondary" id="btnCloseChests">KAPAT</button>
+</div></div>
 <div id="pikoDock" class="hidden" aria-live="polite">
- <div id="pikoBubble"><strong>PIKO • YOL ARKADAŞIN</strong><span id="pikoText">Merhaba! Birlikte bütün yolları bulacağız.</span></div>
+ <div id="pikoBubble"><button id="pikoClose" aria-label="Mesajı kapat">×</button><strong>PIKO • YOL ARKADAŞIN</strong><span id="pikoText">Merhaba! Birlikte bütün yolları bulacağız.</span></div>
  <svg id="pikoAvatar" viewBox="0 0 120 120" role="img" aria-label="Piko, sevimli yeşil geko rehber"><defs><linearGradient id="pikoSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8f27a"/><stop offset="1" stop-color="#65c878"/></linearGradient><linearGradient id="pikoBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c5"/><stop offset="1" stop-color="#f4d99a"/></linearGradient></defs><path d="M26 82 C7 91 10 109 28 105 C42 102 38 91 29 94" fill="none" stroke="#75c978" stroke-width="10" stroke-linecap="round"/><ellipse cx="62" cy="74" rx="35" ry="29" fill="url(#pikoSkin)"/><ellipse cx="63" cy="82" rx="22" ry="15" fill="url(#pikoBelly)"/><path d="M36 65 C27 48 35 24 57 19 C80 13 98 29 94 51 C91 69 73 76 54 71Z" fill="url(#pikoSkin)"/><ellipse cx="48" cy="43" rx="13" ry="16" fill="#fff"/><ellipse cx="78" cy="41" rx="13" ry="16" fill="#fff"/><ellipse cx="51" cy="45" rx="6" ry="9" fill="#283b39"/><ellipse cx="75" cy="43" rx="6" ry="9" fill="#283b39"/><circle cx="53" cy="42" r="2.5" fill="#fff"/><circle cx="77" cy="40" r="2.5" fill="#fff"/><path d="M57 58 Q65 65 75 57" fill="none" stroke="#8c5948" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="56" r="5" fill="#ff9b91" opacity=".8"/><circle cx="88" cy="54" r="5" fill="#ff9b91" opacity=".8"/><path d="M43 94l-5 8m26-2v8m20-13 7 7" stroke="#65b96d" stroke-width="7" stroke-linecap="round"/></svg>
 </div>
 <button id="pikoHelp" class="hidden" aria-label="Piko'dan yardım al">✦</button>
@@ -493,7 +510,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
   const navLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
   let state = { currentLevel: 1, maxUnlocked: 1, hints: 5, coins: 0, sound: true, haptics: true, effects: true, performanceMode: 'high', brush: 'classic', lang: LANGS[navLang] ? navLang : 'tr' };
   try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved) state = Object.assign(state, saved); } catch (e) {}
-  state.achievements = state.achievements || {}; state.ownedThemes = state.ownedThemes || ['default']; state.completedLevels = state.completedLevels || []; state.purchasedStyles = state.purchasedStyles || ['classic','neon','rainbow']; state.dailyStreak = state.dailyStreak || 0; state.lastDailyWin = state.lastDailyWin || ''; state.dailyClaimed = state.dailyClaimed || '';
+  state.achievements = state.achievements || {}; state.ownedThemes = state.ownedThemes || ['default']; state.completedLevels = state.completedLevels || []; if(!state.stylePurchasesV2){state.purchasedStyles=['classic'];state.stylePurchasesV2=true;if(['neon','rainbow'].includes(state.brush))state.brush='classic';} state.purchasedStyles = state.purchasedStyles || ['classic']; state.inventory = state.inventory || []; state.chests = state.chests || []; state.chestOpen = state.chestOpen || null; state.hints = Number.isFinite(state.hints) ? state.hints : 5; state.dailyStreak = state.dailyStreak || 0; state.lastDailyWin = state.lastDailyWin || ''; state.dailyClaimed = state.dailyClaimed || '';
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
   function t(k) { return (LANGS[state.lang] && LANGS[state.lang][k]) || LANGS.en[k] || k; }
 
@@ -507,13 +524,15 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
    ['İpuçları benim işim!','YOL doğru rotanın devamını gösterir, GERİ SAR son hamlelerini geri alır, TARA çözüm yolunu kısa süre gösterir. İpucu düğmelerini kullanmadan önce tahtayı incele.'],
    ['Engelleri birlikte çözeriz','Yeni bir engelle karşılaştığında sana özel açıklama göstereceğim. Buz, portal, kilit, ok ve diğer özel karoların her biri farklı davranabilir; simgelerine dikkat et. Hazırsan başlayalım!']
   ]; let pikoStep=0,pikoPendingStart=false;
-  function pikoSay(message,ms=5200){pikoDock.classList.remove('hidden');pikoHelp.classList.add('hidden');pikoText.textContent=message;clearTimeout(pikoSay.timer);pikoSay.timer=setTimeout(()=>{if(!pikoTutorial.classList.contains('open')){pikoDock.classList.add('hidden');pikoHelp.classList.remove('hidden')}},ms)}
+  const PIKO_LINES={error:['Bu hamle kurala uymuyor. Bir adım geri çekilip başka bağlantıyı deneyelim.','Buradan geçemiyoruz. Tahtada açık kalan komşu karoyu ara.','Küçük bir yön değişikliği gerek! Önceki karona geri dönebilirsin.'],dead:['Bu kol çıkmaza çıktı. Parmağını kaldırırsan bölümü yeniden başlatırız.','Sanırım bu yol bizi kapattı. Geri sarıp başka bir rota deneyelim.','Burada devam edecek bağlantı kalmadı. Panik yok, tekrar deneyebiliriz.'],success:['Harika iş çıkardın! Bu karmaşık tahtayı birlikte çözdük.','Muhteşem! Her karoyu doğru sırayla tamamladın.','İşte bu! Bir sonraki tahtada daha farklı bir meydan okuma var.'],idle:['Biraz tahtayı incele. Dar geçitler sonraki hamleni belirleyebilir.','Acele etme; önce çıkışa giden bağlantıları gözden geçir.','Küçük bir ipucu: köşelerde kalan karoları şimdiden planla.']};
+  function pikoSay(message,ms=5200){if(Array.isArray(message)){const last=pikoSay.last||'';const pool=message.filter(x=>x!==last);message=pool[Math.floor(Math.random()*pool.length)]||message[0];}else if(message===pikoSay.last){const alternatives=/başardık|harika|muhteşem|işte bu/i.test(message)?PIKO_LINES.success:/duvar|buz|kilit|yanlış|geçem|kurala/i.test(message)?PIKO_LINES.error:PIKO_LINES.idle;message=alternatives.filter(x=>x!==pikoSay.last)[Math.floor(Math.random()*Math.max(1,alternatives.filter(x=>x!==pikoSay.last).length))]||message;}pikoSay.last=message;pikoDock.classList.remove('hidden');pikoHelp.classList.add('hidden');pikoText.textContent=message;clearTimeout(pikoSay.timer);pikoSay.timer=setTimeout(()=>{if(!pikoTutorial.classList.contains('open')){pikoDock.classList.add('hidden');pikoHelp.classList.remove('hidden')}},ms)}
+  document.getElementById('pikoClose').addEventListener('click',e=>{e.stopPropagation();clearTimeout(pikoSay.timer);pikoDock.classList.add('hidden');pikoHelp.classList.remove('hidden')});
   function pikoRenderLesson(){const [title,body]=pikoLessons[pikoStep];document.getElementById('pikoTitle').textContent=title;document.getElementById('pikoBody').textContent=body;document.getElementById('pikoDots').innerHTML=pikoLessons.map((_,i)=>'<i class="'+(i===pikoStep?'active':'')+'"></i>').join('');document.getElementById('pikoNext').textContent=pikoStep===pikoLessons.length-1?'OYUNA BAŞLA':'DEVAM ET';}
   function pikoStartLesson(startGame){pikoPendingStart=!!startGame;pikoStep=0;pikoRenderLesson();pikoTutorial.classList.add('open');pikoDock.classList.add('hidden');pikoHelp.classList.add('hidden')}
   function pikoCloseLesson(){pikoTutorial.classList.remove('open');state.pikoIntroDone=true;saveState();if(pikoPendingStart){pikoPendingStart=false;homeScreen.classList.add('hidden');loadLevel(state.currentLevel,false);pikoSay('Harika! Önce başlangıç karosunu bul. Ben buradayım!');}else{pikoSay('İstediğin zaman sağ alttaki ✦ düğmesine dokun. Yardımına koşarım!')}}
   document.getElementById('pikoNext').addEventListener('click',()=>{if(pikoStep<pikoLessons.length-1){pikoStep++;pikoRenderLesson()}else pikoCloseLesson()});
   document.getElementById('pikoSkip').addEventListener('click',pikoCloseLesson);
-  pikoHelp.addEventListener('click',()=>pikoStartLesson(false));pikoDock.addEventListener('click',()=>pikoStartLesson(false));
+  pikoHelp.addEventListener('click',()=>pikoStartLesson(false));document.getElementById('pikoAvatar').addEventListener('click',()=>pikoStartLesson(false));
   const pikoObstacleSeen=state.pikoObstacleSeen||{};
   function pikoExplainLevel(){if(!levelData)return;const G=levelData.check||{};const types=[];if(levelData.portalACell>=0)types.push(['portal','Mor halkalı portallar seni eş portala taşır. Portala girince çizgin eş halkada devam eder.']);if(levelData.lockCell>=0)types.push(['lock','Kilitli karoya girmeden önce anahtarı toplamalısın. Anahtarını aldıktan sonra kilit açılır.']);if(G.ice&&Array.from(G.ice).some(Boolean))types.push(['ice','Buzlu karoda geldiğin yön önemlidir. Buradan yalnızca aynı doğrultuda devam edebilirsin; dönüşünü önceden planla.']);if(G.arrow&&Array.from(G.arrow).some(Boolean))types.push(['arrow','Ok karosu yön kuralı koyar. Karodan yalnızca okun gösterdiği yönde çıkabilirsin.']);if(G.rank&&Array.from(G.rank).some(Boolean))types.push(['rank','Numaralı karoları doğru sırayla ziyaret et. Sırayı bozarsan geçiş kabul edilmez.']);if(G.turn&&Array.from(G.turn).some(Boolean))types.push(['turn','Bu özel karoda yön değiştirmek zorundasın. Düz devam etmeye çalışma.']);if(G.count&&Array.from(G.count).some(Boolean))types.push(['count','Zamanlı adım karosu var! Üzerine tam belirtilen adımda gelmelisin.']);if(levelData.walls&&levelData.walls.size)types.push(['wall','Karo kenarındaki bariyer geçişi kapatır. Duvarın içinden geçemezsin; açık bir komşu rota ara.']);const fresh=types.find(x=>!pikoObstacleSeen[x[0]]);if(fresh){pikoObstacleSeen[fresh[0]]=true;state.pikoObstacleSeen=pikoObstacleSeen;saveState();setTimeout(()=>pikoSay('İlk kez karşılaştığın engel! '+fresh[1],8500),1000)}}
 
@@ -721,7 +740,8 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
   const SHOP_STYLES = [
     {id:'gold',name:'Altın İz',price:420,color:'#fbbf24',desc:'Sıcak altın parıltısı'}, {id:'ice',name:'Buz Kristali',price:460,color:'#67e8f9',desc:'Keskin buz ışığı'},
     {id:'orchid',name:'Orkide',price:520,color:'#e879f9',desc:'Pembe-mor iz'}, {id:'emerald',name:'Zümrüt',price:520,color:'#34d399',desc:'Canlı yeşil iz'},
-    {id:'coral',name:'Mercan',price:600,color:'#fb7185',desc:'Sıcak mercan izi'}, {id:'sunset',name:'Gün Batımı',price:680,color:'#fb923c',desc:'Turuncu ve pembe geçiş'}
+    {id:'coral',name:'Mercan',price:600,color:'#fb7185',desc:'Sıcak mercan izi'}, {id:'sunset',name:'Gün Batımı',price:680,color:'#fb923c',desc:'Turuncu ve pembe geçiş'},
+    {id:'neon',name:'Neon Akışı',price:1800,color:'#39f7ff',desc:'Canlı neon parıltısı ve nabız animasyonu'}, {id:'rainbow',name:'Gökkuşağı Dansı',price:2400,color:'#e879f9',desc:'Akışkan çok renkli ışık geçişleri'}
   ];
   const SHOP_THEMES = [
     {id:'theme_sakura',name:'Sakura Bahçesi',price:950,index:7,desc:'Mercan ve gül tonları'},
@@ -759,10 +779,10 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
       const b=document.createElement('button');b.textContent=actionLabel;b.addEventListener('click',action);
       el.append(title,info,b);grid.appendChild(el);
     };
-    if(shopCategory==='trails') SHOP_STYLES.forEach(item=>{
-      const owned=(state.purchasedStyles||[]).includes(item.id);
+    if(shopCategory==='trails') SHOP_STYLES.filter(x=>!['neon','rainbow'].includes(x.id)).forEach(item=>{
+      const owned=(state.purchasedStyles||['classic']).includes(item.id);
       addCard(item.name,item.desc,item.price,item.color,owned,owned?(state.brush===item.id?'KULLANILIYOR':'UYGULA'):'SATIN AL',()=>{
-        if(!owned){if((state.coins||0)<item.price){note('Yeterli jetonun yok.');return;}state.coins-=item.price;state.purchasedStyles.push(item.id);}
+        if(!owned){if((state.coins||0)<item.price){pikoSay('Bu ürün için yeterli jetonun yok. Biraz daha biriktirelim!');return;}state.coins-=item.price;state.purchasedStyles.push(item.id);state.inventory.push({id:item.id,type:'effect',name:item.name});}
         state.brush=item.id;saveState();syncHomeStats();openShop();
       });
     });
@@ -770,16 +790,41 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
       const owned=(state.ownedThemes||['default']).includes(item.id);
       addCard(item.name,item.desc,item.price,THEMES[item.index].accent,owned,state.activeTheme===item.id?'UYGULANIYOR':(owned?'UYGULA':'SATIN AL'),()=>{
         if(!owned){if((state.coins||0)<item.price){note('Yeterli jetonun yok.');return;}state.coins-=item.price;state.ownedThemes=state.ownedThemes||['default'];state.ownedThemes.push(item.id);}
-        state.activeTheme=item.id;saveState();syncHomeStats();if(levelData){applyTheme(THEMES[item.index]);boardDirty=true;}openShop();
+        state.activeTheme=item.id;state.inventory=state.inventory||[];if(!state.inventory.some(x=>x.id===item.id))state.inventory.push({id:item.id,type:'theme',name:item.name,index:item.index});saveState();syncHomeStats();if(levelData){applyTheme(THEMES[item.index]);boardDirty=true;}openShop();
       });
     });
+    if(shopCategory==='effects') SHOP_STYLES.filter(x=>['neon','rainbow'].includes(x.id)).forEach(item=>{const owned=(state.purchasedStyles||[]).includes(item.id);addCard(item.name,item.desc,item.price,item.color,owned,owned?(state.brush===item.id?'KULLANILIYOR':'ENVANTERE EKLENDİ'):'SATIN AL',()=>{if(!owned){if((state.coins||0)<item.price){pikoSay('Bu efekt için yeterli jetonun yok.');return;}state.coins-=item.price;state.purchasedStyles.push(item.id);state.inventory.push({id:item.id,type:'effect',name:item.name});}saveState();syncHomeStats();openShop();});});
     if(shopCategory==='hints') SHOP_HINTS.forEach(item=>addCard(item.name,item.desc,item.price,'#fbbf24',false,'SATIN AL',()=>{
-      if((state.coins||0)<item.price){note('Yeterli jetonun yok.');return;}state.coins-=item.price;state.hints=(state.hints||0)+item.amount;saveState();syncHomeStats();note(item.amount+' ipucu eklendi.');openShop();
+      if((state.coins||0)<item.price){pikoSay('Bu paket için yeterli jetonun yok.');return;}state.coins-=item.price;state.hints=(state.hints||0)+item.amount;saveState();syncHomeStats();note(item.amount+' ipucu eklendi.');openShop();
     }));
     document.getElementById('shopModal').classList.add('open');
   }
   document.querySelectorAll('.shop-tab').forEach(b=>b.addEventListener('click',()=>{shopCategory=b.dataset.category;openShop();}));
 
+
+  // Persistent inventory and chest collection.
+  let inventoryCategory='themes', selectedChestIndex=0;
+  function openInventory(){renderInventory();document.getElementById('inventoryModal').classList.add('open');}
+  function renderInventory(){const grid=document.getElementById('inventoryGrid');grid.innerHTML='';document.querySelectorAll('.inventory-tab').forEach(b=>b.classList.toggle('active',b.dataset.inv===inventoryCategory));const add=(title,desc,action,label='UYGULA')=>{const el=document.createElement('div');el.className='inventory-item';const b=document.createElement('b');b.textContent=title;const sm=document.createElement('small');sm.textContent=desc;const bt=document.createElement('button');bt.textContent=label;bt.addEventListener('click',action);el.append(b,sm,bt);grid.append(el);};
+    if(inventoryCategory==='themes'){add('ZenPath Klasik','Varsayılan tema',()=>{state.activeTheme='default';saveState();if(levelData)applyTheme(THEMES[0]);renderInventory();},state.activeTheme==='default'?'KULLANILIYOR':'UYGULA');SHOP_THEMES.filter(x=>(state.ownedThemes||[]).includes(x.id)).forEach(x=>add(x.name,'Tema • sahip olundu',()=>{state.activeTheme=x.id;saveState();if(levelData){applyTheme(THEMES[x.index]);boardDirty=true;}renderInventory();},state.activeTheme===x.id?'KULLANILIYOR':'UYGULA'));}
+    if(inventoryCategory==='effects'){(state.purchasedStyles||['classic']).forEach(id=>{const x=SHOP_STYLES.find(a=>a.id===id);if(x)add(x.name,x.desc,()=>{state.brush=id;saveState();syncBrushButtons();renderInventory();},state.brush===id?'KULLANILIYOR':'KUŞAN');});}
+    if(inventoryCategory==='hints'){add('Ortak ipucu stoğu',`${state.hints||0} adet • YOL ve GERİ SAR bu stoktan kullanır`,()=>pikoSay('YOL ve GERİ SAR ortak ipucu stoğunu kullanır. Stoğun ${state.hints||0} adet.'),'BİLGİ');add('Rota Taraması','Her kullanım 1.500 jeton • ödül olarak verilmez',()=>pikoSay('Rota Taraması tüm çözüm yolunu gösterir ve her kullanımda 1.500 jeton harcar.'),'1.500 ◈');add('Geri Sar','Ortak ipucu stoğundan 1 adet tüketir',()=>pikoSay('Geri Sar ipucusu son hamlelerini geri alır ve ortak stoktan 1 adet harcar.'),'BİLGİ');}
+    if(inventoryCategory==='other'){(state.inventory||[]).filter(x=>x.type==='cosmetic'||x.type==='other').forEach(x=>add(x.name||x.id,'Koleksiyon ürünü',()=>pikoSay('Bu koleksiyon ürünü envanterinde saklanıyor.'),'SAHİP OLUNDU'));if(!grid.children.length)add('Henüz özel ürün yok','Sandıklar ve etkinliklerle koleksiyonunu genişlet.',()=>openChests(),'SANDIKLARA GİT');}}
+  document.querySelectorAll('.inventory-tab').forEach(b=>b.addEventListener('click',()=>{inventoryCategory=b.dataset.inv;renderInventory();}));
+  function openChests(){selectedChestIndex=0;renderChest();document.getElementById('chestModal').classList.add('open');}
+  function chestColor(r){return ['#d9e1e8','#ff9b3d','#a66be8','#f8f4ff'][r-1]||'#d9e1e8';}
+  function renderChest(){const box=document.getElementById('chestContents'),btn=document.getElementById('btnChestAction');box.innerHTML='';const list=state.chests||[];document.getElementById('chestCountText').textContent=list.length+' sandık bekliyor';if(!list.length){box.innerHTML='<div class="chest-visual">🧰</div><p>Henüz sandığın yok. Her 5 yeni bölümde bir sandık kazanırsın. 7 günlük giriş serisinin son günü Efsanevi sandık verir.</p>';btn.textContent='TAMAM';btn.disabled=true;return;}btn.disabled=false;selectedChestIndex=Math.min(selectedChestIndex,list.length-1);const c=list[selectedChestIndex];const rarity=Math.max(1,Math.min(4,c.rarity||1));const names=['Sıradan','Nadir','Epik','Efsanevi'];const kindNames={hint:'İpucu Sandığı',cosmetic:'Kozmetik Sandığı',master:'Usta Sandığı',daily:'Günlük Efsanevi Sandık'};const required=rarity===4?1:4;box.innerHTML=`<div class="chest-visual ${rarity===4?'legendary':''}" style="filter:drop-shadow(0 0 16px ${chestColor(rarity)});">${rarity===4?'👑🎁':rarity===3?'💜🎁':rarity===2?'🧡🎁':'🎁'}</div><div class="chest-stars" style="color:${chestColor(rarity)}">${'★'.repeat(rarity)}</div><b>${names[rarity-1]} • ${kindNames[c.kind]||'Ödül Sandığı'}</b><div class="chest-steps">${c.taps||0}/${required} dokunuş • ${rarity===4?'Efsanevi sandıkta 1 hazırlık dokunuşu':'Her dokunuş nadirliği yükseltme şansı verir'}</div>`;btn.textContent=(c.taps||0)<required?'SANDIĞI YÜKSELT':'SANDIĞI AÇ';}
+  function chestBurst(rarity){const colors=['#e8edf2','#ff9b3d','#a66be8','#f7f4ff'];const tones=[[440,554],[523,659,784],[392,523,784,988],[523,659,784,1047,1318]][rarity-1]||[440];tones.forEach((n,i)=>setTimeout(()=>playTone(n,.22,.055,'sine'),i*75));if(!state.effects)return;const fx=document.createElement('div');fx.textContent=rarity===4?'✦ ✧ ✦':'✦ ✧';fx.style.cssText=`position:fixed;inset:0;z-index:170;display:grid;place-items:center;pointer-events:none;font-size:${48+rarity*14}px;font-weight:1000;color:${colors[rarity-1]};text-shadow:0 0 12px ${colors[rarity-1]},0 0 35px ${colors[rarity-1]};background:radial-gradient(circle,${colors[rarity-1]}33,transparent 68%);animation:chestBurst .85s ease-out forwards`;document.body.appendChild(fx);setTimeout(()=>fx.remove(),900);}
+  function chestAction(){const list=state.chests||[];if(!list.length)return;const c=list[selectedChestIndex],required=c.rarity===4?1:4;c.taps=c.taps||0;if(c.taps<required){c.taps++;const chance=c.rarity===4?0.0:.24;if(c.rarity<4&&Math.random()<chance){c.rarity++;if(c.rarity===4)c.taps=0;playTone(740,.22,.06,'sine');pikoSay(['Sandığın nadirliği yükseldi! Güzel bir sürpriz yaklaşıyor.','Işıltısı arttı! Şansımız yükseliyor!']);}saveState();renderChest();return;}
+    const rarity=c.rarity||1,kind=c.kind||'hint';let reward='';chestBurst(rarity);
+    if(kind==='cosmetic'){const owned=state.purchasedStyles||['classic'];const candidates=SHOP_STYLES.filter(x=>!owned.includes(x.id));if(candidates.length){const item=candidates[Math.floor(Math.random()*candidates.length)];owned.push(item.id);state.inventory.push({id:item.id,type:'effect',name:item.name});reward=item.name+' efekti';}else{state.coins+=rarity*180;reward=(rarity*180)+' jeton';}}
+    else if(kind==='master'||kind==='daily'){const coins=[100,240,500,900][rarity-1],hints=[1,2,5,8][rarity-1];state.coins+=coins;state.hints+=hints;reward=coins+' jeton + '+hints+' ipucu';if(rarity===4&&Math.random()<.5){const candidates=SHOP_THEMES.filter(x=>!(state.ownedThemes||[]).includes(x.id));if(candidates.length){const th=candidates[0];state.ownedThemes.push(th.id);state.inventory.push({id:th.id,type:'theme',name:th.name,index:th.index});reward+=' + '+th.name+' teması';}}}
+    else{const coins=[60,150,320,650][rarity-1],hints=[2,3,5,8][rarity-1];if(Math.random()<.55){state.hints+=hints;reward=hints+' ipucu';}else{state.coins+=coins;reward=coins+' jeton';}}
+    list.splice(selectedChestIndex,1);saveState();syncHomeStats();pikoSay('Sandığı açtık! Ödülün: '+reward,6500);renderChest();}
+  document.getElementById('btnChestAction').addEventListener('click',chestAction);
+  document.getElementById('btnCloseChests').addEventListener('click',()=>document.getElementById('chestModal').classList.remove('open'));
+  document.getElementById('btnCloseInventory').addEventListener('click',()=>document.getElementById('inventoryModal').classList.remove('open'));
+  document.getElementById('btnHomeInventory').addEventListener('click',openInventory);document.getElementById('btnHomeChests').addEventListener('click',openChests);
 
   // Audio & Haptic
   const PENTATONIC = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
@@ -861,7 +906,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
     const r = document.documentElement.style;
     r.setProperty('--bg', th.bg); r.setProperty('--tile-off', th.tileOff);
     r.setProperty('--tile-on', th.tileOn); r.setProperty('--line', th.line);
-    r.setProperty('--glow', th.glow); r.setProperty('--amber', th.accent);
+    r.setProperty('--glow', th.glow); r.setProperty('--amber', th.accent);const hex=th.bg.replace('#','');const rr=parseInt(hex.slice(0,2),16),gg=parseInt(hex.slice(2,4),16),bb=parseInt(hex.slice(4,6),16);const dark=(rr*299+gg*587+bb*114)/1000<145;r.setProperty('--ui-text',dark?'#49383a':'#f8fafc');r.setProperty('--ui-row',dark?'#fff8':'#ffffff18');r.setProperty('--ui-control',dark?'#fff':'#182033');r.setProperty('--ui-border',dark?'#e8d1bd':'#ffffff35');r.setProperty('--board-panel',`linear-gradient(145deg,${th.tileOff},${th.bg})`);r.setProperty('--board-border',th.accent);if(levelData){levelData.theme=th;boardDirty=true;}
   }
 
   function renderHeaderMeta() {
@@ -888,9 +933,6 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
     document.documentElement.lang = state.lang;
     document.getElementById('btnNext').textContent = t('next');
     document.getElementById('btnReplay').textContent = t('replay');
-    document.getElementById('failTitle').textContent = t('fail');
-    document.getElementById('failDesc').textContent = t('failDesc');
-    document.getElementById('btnRetry').textContent = t('retry');
     document.getElementById('lblSelectLevel').textContent = t('selectLevel');
     document.getElementById('btnJump').textContent = t('go');
     document.getElementById('btnCloseLevels').textContent = t('close');
@@ -949,7 +991,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
       headX = levelData.cellX[path[path.length-1]]; headY = levelData.cellY[path[path.length-1]]; updateProgress();
     }
     const tip = ({1:'Tek çizgiyle tüm karoları geç. Beyaz kare en son. Turuncu çizgi duvardır.',21:'YENİ DÜNYA: ❄ Buzda dönemezsin.',41:'YENİ DÜNYA: Kilitten önce anahtarı al.',61:'YENİ DÜNYA: Portal seni diğer adaya taşır.',81:'YENİ DÜNYA: ➤ Ok karosundan yalnızca ok yönünde çıkılır.',101:'YENİ DÜNYA: Sayıları 1, 2, 3 sırasıyla geç.',121:'YENİ DÜNYA: ↻ Bu karoda dönmek zorundasın.',141:'YENİ DÜNYA: Karanlık.',161:'YENİ DÜNYA: 💣 Bombalı karoya yazan adımdan geç kalma.',181:'YENİ DÜNYA: =N karosuna tam N. adımda gir.',201:'YENİ DÜNYA: ▣ Kapıdan önce aynı renkli ● anahtarı al.'})[lvl];
-    if (tip && !daily) { document.getElementById('tip')?.remove(); const d=document.createElement('div'); d.id='tip'; d.textContent=tip; d.style.cssText='position:fixed;left:16px;right:16px;bottom:90px;padding:12px;border-radius:14px;background:#111827ee;border:1px solid #67e8f9;font-size:13px;text-align:center;z-index:50;pointer-events:none'; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
+    if (tip && !daily) { pikoSay(tip.replace('YENİ DÜNYA: ','Yeni bir mekanik açıldı! '),6200); }
     headX = levelData.cellX[sIdx]; headY = levelData.cellY[sIdx];
     levelData.animScale[sIdx] = 1.15; levelData.animActive[sIdx] = 1;
     pikoExplainLevel();
@@ -997,9 +1039,28 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
         levelData.cellX[idx] = cx;
         levelData.cellY[idx] = cy;
 
-        offCtx.fillStyle = th.tileOff;
-        roundRectPath(offCtx, cx - tileSize * 0.5, cy - tileSize * 0.5, tileSize, tileSize, rad);
-        offCtx.fill();
+        // Theme-matched tile material: beveled enamel with a subtle engraved motif.
+        const themeIndex=Math.max(0,THEMES.indexOf(th));
+        const base=offCtx.createLinearGradient(cx-tileSize*.48,cy-tileSize*.48,cx+tileSize*.48,cy+tileSize*.48);
+        base.addColorStop(0,th.tileOff);base.addColorStop(.52,th.bg);base.addColorStop(1,th.tileOff);
+        offCtx.fillStyle=base;roundRectPath(offCtx,cx-tileSize*.5,cy-tileSize*.5,tileSize,tileSize,rad);offCtx.fill();
+        offCtx.save();roundRectPath(offCtx,cx-tileSize*.5+1,cy-tileSize*.5+1,tileSize-2,tileSize-2,Math.max(2,rad-1));offCtx.clip();
+        const inset=offCtx.createLinearGradient(cx,cy-tileSize*.5,cx,cy+tileSize*.5);inset.addColorStop(0,'rgba(255,255,255,.19)');inset.addColorStop(.48,'rgba(255,255,255,.025)');inset.addColorStop(1,'rgba(0,0,0,.18)');offCtx.fillStyle=inset;offCtx.fillRect(cx-tileSize*.5,cy-tileSize*.5,tileSize,tileSize);
+        offCtx.globalAlpha=.24;offCtx.strokeStyle=th.line||'#ffffff';offCtx.lineWidth=Math.max(.7,tileSize*.018);offCtx.lineCap='round';
+        const motif=themeIndex%12, q=tileSize*.22;
+        if(motif===0){offCtx.beginPath();offCtx.moveTo(cx-q*1.4,cy-q*1.5);offCtx.lineTo(cx+q*.2,cy-q*.1);offCtx.lineTo(cx+q*1.35,cy-q*1.25);offCtx.moveTo(cx-q*.2,cy+q*.15);offCtx.lineTo(cx+q*1.25,cy+q*1.5);offCtx.stroke();}
+        else if(motif===1){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.moveTo(cx-tileSize*.34,cy+k*q);offCtx.quadraticCurveTo(cx,cy+k*q-q*.45,cx+tileSize*.34,cy+k*q);offCtx.stroke();}}
+        else if(motif===2){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.arc(cx+k*q*.9,cy+(k%2)*q*.7,Math.max(1,tileSize*.035),0,Math.PI*2);offCtx.stroke();}}
+        else if(motif===3){offCtx.beginPath();offCtx.moveTo(cx,cy-q*1.5);offCtx.lineTo(cx+q*1.5,cy);offCtx.lineTo(cx,cy+q*1.5);offCtx.lineTo(cx-q*1.5,cy);offCtx.closePath();offCtx.stroke();}
+        else if(motif===4){offCtx.beginPath();offCtx.moveTo(cx-q*1.5,cy+q);offCtx.quadraticCurveTo(cx-q,cy-q*1.8,cx,cy);offCtx.quadraticCurveTo(cx+q,cy+q*1.8,cx+q*1.5,cy-q);offCtx.stroke();}
+        else if(motif===5){offCtx.beginPath();offCtx.moveTo(cx-tileSize*.3,cy-tileSize*.3);offCtx.lineTo(cx+tileSize*.3,cy+tileSize*.3);offCtx.moveTo(cx+tileSize*.3,cy-tileSize*.3);offCtx.lineTo(cx-tileSize*.3,cy+tileSize*.3);offCtx.stroke();}
+        else if(motif===6){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.arc(cx+k*q*.75,cy-k*q*.5,Math.max(1,tileSize*.045),0,Math.PI*2);offCtx.stroke();}}
+        else if(motif===7){for(let k=1;k<=2;k++){offCtx.beginPath();offCtx.arc(cx,cy, q*k*.55,Math.PI*.15,Math.PI*1.85);offCtx.stroke();}}
+        else if(motif===8){offCtx.beginPath();offCtx.moveTo(cx,cy-q*1.5);offCtx.lineTo(cx+q*1.25,cy-q*.75);offCtx.lineTo(cx+q*1.25,cy+q*.75);offCtx.lineTo(cx,cy+q*1.5);offCtx.lineTo(cx-q*1.25,cy+q*.75);offCtx.lineTo(cx-q*1.25,cy-q*.75);offCtx.closePath();offCtx.stroke();}
+        else if(motif===9){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.moveTo(cx+k*q,cy-tileSize*.3);offCtx.lineTo(cx+k*q,cy+tileSize*.3);offCtx.stroke();}}
+        else if(motif===10){offCtx.beginPath();offCtx.moveTo(cx-tileSize*.32,cy);offCtx.quadraticCurveTo(cx-q,cy-q,cx,cy);offCtx.quadraticCurveTo(cx+q,cy+q,cx+tileSize*.32,cy);offCtx.stroke();}
+        else{offCtx.beginPath();offCtx.moveTo(cx-q*1.4,cy-q*1.4);offCtx.lineTo(cx+q*1.4,cy+q*1.4);offCtx.moveTo(cx+q*1.4,cy-q*1.4);offCtx.lineTo(cx-q*1.4,cy+q*1.4);offCtx.moveTo(cx,cy-q*1.6);offCtx.lineTo(cx,cy+q*1.6);offCtx.stroke();}
+        offCtx.globalAlpha=.52;offCtx.strokeStyle='rgba(255,255,255,.45)';offCtx.lineWidth=Math.max(1,tileSize*.025);roundRectPath(offCtx,cx-tileSize*.5+1,cy-tileSize*.5+1,tileSize-2,tileSize-2,Math.max(2,rad-1));offCtx.stroke();offCtx.restore();
 
         if (idx === levelData.portalACell || idx === levelData.portalBCell) {
           offCtx.strokeStyle = '#22d3ee'; offCtx.lineWidth = Math.max(2, tileSize * 0.08);
@@ -1072,10 +1133,10 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
       const r2 = (idx / cols) | 0, c2 = idx % cols;
       if ((Math.abs(r1 - r2) + Math.abs(c1 - c2)) === 1) {
         if (idx === levelData.portalBCell) return;
-        if (idx === levelData.endCell && path.length !== levelData.solution.length - 1) { note('Beyaz kare bitiş: en son oraya gir.'); return; }
-        if (levelData.walls.has(edge(headIdx, idx))) { pikoSay('Burada duvar var! Kenarı kapalı olan iki karodan geçemeyiz. Açık taraftan dolaş.'); return; }
-        if (iceBlocks(headIdx, idx)) { const why=iceBlocks(headIdx, idx);note(why);pikoSay(why+' Bir adım geri alıp kuralın izin verdiği yönü deneyelim.',6500); if (state.effects) shakeTime = 0.16; haptic(20, 140); return; }
-        if (idx === levelData.lockCell && !keyCollected) { note('🔒 Kilitli: önce anahtarı al.'); pikoSay('Kilit açılmadı! Önce tahtadaki anahtar karosunu ziyaret et, sonra buraya dön.');
+        if (idx === levelData.endCell && path.length !== levelData.solution.length - 1) { pikoSay(['Bitiş karosuna henüz erken! Önce diğer karoları tamamlayalım.','Son karoyu sona sakla; henüz bütün bağlantılar bitmedi.']); return; }
+        if (levelData.walls.has(edge(headIdx, idx))) { pikoSay(['Bu kenarı duvar kapatıyor. Açık taraftan dolaşalım.','Burada geçiş yok; komşu karolardan başka bağlantı ara.','Duvara çarptık! Bir önceki karoya dönüp farklı yön deneyebilirsin.'],4300); return; }
+        if (iceBlocks(headIdx, idx)) { const why=iceBlocks(headIdx, idx);pikoSay([why+' Bir adım geri alıp kuralın izin verdiği yönü deneyelim.','Bu özel karo yön kuralını ihlal ediyor. Rotanı biraz değiştir.'],5000); if (state.effects) shakeTime = 0.16; haptic(20, 140); return; }
+        if (idx === levelData.lockCell && !keyCollected) { pikoSay(['Kilit açılmadı! Önce anahtar karosunu ziyaret et.','Anahtar olmadan bu kapıdan geçemeyiz. Önce anahtarı bul!']);
           shakeTime = 0.16; playTone(150, 0.1, 0.07, 'sawtooth'); haptic(25, 160); return;
         }
         path.push(idx); pathSet[idx] = 1;
@@ -1089,7 +1150,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
         if (idx === levelData.bonusCell && !bonusCollected) { bonusCollected = true; spawnParticles(cx, cy, '#fde047', 16); }
         if (idx === levelData.portalACell) { const b = levelData.portalBCell; path.push(b); pathSet[b] = 1; headX = levelData.cellX[b]; headY = levelData.cellY[b]; isDragging = false; warpT = performance.now(); spawnParticles(cx, cy, '#22d3ee', 24); spawnParticles(headX, headY, '#c084fc', 24); playTone(520, 0.18, 0.06, 'sine'); setTimeout(() => playTone(1040, 0.25, 0.05, 'sine'), 110); haptic(30, 150); }
         updateProgress(); playTone(220 * Math.pow(2, (path.length % 24)/12), 0.12, 0.025, "sine");
-        { const G = levelData.check; if (p0(G.bomb) || p0(G.count)) { note('💣 Süre doldu: adım sınırını kaçırdın.'); isDragging = false; deadEndReset(); return; } }
+        { const G = levelData.check; if (p0(G.bomb) || p0(G.count)) { pikoSay(['Adım kuralını kaçırdık. Yeniden deneyelim!','Bu özel karonun adım şartı tamamlanmadı. Bir sonraki denemede zamanlamayı planla.']); isDragging = false; deadEndReset(); return; } }
 
         if (path.length === levelData.solution.length) {
           isWon = true; savedWinPath = path.slice();
@@ -1101,6 +1162,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
           document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
           if (!isDailyMode && !state.testAll && state.currentLevel >= state.maxUnlocked) state.maxUnlocked = Math.min(MAX_LEVELS, state.currentLevel + 1);
           const hintReward = (!isDailyMode && (state.currentLevel >= 10 || state.currentLevel % 3 === 0 || bonusCollected)) ? 1 : 0;
+          if(!isDailyMode && isNewClear && state.currentLevel%5===0){state.chests=state.chests||[];state.chests.push({rarity:1,taps:0,kind:state.currentLevel%15===0?'master':state.currentLevel%10===0?'cosmetic':'hint'});pikoSay('Yeni bir sandık kazandın! Ana menüde Sandıklar bölümünden açabilirsin.',6500);}
           state.hints += hintReward;
           const coinReward = Math.min(24, 5 + Math.floor(state.currentLevel / 18) + (hintsUsed === 0 ? 3 : 0) + (bonusCollected ? 2 : 0));
           state.coins = (state.coins || 0) + coinReward;
@@ -1110,7 +1172,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
           saveState();
           document.getElementById('winTitle').textContent = t('win');
           document.getElementById('winDesc').textContent = `${t('level')} ${state.currentLevel} ${t('winDesc')}` + (bonusCollected ? ' ' + t('bonusMsg') : '') + `\n+${coinReward} jeton` + (hintReward ? ' • +1 ipucu' : '');
-          setTimeout(() => document.getElementById('winModal').classList.add('open'), 240); pikoSay('Başardık! Bütün karoları tamamladın. Bir sonraki bölümde yeni sürprizler var!',6500);
+          setTimeout(() => document.getElementById('winModal').classList.add('open'), 240); pikoSay(PIKO_LINES.success,6200);
         }
       }
     }
@@ -1137,7 +1199,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
       timeLeft -= dt;
       const curSec = Math.ceil(timeLeft);
       if (curSec <= 5 && curSec > 0 && curSec !== lastTickSec) { lastTickSec = curSec; playTone(190, 0.05, 0.05, 'sine'); }
-      if (timeLeft <= 0) { timeLeft = 0; isFailed = true; document.getElementById('failModal').classList.add('open'); }
+      if (timeLeft <= 0) { timeLeft = 0; isFailed = true; pikoSay(['Süre bitti! Biraz daha hızlı ve planlı ilerleyelim.','Zaman doldu. Bir sonraki denemede rotayı önceden gözden geçir.'],5200); }
       timerFill.style.transform = `scaleX(${Math.max(0, timeLeft / levelData.timeLimit)})`;
       timerLabel.textContent = curSec + 's';
     }
@@ -1284,7 +1346,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 
     // Player line (single pass, no per-frame gradient allocation)
     if (path.length > 1) {
-      const styleColors = {gold:'#fbbf24',ice:'#67e8f9',orchid:'#e879f9',emerald:'#34d399',coral:'#fb7185',sunset:'#fb923c'}; ctx.strokeStyle = styleColors[state.brush] || (state.brush === 'neon' ? '#ffffff' : (state.brush === 'rainbow' ? '#38bdf8' : th.line));ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=state.brush==='classic'?0:tileSize*.12;
+      const styleColors = {gold:'#fbbf24',ice:'#67e8f9',orchid:'#e879f9',emerald:'#34d399',coral:'#fb7185',sunset:'#fb923c'};const pulse=.72+.28*Math.sin(now*.009);if(state.brush==='rainbow'){const grad=ctx.createLinearGradient(levelData.cellX[path[0]],levelData.cellY[path[0]],headX,headY);const shift=(now*.00012)%1;for(let k=0;k<=6;k++){const hue=(k*58+now*.07)%360;grad.addColorStop(k/6,`hsl(${hue},100%,${58+8*Math.sin(now*.004+k)}%)`);}ctx.strokeStyle=grad;ctx.shadowColor=`hsl(${(now*.08)%360},100%,65%)`;ctx.shadowBlur=tileSize*(.22+.12*pulse);}else if(state.brush==='neon'){const grad=ctx.createLinearGradient(0,headY-tileSize,0,headY+tileSize);grad.addColorStop(0,'#ffffff');grad.addColorStop(.35,'#7df9ff');grad.addColorStop(1,'#16b8ff');ctx.strokeStyle=grad;ctx.shadowColor='#35efff';ctx.shadowBlur=tileSize*(.34+.22*pulse);}else{ctx.strokeStyle=styleColors[state.brush]||th.line;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=state.brush==='classic'?0:tileSize*.12;}
       ctx.lineWidth = Math.max(4, tileSize * 0.28);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -1336,13 +1398,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
 
   let dragId = null, lastX = 0, lastY = 0;
   let warpT = 0, noteEl = null, noteAt = 0;
-  function note(text) {
-    if (Date.now() - noteAt < 1200) return; noteAt = Date.now();
-    if (noteEl) noteEl.remove();
-    const d = noteEl = document.createElement('div'); d.textContent = text;
-    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:90px;padding:12px;border-radius:14px;background:#111827;border:1px solid #67e8f9;font-size:13px;text-align:center;z-index:50;pointer-events:none';
-    document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
-  }
+  function note(text) { if (Date.now() - noteAt < 550) return; noteAt = Date.now(); if (text) pikoSay([text, ...((/duvar|buz|ok|kilit|sıra|adım|karoya|geri/i.test(text))?PIKO_LINES.error:[])],4200); }
   function iceBlocks(h, n) {
     const G = levelData.check, d = path.length > 1 ? h - path[path.length-2] : 0;
     if (G.ice[h] && d && n-h !== d) return '❄ Buzda dönemezsin.';
@@ -1379,7 +1435,7 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
   function deadEndReset() {
     const used = hintsUsed; state.saved = null;
     loadLevel(state.currentLevel, isDailyMode); hintsUsed = used;
-    playTone(130, 0.25, 0.09, 'sawtooth'); haptic(120, 220);
+    playTone(130, 0.25, 0.09, 'sawtooth'); haptic(120, 220); pikoSay(PIKO_LINES.dead,5200);
     if (state.effects) {
       const f = document.createElement('div');
       f.style.cssText = 'position:fixed;inset:0;background:#ef4444;pointer-events:none;z-index:60';
@@ -1412,7 +1468,6 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
   document.getElementById('btnDaily').addEventListener('click', () => { homeScreen.classList.add('hidden'); loadLevel(1, true); });
   document.getElementById('btnNext').addEventListener('click', () => { document.getElementById('winModal').classList.remove('open'); loadLevel(state.currentLevel + 1, false); });
   document.getElementById('btnReplay').addEventListener('click', () => { document.getElementById('winModal').classList.remove('open'); replayActive = true; replayIdx = 1; replayAcc = 0; });
-  document.getElementById('btnRetry').addEventListener('click', () => { document.getElementById('failModal').classList.remove('open'); loadLevel(state.currentLevel, isDailyMode); });
   function spendHint() {
     if (isWon || isFailed) return false;
     if (state.hints <= 0) {
@@ -1437,18 +1492,19 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
     const keep = Math.max(1, path.length - 3);
     path = path.slice(0, keep); pathSet = new Uint8Array(levelData.rows * levelData.cols);
     path.forEach(i => pathSet[i] = 1); hintPath = []; isDragging = false; isFailed = false;
-    renderHeaderMeta(); note('Son 3 adıma kadar geri sarıldı.'); pikoSay('Biraz geri aldık. Şimdi farklı bir kola yönelmeden önce boş kalan karoları say!');
+    renderHeaderMeta(); pikoSay(['Son üç adımı geri aldık. Şimdi boş kalan karoları yeniden planla.','Geri sardık! Farklı bir kola yönelmeden önce açık karoları say.']);
   });
   document.getElementById('btnHintScan').addEventListener('click', () => {
-    if (!spendHint()) return;
-    hintPath = levelData.solution.slice();
-    note('Tam çözüm yolu kısa süreliğine gösteriliyor.'); pikoSay('Tam rotayı kısa süreliğine aydınlattım. İzleri takip et!');
+    if (isWon || isFailed) return;
+    const price=1500;if((state.coins||0)<price){pikoSay('Tüm tahtayı gösteren Rota Taraması 1.500 jeton. Şu an yeterli jetonun yok.');return;}
+    state.coins-=price;saveState();syncHomeStats();hintsUsed++;
+    hintPath = levelData.solution.slice();pikoSay('Rota Taraması açıldı. Tüm çözüm yolunu kısa süreliğine gösteriyorum!',5200);
     setTimeout(() => { hintPath = []; }, 4500);
   });
 
   const BRUSHES = ['classic', 'neon', 'rainbow'];
   document.getElementById('btnBrush').addEventListener('click', () => {
-    state.brush = BRUSHES[(BRUSHES.indexOf(state.brush) + 1) % BRUSHES.length];
+    const owned=state.purchasedStyles||['classic'];const available=BRUSHES.filter(x=>owned.includes(x));state.brush=available[(available.indexOf(state.brush)+1)%available.length]||'classic';
     saveState(); applyLang(); syncBrushButtons();
   });
 
@@ -1483,8 +1539,8 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
       langGrid.appendChild(b);
     });
   }
-  function syncBrushButtons() { document.querySelectorAll('.brush-btn').forEach(b => b.classList.toggle('active', b.dataset.brush === state.brush)); }
-  document.querySelectorAll('.brush-btn').forEach(b => b.addEventListener('click', () => { state.brush = b.dataset.brush; saveState(); applyLang(); syncBrushButtons(); }));
+  function syncBrushButtons() { document.querySelectorAll('.brush-btn').forEach(b => {const owned=(state.purchasedStyles||['classic']).includes(b.dataset.brush);b.classList.toggle('active',b.dataset.brush===state.brush);b.disabled=!owned;b.textContent=(b.dataset.brush==='neon'?'Neon':b.dataset.brush==='rainbow'?'Gökkuşağı':'Klasik')+(owned?'':' 🔒');}); }
+  document.querySelectorAll('.brush-btn').forEach(b => b.addEventListener('click', () => { if(!(state.purchasedStyles||['classic']).includes(b.dataset.brush)){pikoSay('Bu efekt henüz kilitli. Dükkândaki Efektler sekmesinden jetonla açabilirsin.');shopCategory='effects';openShop();return;} state.brush = b.dataset.brush; saveState(); applyLang(); syncBrushButtons(); }));
   document.getElementById('btnToggleSound').addEventListener('click', () => { state.sound = !state.sound; saveState(); applyLang(); });
   const toggleSetting = (key, buttonId) => { state[key] = !state[key]; saveState(); document.getElementById(buttonId).textContent = state[key] ? 'AÇIK' : 'KAPALI'; };
   document.getElementById('btnToggleHaptics').addEventListener('click', () => toggleSetting('haptics','btnToggleHaptics'));
@@ -1531,8 +1587,8 @@ footer{background:linear-gradient(0deg,#171827f2,#171827d9)!important;border-top
   if (state.loginDay !== dateKey()) {
     const y = new Date(); y.setDate(y.getDate()-1);
     state.loginN = state.loginDay === dateKey(y) ? (state.loginN % 7) + 1 : 1; state.loginDay = dateKey();
-    const gift = state.loginN === 7 ? 60 : state.loginN * 5; state.coins = (state.coins||0) + gift; saveState(); syncHomeStats();
-    const d = document.createElement('div'); d.textContent = `🎁 Giriş serisi ${state.loginN}/7: +${gift} jeton`;
+    const gift = state.loginN === 7 ? 60 : state.loginN * 5; state.coins = (state.coins||0) + gift;if(state.loginN===7){state.chests=state.chests||[];state.chests.push({rarity:4,taps:0,kind:'daily'});} saveState(); syncHomeStats();
+    const d = document.createElement('div'); d.textContent = `🎁 Giriş serisi ${state.loginN}/7: +${gift} jeton`+(state.loginN===7?' • 4★ Efsanevi Sandık':'');
     d.style.cssText = 'position:fixed;left:16px;right:16px;top:20px;padding:14px;border-radius:14px;background:#111827;border:1px solid #c084fc;text-align:center;font-weight:800;z-index:130;pointer-events:none';
     document.body.appendChild(d); setTimeout(() => d.remove(), 3500);
   }

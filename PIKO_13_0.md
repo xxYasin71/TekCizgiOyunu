@@ -10,3 +10,8 @@
 - Piko şu an etkileşimli konuşma/öğretici katmanı ve SVG karakteridir; gerçek seslendirme, ağız senkronu veya harici animasyon dosyası içermez.
 - Yeni fizik/engel ailesi eklenmedi; Piko mevcut üreteçteki portal, kilit/anahtar, buz, duvar, ok, sıra, dönüş ve adım kuralı ailelerini anlatır.
 - Gradle bu çalışma ortamında kurulu olmadığından APK derlemesi yapılmadı. Gerçek Android cihaz testi kullanıcı tarafından yapılmalı.
+
+## 13.1 ekleri
+- Mesaj kutusunda × kapatma düğmesi ve daha küçük sabit mesaj alanı.
+- Aynı mesajı tekrarlamayı azaltan bağlamsal alternatif metinler.
+- Ayrı oyun uyarı balonları kaldırılarak Piko mesajlarına yönlendirildi.
