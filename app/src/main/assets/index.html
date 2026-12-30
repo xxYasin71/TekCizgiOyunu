@@ -392,6 +392,60 @@
   @keyframes bootLoad{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
   @media(max-height:700px){.home-card{padding:20px 18px}.home-title{font-size:42px}.home-stats{margin:12px 0 14px}.home-sub{margin-bottom:14px}}
   @media(prefers-reduced-motion:reduce){#zenBoot .boot-mark,#zenBoot .boot-track i{animation:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* v14.3: sculpted 3D chest room and full-screen reward reveal */
+.chest-screen{perspective:1100px;isolation:isolate}
+.chest-screen:before{width:340px;height:340px;top:43%;border-style:dashed;animation:chestOrbit 28s linear infinite}
+.chest-screen:after{top:43%;width:430px;height:430px;border-style:solid;animation:chestOrbit 38s linear infinite reverse}
+.chest-tap-target{height:min(48vh,360px);min-height:250px;overflow:visible}
+.chest-3d-scene{position:relative;width:280px;height:225px;display:grid;place-items:center;perspective:850px;transform-style:preserve-3d}
+.chest-3d-shadow{position:absolute;bottom:13px;width:205px;height:36px;border-radius:50%;background:#0009;filter:blur(17px);transform:rotateX(68deg)}
+.chest-3d{position:relative;width:190px;height:145px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-27deg) rotateZ(0deg);transition:transform .35s;filter:drop-shadow(0 22px 16px #0007)}
+.chest-base-3d{position:absolute;left:8px;bottom:2px;width:174px;height:103px;transform-style:preserve-3d}
+.base-front{position:absolute;inset:0;background:linear-gradient(145deg,#f7c16a 0%,#c87531 48%,#71351f 100%);border:5px solid #57301f;border-radius:12px 10px 16px 15px;box-shadow:inset 0 5px 9px #fff6,inset 0 -12px 16px #49201688;transform:translateZ(25px);overflow:visible}
+.base-side{position:absolute;right:-26px;top:8px;width:26px;height:91px;background:linear-gradient(90deg,#71351f,#3d211c);transform:rotateY(90deg) translateZ(13px);transform-origin:left;border:3px solid #4b291d}
+.base-top{position:absolute;left:4px;top:-23px;width:166px;height:48px;background:linear-gradient(145deg,#ffdc91,#bd7135 70%);transform:rotateX(65deg) translateZ(4px);border:4px solid #63371f;border-radius:8px}
+.base-band{position:absolute;z-index:2;left:69px;top:0;width:27px;height:103px;background:linear-gradient(90deg,#fff0b5,#c38c42 45%,#76502e);border-left:3px solid #684322;border-right:3px solid #684322;transform:translateZ(28px);box-shadow:0 0 7px #fff5}
+.chest-lid-3d{position:absolute;z-index:4;left:7px;top:0;width:176px;height:70px;transform-style:preserve-3d;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.lid-front{position:absolute;left:0;top:14px;width:176px;height:53px;border:5px solid #57301f;border-radius:14px 14px 7px 7px;background:linear-gradient(145deg,#ffe1a0,#dc8b3e 54%,#783b23);transform:translateZ(25px);box-shadow:inset 0 5px 8px #fff8,inset 0 -8px 12px #55251488}
+.lid-top{position:absolute;left:5px;top:-10px;width:166px;height:52px;border:4px solid #63371f;border-radius:50% 50% 8px 8px / 42% 42% 8px 8px;background:linear-gradient(145deg,#fff0be,#e39a4c 65%,#854321);transform:rotateX(65deg) translateZ(24px)}
+.lid-side{position:absolute;right:-22px;top:19px;width:24px;height:49px;background:linear-gradient(90deg,#a65c2e,#54291d);transform:rotateY(90deg) translateZ(11px);border:3px solid #4b291d}
+.lid-band{position:absolute;left:69px;top:14px;width:28px;height:54px;background:linear-gradient(90deg,#fff3c4,#d4a153,#76502e);border:2px solid #77502d;transform:translateZ(29px)}
+.chest-lock-3d{position:absolute;z-index:5;left:67px;top:32px;width:32px;height:39px;border:4px solid #80562c;border-radius:9px;background:linear-gradient(145deg,#fff3bd,#c18b3f 55%,#79502c);box-shadow:0 4px 6px #3b1e19;display:block}
+.chest-lock-3d:before{content:"";position:absolute;left:6px;top:-16px;width:13px;height:17px;border:4px solid #e7c77e;border-bottom:0;border-radius:12px 12px 0 0}
+.chest-lock-3d b{position:absolute;left:10px;top:12px;width:5px;height:11px;border-radius:5px;background:#62401f}
+.chest-rivet{position:absolute;top:11px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8b46e 45%,#684321 80%);box-shadow:0 1px 2px #321b15}.chest-rivet.r1{left:10px}.chest-rivet.r2{right:10px}
+.chest-ground-glow{position:absolute;bottom:6px;width:180px;height:30px;border-radius:50%;background:var(--chest-main);filter:blur(28px);opacity:.42}
+.chest-screen.rarity-1 .base-front,.chest-screen.rarity-1 .lid-front{background:linear-gradient(145deg,#fff,#aebdce 52%,#536477)}
+.chest-screen.rarity-1 .base-side,.chest-screen.rarity-1 .lid-side{background:linear-gradient(90deg,#8495a8,#39495d)}
+.chest-screen.rarity-1 .base-top,.chest-screen.rarity-1 .lid-top{background:linear-gradient(145deg,#fff,#dce6f0 65%,#8495a8)}
+.chest-screen.rarity-2 .base-front,.chest-screen.rarity-2 .lid-front{background:linear-gradient(145deg,#ffe0a0,#e77d27 52%,#813b20)}
+.chest-screen.rarity-3 .base-front,.chest-screen.rarity-3 .lid-front{background:linear-gradient(145deg,#f0d6ff,#9856d5 52%,#45206f)}
+.chest-screen.rarity-3 .base-side,.chest-screen.rarity-3 .lid-side{background:linear-gradient(90deg,#63358f,#2b1749)}
+.chest-screen.rarity-4 .base-front,.chest-screen.rarity-4 .lid-front{background:linear-gradient(135deg,#fff 0%,#b8fff4 25%,#e8dfff 48%,#fff0bd 70%,#c7d8ff 100%);background-size:220% 220%;animation:pearlFlow 4s linear infinite}
+.chest-screen.rarity-4 .base-side,.chest-screen.rarity-4 .lid-side{background:linear-gradient(90deg,#b8fff4,#9a91c7,#fff0bd)}
+.chest-screen.opening .chest-lid-3d{transform:translateY(-34px) rotateX(-118deg)}
+.chest-screen.opening .chest-3d{animation:chestOpen3D .85s ease-in-out}
+.chest-tap-target.tap-bounce .chest-3d{animation:chestThump .52s cubic-bezier(.2,.8,.3,1)}
+.chest-tap-target.rarity-rise .chest-3d{animation:chestAscend .9s cubic-bezier(.18,.8,.2,1)}
+.chest-screen.rarity-2 .chest-3d{filter:drop-shadow(0 0 16px #ff9b3d88) drop-shadow(0 20px 16px #0008)}
+.chest-screen.rarity-3 .chest-3d{filter:drop-shadow(0 0 20px #b879ff99) drop-shadow(0 20px 16px #0008)}
+.chest-screen.rarity-4 .chest-3d{filter:drop-shadow(0 0 24px #fff) drop-shadow(0 20px 16px #0008)}
+.chest-reward-overlay{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--chest-main),transparent 52%),#080d1bf2 72%);backdrop-filter:blur(12px)}
+.chest-reward-overlay.show{display:flex;animation:rewardFade .45s ease-out}
+.reward-rays{position:absolute;width:130vmax;height:130vmax;background:repeating-conic-gradient(from 0deg,transparent 0 8deg,color-mix(in srgb,var(--chest-main),transparent 78%) 9deg 10deg,transparent 11deg 18deg);animation:rewardSpin 28s linear infinite;opacity:.65}
+.reward-card{position:relative;width:min(88vw,390px);padding:30px 24px 26px;border:1px solid color-mix(in srgb,var(--chest-main),white 35%);border-radius:30px;background:linear-gradient(155deg,#ffffff20,#10192deF 70%);box-shadow:0 25px 80px #0009,0 0 55px var(--chest-glow);animation:rewardPop .65s cubic-bezier(.16,1.3,.3,1);text-align:center}
+.reward-kicker{font-size:11px;letter-spacing:.24em;font-weight:1000;color:var(--chest-main)}
+.reward-big-icon{width:142px;height:142px;margin:18px auto;display:grid;place-items:center;border-radius:38px;font-size:78px;color:#fff;background:radial-gradient(circle,color-mix(in srgb,var(--chest-main),white 10%),color-mix(in srgb,var(--chest-main),transparent 72%) 68%,transparent);filter:drop-shadow(0 0 25px var(--chest-main));animation:rewardIconFloat 2s ease-in-out infinite}
+.reward-card h2{margin:8px 0;font-size:27px;color:#fff}.reward-card p{font-size:17px;line-height:1.45;color:#e9edf7;margin:8px 0 22px;font-weight:800}
+.reward-card button{border:0;border-radius:16px;padding:15px 30px;font-weight:1000;letter-spacing:.08em;color:#21152e;background:linear-gradient(135deg,#fff,#f3d7a0);box-shadow:0 6px 0 #9b7549,0 10px 24px #0005}
+@keyframes chestThump{0%,100%{transform:rotateX(-8deg) rotateY(-27deg) translateY(0)}28%{transform:rotateX(-13deg) rotateY(-42deg) translateY(-26px) scale(1.08)}58%{transform:rotateX(-4deg) rotateY(-8deg) translateY(2px) scale(.98)}80%{transform:rotateX(-9deg) rotateY(-32deg) translateY(-7px)}}
+@keyframes chestAscend{0%{transform:rotateX(-8deg) rotateY(-27deg) translateY(0)}40%{transform:rotateX(-20deg) rotateY(35deg) translateY(-38px) scale(1.16)}100%{transform:rotateX(-8deg) rotateY(333deg) translateY(0)}}
+@keyframes chestOpen3D{0%,100%{transform:rotateX(-8deg) rotateY(-27deg) scale(1)}40%{transform:rotateX(-4deg) rotateY(0deg) scale(1.12)}70%{transform:rotateX(-8deg) rotateY(15deg) scale(1.06)}}
+@keyframes chestOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes pearlFlow{to{background-position:220% 50%}}
+@keyframes rewardFade{from{opacity:0}to{opacity:1}}@keyframes rewardSpin{to{transform:rotate(360deg)}}@keyframes rewardPop{0%{opacity:0;transform:translateY(50px) scale(.65) rotateX(20deg)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}@keyframes rewardIconFloat{50%{transform:translateY(-9px) scale(1.04)}}
+@media(max-height:690px){.chest-3d-scene{transform:scale(.82)}.reward-card{padding:20px}.reward-big-icon{width:110px;height:110px;font-size:62px;margin:10px auto}}
+
 </style>
 </head>
 <body>
@@ -535,23 +589,12 @@
     <div class="chest-screen-head"><div class="chest-kicker">ZENPATH • ÖDÜL ODASI</div><h2>Sandığını Aç</h2><p id="chestCountText">Biriktirdiğin sandıkları aç.</p></div>
     <div id="chestContents" class="chest-content"></div>
     <button class="chest-tap-target" id="chestTapTarget" type="button" aria-label="Sandığa dokun">
-      <svg class="chest-svg" viewBox="0 0 240 190" role="img" aria-label="Özel tasarım sandık">
-        <defs>
-          <linearGradient id="chestBodyGrad" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#ffcb73"/><stop offset=".5" stop-color="#dc792e"/><stop offset="1" stop-color="#8d3c1d"/></linearGradient>
-          <linearGradient id="chestLidGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe5a3"/><stop offset=".45" stop-color="#f49a42"/><stop offset="1" stop-color="#a94e25"/></linearGradient>
-          <linearGradient id="chestMetalGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4c9"/><stop offset=".5" stop-color="#d7a64d"/><stop offset="1" stop-color="#8e642c"/></linearGradient>
-          <filter id="chestSvgShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-        </defs>
-        <ellipse cx="120" cy="166" rx="83" ry="12" fill="#000" opacity=".25" filter="url(#chestSvgShadow)"/>
-        <g class="chest-lid-group"><path d="M39 78 Q40 36 79 27 L160 27 Q199 37 201 78 L190 96 L50 96Z" fill="url(#chestLidGrad)" stroke="#713b22" stroke-width="7"/><path d="M56 72 Q61 43 84 39 L156 39 Q180 43 185 72" fill="none" stroke="#fff2c5" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M42 78 H198" stroke="url(#chestMetalGrad)" stroke-width="10"/></g>
-        <path d="M45 83 H195 L187 154 Q185 163 176 163 H64 Q55 163 53 154Z" fill="url(#chestBodyGrad)" stroke="#713b22" stroke-width="7"/>
-        <path d="M66 91 V154 M174 91 V154" stroke="url(#chestMetalGrad)" stroke-width="12"/>
-        <path d="M48 111 H192" stroke="#6e351e" stroke-width="5" opacity=".65"/>
-        <path d="M110 87 H130 V164 H110Z" fill="url(#chestMetalGrad)" stroke="#805329" stroke-width="3"/>
-        <rect x="103" y="112" width="34" height="37" rx="10" fill="url(#chestMetalGrad)" stroke="#805329" stroke-width="4"/>
-        <circle cx="120" cy="129" r="5" fill="#74431f"/><path d="M120 133 V140" stroke="#74431f" stroke-width="4" stroke-linecap="round"/>
-        <path d="M63 94 L63 149 M177 94 L177 149" stroke="#fff0bf" stroke-width="2" opacity=".45"/>
-      </svg>
+      <div class="chest-3d-scene" role="img" aria-label="Üç boyutlu hazine sandığı">
+        <div class="chest-3d-shadow"></div><div class="chest-3d">
+          <div class="chest-lid-3d"><div class="lid-top"></div><div class="lid-front"></div><div class="lid-side"></div><div class="lid-band"></div></div>
+          <div class="chest-base-3d"><div class="base-front"><i class="chest-rivet r1"></i><i class="chest-rivet r2"></i><i class="chest-lock-3d"><b></b></i></div><div class="base-side"></div><div class="base-top"></div><div class="base-band"></div></div>
+        </div><div class="chest-ground-glow"></div>
+      </div>
       <span class="chest-tap-hint" id="chestTapHint">DOKUN VE ŞANSINI DENE</span>
     </button>
     <div class="chest-stars" id="chestStars"></div>
@@ -559,6 +602,7 @@
     <div class="chest-tap-marks" id="chestTapMarks" aria-label="Sandık dokunuş hakları"></div>
     <p class="chest-step-caption" id="chestStepCaption">4 dokunuş hakkın var.</p>
     <div class="chest-reward-message" id="chestRewardMessage" aria-live="polite"></div>
+    <div class="chest-reward-overlay" id="chestRewardOverlay" aria-hidden="true"><div class="reward-rays"></div><div class="reward-card"><div class="reward-kicker">HAZİNE AÇILDI</div><div class="reward-big-icon" id="chestRewardIcon">✦</div><h2 id="chestRewardTitle">Ödül Kazandın!</h2><p id="chestRewardDetail"></p><button type="button" id="btnChestRewardContinue">HARİKA!</button></div></div>
   </section>
 </div>
 <div id="pikoDock" class="hidden" aria-live="polite">
@@ -926,6 +970,7 @@
   function openChests(){selectedChestIndex=0;renderChest();document.getElementById('chestModal').classList.add('open');}
   function chestColor(r){return ['#d9e1e8','#ff9b3d','#a66be8','#f8f4ff'][r-1]||'#d9e1e8';}
   function renderChest(){
+    const rewardOverlay=document.getElementById('chestRewardOverlay');if(rewardOverlay){rewardOverlay.classList.remove('show');rewardOverlay.setAttribute('aria-hidden','true');}
     const box=document.getElementById('chestContents'),screen=document.getElementById('chestScreen'),tap=document.getElementById('chestTapTarget'),marks=document.getElementById('chestTapMarks'),hint=document.getElementById('chestTapHint');
     const list=state.chests||[];document.getElementById('chestCountText').textContent=list.length+' sandık bekliyor';
     document.getElementById('chestRewardMessage').textContent='';
@@ -943,6 +988,16 @@
     hint.textContent=left>0?'DOKUN VE ŞANSINI DENE':'SANDIĞI AÇMAK İÇİN DOKUN';
   }
   function chestBurst(rarity){const colors=['#e8edf2','#ff9b3d','#a66be8','#f7f4ff'];const tones=[[440,554],[523,659,784],[392,523,784,988],[523,659,784,1047,1318]][rarity-1]||[440];tones.forEach((n,i)=>setTimeout(()=>playTone(n,.22,.055,'sine'),i*75));const fx=document.createElement('div');fx.textContent=rarity===4?'✦ ✧ ✦ ✧ ✦':'✦ ✧ ✦';fx.style.cssText=`position:fixed;inset:0;z-index:190;display:grid;place-items:center;pointer-events:none;font-size:${48+rarity*14}px;font-weight:1000;color:${colors[rarity-1]};text-shadow:0 0 12px ${colors[rarity-1]},0 0 35px ${colors[rarity-1]};background:radial-gradient(circle,${colors[rarity-1]}55,transparent 68%);animation:chestBurst 1s ease-out forwards`;document.body.appendChild(fx);setTimeout(()=>fx.remove(),1050);}
+  function showChestReward(reward,rarity){
+    const overlay=document.getElementById('chestRewardOverlay'),icon=document.getElementById('chestRewardIcon'),title=document.getElementById('chestRewardTitle'),detail=document.getElementById('chestRewardDetail');
+    const isHint=/ipucu/i.test(reward),isCoin=/jeton/i.test(reward),isTheme=/tema/i.test(reward),isEffect=/efekti/i.test(reward);
+    icon.textContent=isHint?'✦':isCoin?'◈':isTheme?'🎨':isEffect?'⚡':'🎁';
+    title.textContent=isHint?'Yeni İpucu Kazandın!':isCoin?'Jeton Ödülü!':isTheme?'Yeni Tema Açıldı!':isEffect?'Yeni Efekt Kazandın!':'Sandık Ödülün!';
+    detail.textContent=reward;overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');
+    document.getElementById('chestScreen').classList.remove('opening');
+    chestBurst(rarity);
+  }
+  document.getElementById('btnChestRewardContinue').addEventListener('click',()=>{const o=document.getElementById('chestRewardOverlay');o.classList.remove('show');o.setAttribute('aria-hidden','true');});
   let chestActionBusy=false;
   function chestAction(){
     const list=state.chests||[];if(!list.length||chestActionBusy)return;const c=list[selectedChestIndex];if(!c)return;
@@ -955,12 +1010,12 @@
       saveState();renderChest();if(upgraded){tap.classList.add('rarity-rise');document.getElementById('chestRewardMessage').textContent='✦ Nadirlik yükseldi! '+(['','Sıradan','Nadir','Epik','Efsanevi'][c.rarity])+' sandık!';}else{tap.classList.add('tap-bounce');}return;
     }
     // The next touch after the question marks are spent opens the chest.
-    chestActionBusy=true;tap.classList.add('opening');playTone(180,.18,.07,'sine');setTimeout(()=>{
+    chestActionBusy=true;tap.classList.add('opening');document.getElementById('chestScreen').classList.add('opening');playTone(180,.18,.07,'sine');setTimeout(()=>{
       const openRarity=Math.max(1,Math.min(4,Number(c.rarity)||1)),kind=c.kind||'hint';let reward='';chestBurst(openRarity);
       if(kind==='cosmetic'){const owned=state.purchasedStyles||['classic'];const candidates=SHOP_STYLES.filter(x=>!owned.includes(x.id));if(candidates.length){const item=candidates[Math.floor(Math.random()*candidates.length)];owned.push(item.id);state.purchasedStyles=owned;state.inventory.push({id:item.id,type:'effect',name:item.name});reward=item.name+' efekti';}else{state.coins+=openRarity*180;reward=(openRarity*180)+' jeton';}}
       else if(kind==='master'||kind==='daily'){const coins=[100,240,500,900][openRarity-1],hints=[1,2,5,8][openRarity-1];state.coins+=coins;state.hints+=hints;reward=coins+' jeton + '+hints+' ipucu';if(openRarity===4&&Math.random()<.5){const candidates=SHOP_THEMES.filter(x=>!(state.ownedThemes||[]).includes(x.id));if(candidates.length){const th=candidates[0];state.ownedThemes.push(th.id);state.inventory.push({id:th.id,type:'theme',name:th.name,index:th.index});reward+=' + '+th.name+' teması';}}}
       else{const coins=[60,150,320,650][openRarity-1],hints=[2,3,5,8][openRarity-1];if(Math.random()<.55){state.hints+=hints;reward=hints+' ipucu';}else{state.coins+=coins;reward=coins+' jeton';}}
-      list.splice(selectedChestIndex,1);saveState();syncHomeStats();document.getElementById('chestRewardMessage').textContent='🎉 Kazandın: '+reward; pikoSay('Sandığı açtık! Ödülün: '+reward,6500);chestActionBusy=false;renderChest();document.getElementById('chestRewardMessage').textContent='🎉 Kazandın: '+reward;
+      list.splice(selectedChestIndex,1);saveState();syncHomeStats();chestActionBusy=false;renderChest();showChestReward(reward,openRarity);pikoSay('Sandığı açtık! Ödülün: '+reward,6500);
     },760);
   }
   document.getElementById('chestTapTarget').addEventListener('click',chestAction);
