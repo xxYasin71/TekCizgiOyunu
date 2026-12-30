@@ -481,6 +481,26 @@
 @keyframes chestBurstFade{0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0}}
 
 
+
+/* v14.5 Lucky Chest: replace the former CSS-box chest with a bespoke sculpted illustration */
+.lucky-chest-scene{width:min(92vw,390px);height:280px;perspective:none;display:grid;place-items:center;filter:drop-shadow(0 25px 24px #0008)}
+.lucky-chest-art{position:relative;width:100%;height:100%;overflow:visible;transform:translateY(4px) rotate(-1deg);transform-origin:50% 70%;animation:luckyChestIdle 3.1s ease-in-out infinite;filter:drop-shadow(0 8px 5px #0005)}
+.chest-tap-target.tap-bounce .lucky-chest-art{animation:luckyChestHit .62s cubic-bezier(.18,.8,.25,1)}
+.chest-tap-target.rarity-rise .lucky-chest-art{animation:luckyChestUpgrade .95s cubic-bezier(.16,.85,.25,1)}
+.chest-screen.opening .lucky-chest-art{animation:luckyChestOpen .9s ease-in-out forwards}
+.chest-screen.rarity-1 .lucky-chest-art{filter:drop-shadow(0 0 13px #dceaff88) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-2 .lucky-chest-art{filter:sepia(.15) saturate(1.35) drop-shadow(0 0 19px #ff9b3d) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-3 .lucky-chest-art{filter:hue-rotate(35deg) saturate(1.3) drop-shadow(0 0 24px #b879ff) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-4 .lucky-chest-art{filter:hue-rotate(125deg) saturate(1.2) drop-shadow(0 0 28px #fff) drop-shadow(0 8px 5px #0005)}
+.chest-screen.rarity-1 .lucky-chest-art #lcWood{stop-color:#f5fbff}.chest-screen.rarity-1 .lucky-chest-art #lcLid{stop-color:#e4edf8}
+.chest-screen.rarity-2 .lucky-chest-art #lcWood{stop-color:#ffb34f}.chest-screen.rarity-2 .lucky-chest-art #lcLid{stop-color:#ffdc8a}
+.chest-screen.rarity-3 .lucky-chest-art #lcWood{stop-color:#bd82f0}.chest-screen.rarity-3 .lucky-chest-art #lcLid{stop-color:#ead0ff}
+.chest-screen.rarity-4 .lucky-chest-art #lcWood{stop-color:#e9ffff}.chest-screen.rarity-4 .lucky-chest-art #lcLid{stop-color:#fff}
+@keyframes luckyChestIdle{0%,100%{transform:translateY(4px) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes luckyChestHit{0%,100%{transform:translateY(4px) rotate(-1deg) scale(1)}24%{transform:translateY(-28px) rotate(-5deg) scale(1.07)}52%{transform:translateY(3px) rotate(4deg) scale(.98)}78%{transform:translateY(-7px) rotate(-2deg)}}
+@keyframes luckyChestUpgrade{0%{transform:translateY(4px) scale(1)}32%{transform:translateY(-42px) scale(1.18) rotate(5deg)}60%{transform:translateY(-12px) scale(1.1) rotate(-5deg)}100%{transform:translateY(4px) scale(1)}}
+@keyframes luckyChestOpen{0%{transform:translateY(0) scale(1) rotate(0)}35%{transform:translateY(-18px) scale(1.13) rotate(-3deg)}70%{transform:translateY(-8px) scale(1.2) rotate(3deg)}100%{transform:translateY(-12px) scale(1.16)}}
+@media(max-height:690px){.lucky-chest-scene{height:220px}.lucky-chest-art{height:220px}}
 </style>
 </head>
 <body>
@@ -624,11 +644,38 @@
     <div class="chest-screen-head"><div class="chest-kicker">ZENPATH • ÖDÜL ODASI</div><h2>Sandığını Aç</h2><p id="chestCountText">Biriktirdiğin sandıkları aç.</p></div>
     <div id="chestContents" class="chest-content"></div>
     <button class="chest-tap-target" id="chestTapTarget" type="button" aria-label="Sandığa dokun">
-      <div class="chest-3d-scene" role="img" aria-label="Üç boyutlu hazine sandığı">
-        <div class="chest-3d-shadow"></div><div class="chest-3d">
-          <div class="chest-lid-3d"><div class="lid-top"></div><div class="lid-front"></div><div class="lid-side"></div><div class="lid-band"></div></div>
-          <div class="chest-base-3d"><div class="base-front"><i class="chest-rivet r1"></i><i class="chest-rivet r2"></i><i class="chest-lock-3d"><b></b></i></div><div class="base-side"></div><div class="base-top"></div><div class="base-band"></div></div>
-        </div><div class="chest-ground-glow"></div>
+      <div class="chest-3d-scene lucky-chest-scene" role="img" aria-label="ZenPath özel tasarım üç boyutlu şanslı hazine sandığı">
+        <div class="chest-3d-shadow"></div><div class="chest-ground-glow"></div>
+        <svg class="lucky-chest-art" viewBox="0 0 360 280" aria-hidden="true">
+          <defs>
+            <linearGradient id="lcWood" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffdc91"/><stop offset=".42" stop-color="#c87935"/><stop offset="1" stop-color="#542b22"/></linearGradient>
+            <linearGradient id="lcSide" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#9b5429"/><stop offset="1" stop-color="#321c20"/></linearGradient>
+            <linearGradient id="lcGold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff4c7"/><stop offset=".28" stop-color="#e9bd62"/><stop offset=".62" stop-color="#a76a2c"/><stop offset="1" stop-color="#5d351f"/></linearGradient>
+            <linearGradient id="lcLid" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffe8ae"/><stop offset=".45" stop-color="#c9823d"/><stop offset="1" stop-color="#67321f"/></linearGradient>
+            <radialGradient id="lcGem"><stop stop-color="#fff"/><stop offset=".3" stop-color="#bffff5"/><stop offset="1" stop-color="#4d9eae"/></radialGradient>
+            <filter id="lcGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="180" cy="245" rx="132" ry="19" fill="#000" opacity=".35"/>
+          <path d="M66 125 112 91 291 105 317 132 317 218 270 245 83 228 51 204Z" fill="url(#lcSide)" stroke="#39201d" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M66 125 112 91 291 105 317 132 270 157 83 149Z" fill="#e4a85b" stroke="#55301f" stroke-width="7"/>
+          <path d="M83 149 270 157 270 245 83 228Z" fill="url(#lcWood)" stroke="#48251c" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M270 157 317 132 317 218 270 245Z" fill="url(#lcSide)" stroke="#48251c" stroke-width="7"/>
+          <path d="M101 163 101 217 M119 160 119 222 M244 165 244 237" stroke="#6a351f" stroke-width="5" opacity=".55"/>
+          <path d="M82 154 270 162 270 179 82 171Z M82 213 270 229 270 244 82 228Z" fill="url(#lcGold)" stroke="#55351f" stroke-width="4"/>
+          <path d="M95 116 115 83 Q181 42 280 89 L305 122 270 155 83 147Z" fill="url(#lcLid)" stroke="#48251c" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M115 83 Q181 42 280 89 L305 122 Q210 106 95 116Z" fill="#f6c875" stroke="#6a3b22" stroke-width="5"/>
+          <path d="M95 116 Q194 103 305 122 L270 155 83 147Z" fill="url(#lcLid)" stroke="#5a301e" stroke-width="5"/>
+          <path d="M116 91 Q185 59 277 96" fill="none" stroke="#fff1c5" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+          <path d="M103 116 113 92 128 96 119 121Z M278 97 292 103 304 124 289 128Z" fill="url(#lcGold)" stroke="#684323" stroke-width="4"/>
+          <path d="M168 110 181 85 197 87 207 115 207 237 190 242 173 236Z" fill="url(#lcGold)" stroke="#59351f" stroke-width="5"/>
+          <path d="M174 125 201 126 201 166 174 165Z" fill="#68401f" stroke="#f9df9b" stroke-width="4"/>
+          <path d="M181 135 Q187 126 194 135 L194 151 Q188 160 181 151Z" fill="#39251d"/>
+          <path d="M187 145 187 155" stroke="#fff0bd" stroke-width="3"/>
+          <path d="M91 160 105 162 M251 168 264 169 M91 211 105 213 M251 222 264 223" stroke="#fff0bf" stroke-width="4" stroke-linecap="round"/>
+          <path d="M188 65 198 82 188 99 178 82Z" fill="url(#lcGem)" stroke="#fff" stroke-width="3" filter="url(#lcGlow)"/>
+          <circle cx="76" cy="139" r="6" fill="#fff0ba" stroke="#6b4328" stroke-width="3"/><circle cx="280" cy="150" r="6" fill="#fff0ba" stroke="#6b4328" stroke-width="3"/>
+          <path d="M53 190 62 194 M292 203 305 196" stroke="#f8d68b" stroke-width="5" stroke-linecap="round"/>
+        </svg>
       </div>
       <span class="chest-tap-hint" id="chestTapHint">DOKUN VE ŞANSINI DENE</span>
     </button>
@@ -1055,14 +1102,14 @@
     const list=state.chests||[];if(!list.length||chestActionBusy)return;const c=list[selectedChestIndex];if(!c)return;
     const rarity=Math.max(1,Math.min(4,Number(c.rarity)||1)),required=rarity===4?1:4;c.taps=Math.max(0,Number(c.taps)||0);
     const tap=document.getElementById('chestTapTarget');tap.classList.remove('tap-bounce','rarity-rise','opening');
-    if(c.taps<required){c.taps++;let upgraded=false;const chance=rarity===4?0:.24;if(rarity<4&&Math.random()<chance){c.rarity=rarity+1;upgraded=true;if(c.rarity===4)c.taps=0;playTone(740,.22,.06,'sine');chestBurst(c.rarity);}
+    if(c.taps<required){c.taps++;let upgraded=false;const chance=rarity===4?0:(rarity===1?.30:rarity===2?.22:.16);if(rarity<4&&Math.random()<chance){c.rarity=rarity+1;upgraded=true;if(c.rarity===4)c.taps=0;playTone(740,.22,.06,'sine');if(navigator.vibrate)navigator.vibrate([25,35,45]);chestBurst(c.rarity);}
       void tap.offsetWidth;tap.classList.add(upgraded?'rarity-rise':'tap-bounce');
       if(upgraded){document.getElementById('chestRewardMessage').textContent='✦ Nadirlik yükseldi! '+(['','Sıradan','Nadir','Epik','Efsanevi'][c.rarity])+' sandık!';}
-      else{playTone(260+ c.taps*95,.12,.05,'triangle');}
+      else{playTone(260+ c.taps*95,.12,.05,'triangle');if(navigator.vibrate)navigator.vibrate(18);}
       saveState();renderChest();if(upgraded){tap.classList.add('rarity-rise');document.getElementById('chestRewardMessage').textContent='✦ Nadirlik yükseldi! '+(['','Sıradan','Nadir','Epik','Efsanevi'][c.rarity])+' sandık!';}else{tap.classList.add('tap-bounce');}return;
     }
     // The next touch after the question marks are spent opens the chest.
-    chestActionBusy=true;tap.classList.add('opening');document.getElementById('chestScreen').classList.add('opening');playTone(180,.18,.07,'sine');setTimeout(()=>{
+    chestActionBusy=true;if(navigator.vibrate)navigator.vibrate([35,45,70]);tap.classList.add('opening');document.getElementById('chestScreen').classList.add('opening');playTone(180,.18,.07,'sine');setTimeout(()=>{
       const openRarity=Math.max(1,Math.min(4,Number(c.rarity)||1)),kind=c.kind||'hint';let reward='';chestBurst(openRarity);
       if(kind==='cosmetic'){const owned=state.purchasedStyles||['classic'];const candidates=SHOP_STYLES.filter(x=>!owned.includes(x.id));if(candidates.length){const item=candidates[Math.floor(Math.random()*candidates.length)];owned.push(item.id);state.purchasedStyles=owned;state.inventory.push({id:item.id,type:'effect',name:item.name});reward=item.name+' efekti';}else{state.coins+=openRarity*180;reward=(openRarity*180)+' jeton';}}
       else if(kind==='master'||kind==='daily'){const coins=[100,240,500,900][openRarity-1],hints=[1,2,5,8][openRarity-1];state.coins+=coins;state.hints+=hints;reward=coins+' jeton + '+hints+' ipucu';if(openRarity===4&&Math.random()<.5){const candidates=SHOP_THEMES.filter(x=>!(state.ownedThemes||[]).includes(x.id));if(candidates.length){const th=candidates[0];state.ownedThemes.push(th.id);state.inventory.push({id:th.id,type:'theme',name:th.name,index:th.index});reward+=' + '+th.name+' teması';}}}
