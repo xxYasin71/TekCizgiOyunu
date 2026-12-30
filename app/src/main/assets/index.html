@@ -300,9 +300,67 @@
 @keyframes chestFloat{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes chestBurst{0%{opacity:0;transform:scale(.65)}35%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.35)}}
 #pikoDock{pointer-events:none}#pikoBubble,#pikoAvatar{pointer-events:auto}
 
+
+  /* ZENPATH 14 — complete visual redesign; gameplay DOM and controls remain intact. */
+  :root{--bg:#101923;--bg-dark:#0b121a;--tile-off:#dce5e8;--tile-on:#ff805e;--line:#fff5e9;--glow:rgba(255,128,94,.42);--amber:#ffc56b;--glass:rgba(255,255,255,.075);--glass-border:rgba(255,255,255,.13);--text:#f6f8f5;--muted:#9eafb6}
+  html,body{background:#101923;color:#f6f8f5;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  body{background:radial-gradient(ellipse at 50% -18%,#344b50 0,transparent 48%),linear-gradient(180deg,#15232a 0%,#101923 58%,#0d151d 100%)}
+  #app{max-width:620px;padding:0 10px;}
+  header{padding:14px 8px 8px;gap:8px}
+  .icon-btn{width:42px;height:42px;border-radius:15px;background:#ffffff0b;border:1px solid #ffffff18;color:#edf4ef;box-shadow:0 4px 12px #0002}
+  .level-title{font-size:16px;letter-spacing:.2px;color:#fff}
+  .diff-banner{background:#ffffff0c;border:1px solid #ffffff15;color:#c6d6d4;padding:4px 11px}
+  .badges{gap:5px;margin-top:6px}
+  .badge{border-radius:8px;padding:3px 7px;background:#ffffff0d;border:1px solid #ffffff14}
+  .bars{padding:8px 12px 4px}
+  .progress-wrap{height:10px;background:#ffffff12;border:0;border-radius:20px}
+  .progress-fill{border-radius:20px;background:linear-gradient(90deg,#ff9b72,#ffd27e)}
+  .progress-text{font-size:9px;color:#fff;opacity:.82}
+  .steps-meter{margin-top:7px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff10;padding:5px 10px}
+  #board-container{margin:8px 2px 10px;border-radius:26px;border:1px solid #ffffff12;background:linear-gradient(145deg,#ffffff08,#ffffff03);box-shadow:inset 0 1px #ffffff08,0 18px 45px #0002;padding:12px}
+  footer{padding:8px 10px max(14px,env(safe-area-inset-bottom));gap:9px;background:transparent}
+  .pill-btn{background:#ffffff0d;border:1px solid #ffffff18;color:#eaf1ec;border-radius:14px;padding:10px 12px}
+  .hint-btn{width:54px;height:54px;border-radius:17px;background:linear-gradient(155deg,#ffd27e,#f39a59);box-shadow:0 3px 0 #a95d3b,0 8px 18px #0003;color:#432a25}
+  .hint-btn span{font-size:21px}.hint-btn small{font-size:8px;font-weight:900}
+  .modal-bg{background:rgba(6,13,18,.78);backdrop-filter:blur(12px)}
+  .modal{background:linear-gradient(155deg,#23343a,#18262d);border:1px solid #ffffff1c;border-radius:25px;box-shadow:0 28px 80px #0008;padding:24px 20px}
+  .modal h2{color:#fff}.modal p{color:#c4d0ce}
+  .btn-primary{border-radius:14px;background:linear-gradient(100deg,#ffb477,#ff805e);color:#38251f;box-shadow:0 4px 0 #a94d3d}
+  .btn-secondary{border-radius:14px;background:#ffffff0d;border:1px solid #ffffff18;color:#eaf0eb}
+  .home-screen{padding:22px 18px;overflow-y:auto;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 12%,#516a60 0,transparent 42%),radial-gradient(ellipse at 100% 90%,#9a6250 0,transparent 38%),linear-gradient(155deg,#172b2b 0%,#18252b 52%,#20252c 100%)}
+  .home-card{position:relative;width:min(100%,440px);padding:30px 23px 24px;border:1px solid #ffffff20;border-radius:30px;background:linear-gradient(160deg,#ffffff14,#ffffff08);box-shadow:0 28px 85px #0006,inset 0 1px #ffffff18;backdrop-filter:blur(16px);text-align:center;overflow:hidden}
+  .home-card:before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#ffc17a22,transparent 68%);top:-120px;left:calc(50% - 115px);pointer-events:none}
+  .home-logo{font-size:10px;letter-spacing:4px;color:#f4c79b;font-weight:850}
+  .home-title{font-size:clamp(42px,12vw,58px);line-height:1;font-weight:1000;letter-spacing:2px;margin:14px 0 10px;background:linear-gradient(100deg,#fff8e9,#ffc48c 52%,#ff9279);-webkit-background-clip:text;color:transparent;text-shadow:none}
+  .home-sub{max-width:290px;margin:0 auto 22px;color:#c2d0ca;font-size:13px;line-height:1.55}
+  .home-stats{gap:9px;margin:20px 0 22px}
+  .home-stat{padding:12px 5px;border-radius:16px;background:#0d1a1b55;border:1px solid #ffffff12}
+  .home-stat b{font-size:20px;color:#ffe0bd}.home-stat span{font-size:9px;letter-spacing:1.2px;color:#aebfba}
+  .home-action{min-height:48px;border-radius:15px;font-size:13px;font-weight:900;letter-spacing:.7px;background:linear-gradient(105deg,#ffd08b,#ff986d);color:#38271f;box-shadow:0 4px 0 #a65c43,0 10px 22px #0002}
+  .home-action.secondary{min-height:43px;background:#ffffff0b;border:1px solid #ffffff1b;color:#eaf0e9;box-shadow:none}
+  .home-extra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .home-extra .home-action{font-size:10px;letter-spacing:.2px;padding:8px 5px}
+  .home-action:active,.icon-btn:active,.hint-btn:active{transform:translateY(2px) scale(.985)}
+  .shop-item{border-radius:16px}
+  .setting-row{border-radius:13px;background:#ffffff0a;border:1px solid #ffffff10;padding:10px}
+  .setting-row span,.setting-note{color:#d8e2dc}
+  /* Short branded cold-start boot; never blocks gameplay after the intro. */
+  #zenBoot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(ellipse at 50% 38%,#3c5c50 0,#1b302e 36%,#101923 78%);opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+  #zenBoot.done{opacity:0;visibility:hidden;pointer-events:none}
+  #zenBoot .boot-mark{width:104px;height:104px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe0a6,#ff936e);box-shadow:0 16px 45px #0005, inset 0 2px #fff9;animation:bootFloat 1.15s ease-in-out infinite alternate}
+  #zenBoot .boot-mark svg{width:76px;height:76px}
+  #zenBoot .boot-name{font-size:25px;font-weight:1000;letter-spacing:5px;color:#fff0dc}
+  #zenBoot .boot-caption{font-size:10px;letter-spacing:2.4px;color:#b8ccc1}
+  #zenBoot .boot-track{width:104px;height:3px;border-radius:8px;background:#ffffff22;overflow:hidden;margin-top:8px}
+  #zenBoot .boot-track i{display:block;width:40%;height:100%;border-radius:8px;background:#ffd08b;animation:bootLoad 1.15s ease-in-out infinite}
+  @keyframes bootFloat{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+  @keyframes bootLoad{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+  @media(max-height:700px){.home-card{padding:20px 18px}.home-title{font-size:42px}.home-stats{margin:12px 0 14px}.home-sub{margin-bottom:14px}}
+  @media(prefers-reduced-motion:reduce){#zenBoot .boot-mark,#zenBoot .boot-track i{animation:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div id="zenBoot" aria-label="ZenPath yükleniyor"><div class="boot-mark"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M22 58c-9-3-13-12-8-19 5-7 15-6 20 1 8-15 29-20 44-10 12 8 15 24 7 36-7 11-24 15-37 9-8 8-18 10-26 4-5-4-6-11 0-15" fill="#83b86c" stroke="#416c50" stroke-width="4" stroke-linecap="round"/><path d="M34 37c-2-9 4-16 12-14 6 1 8 8 5 13M68 34c3-9 12-10 17-4 4 5 1 12-5 14" fill="#83b86c" stroke="#416c50" stroke-width="4" stroke-linecap="round"/><ellipse cx="43" cy="47" rx="5" ry="7" fill="#fff"/><ellipse cx="69" cy="43" rx="5" ry="7" fill="#fff"/><circle cx="44" cy="48" r="2.5" fill="#263a31"/><circle cx="70" cy="44" r="2.5" fill="#263a31"/><path d="M49 63q9 7 18-1" stroke="#416c50" stroke-width="3" stroke-linecap="round"/><path d="M20 66q-9 1-10 9M30 73q-4 10-13 9M75 70q3 9 12 8" stroke="#416c50" stroke-width="4" stroke-linecap="round"/></svg></div><div class="boot-name">ZENPATH</div><div class="boot-caption">YOLUNU ÇİZ</div><div class="boot-track"><i></i></div></div>
 <div id="app">
   <header>
     <div class="header-group">
@@ -448,6 +506,12 @@
 <div id="pikoTutorial" role="dialog" aria-modal="true" aria-labelledby="pikoTitle"><div class="piko-panel"><svg class="piko-art" viewBox="0 0 120 120"><use href="#pikoSprite"/></svg><div class="piko-progress" id="pikoDots"></div><h2 id="pikoTitle">Selam! Ben Piko 🦎</h2><p id="pikoBody"></p><div class="piko-actions"><button id="pikoSkip">ŞİMDİ DEĞİL</button><button class="primary" id="pikoNext">DEVAM ET</button></div></div></div>
 
 <script>
+  (function(){
+    const boot=document.getElementById('zenBoot');
+    const finish=()=>{if(boot)boot.classList.add('done');};
+    window.addEventListener('load',()=>setTimeout(finish,1250),{once:true});
+    setTimeout(finish,2600);
+  })();
 (() => {
   const MAX_LEVELS = 5000;
   const STORAGE_KEY = 'pathoria_v7';
@@ -1024,31 +1088,26 @@
         levelData.cellX[idx] = cx;
         levelData.cellY[idx] = cy;
 
-        // Theme-matched tile material: beveled enamel with a subtle engraved motif.
-        const themeIndex=Math.max(0,THEMES.indexOf(th));
-        const base=offCtx.createLinearGradient(cx-tileSize*.48,cy-tileSize*.48,cx+tileSize*.48,cy+tileSize*.48);
-        base.addColorStop(0,th.tileOff);base.addColorStop(.52,th.bg);base.addColorStop(1,th.tileOff);
-        offCtx.fillStyle=base;roundRectPath(offCtx,cx-tileSize*.5,cy-tileSize*.5,tileSize,tileSize,rad);offCtx.fill();
-        offCtx.save();roundRectPath(offCtx,cx-tileSize*.5+1,cy-tileSize*.5+1,tileSize-2,tileSize-2,Math.max(2,rad-1));offCtx.clip();
-        const inset=offCtx.createLinearGradient(cx,cy-tileSize*.5,cx,cy+tileSize*.5);inset.addColorStop(0,'rgba(255,255,255,.19)');inset.addColorStop(.48,'rgba(255,255,255,.025)');inset.addColorStop(1,'rgba(0,0,0,.18)');offCtx.fillStyle=inset;offCtx.fillRect(cx-tileSize*.5,cy-tileSize*.5,tileSize,tileSize);
-        offCtx.globalAlpha=.24;offCtx.strokeStyle=th.line||'#ffffff';offCtx.lineWidth=Math.max(.7,tileSize*.018);offCtx.lineCap='round';
-        const motif=themeIndex%12, q=tileSize*.22;
-        if(motif===0){offCtx.beginPath();offCtx.moveTo(cx-q*1.4,cy-q*1.5);offCtx.lineTo(cx+q*.2,cy-q*.1);offCtx.lineTo(cx+q*1.35,cy-q*1.25);offCtx.moveTo(cx-q*.2,cy+q*.15);offCtx.lineTo(cx+q*1.25,cy+q*1.5);offCtx.stroke();}
-        else if(motif===1){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.moveTo(cx-tileSize*.34,cy+k*q);offCtx.quadraticCurveTo(cx,cy+k*q-q*.45,cx+tileSize*.34,cy+k*q);offCtx.stroke();}}
-        else if(motif===2){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.arc(cx+k*q*.9,cy+(k%2)*q*.7,Math.max(1,tileSize*.035),0,Math.PI*2);offCtx.stroke();}}
-        else if(motif===3){offCtx.beginPath();offCtx.moveTo(cx,cy-q*1.5);offCtx.lineTo(cx+q*1.5,cy);offCtx.lineTo(cx,cy+q*1.5);offCtx.lineTo(cx-q*1.5,cy);offCtx.closePath();offCtx.stroke();}
-        else if(motif===4){offCtx.beginPath();offCtx.moveTo(cx-q*1.5,cy+q);offCtx.quadraticCurveTo(cx-q,cy-q*1.8,cx,cy);offCtx.quadraticCurveTo(cx+q,cy+q*1.8,cx+q*1.5,cy-q);offCtx.stroke();}
-        else if(motif===5){offCtx.beginPath();offCtx.moveTo(cx-tileSize*.3,cy-tileSize*.3);offCtx.lineTo(cx+tileSize*.3,cy+tileSize*.3);offCtx.moveTo(cx+tileSize*.3,cy-tileSize*.3);offCtx.lineTo(cx-tileSize*.3,cy+tileSize*.3);offCtx.stroke();}
-        else if(motif===6){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.arc(cx+k*q*.75,cy-k*q*.5,Math.max(1,tileSize*.045),0,Math.PI*2);offCtx.stroke();}}
-        else if(motif===7){for(let k=1;k<=2;k++){offCtx.beginPath();offCtx.arc(cx,cy, q*k*.55,Math.PI*.15,Math.PI*1.85);offCtx.stroke();}}
-        else if(motif===8){offCtx.beginPath();offCtx.moveTo(cx,cy-q*1.5);offCtx.lineTo(cx+q*1.25,cy-q*.75);offCtx.lineTo(cx+q*1.25,cy+q*.75);offCtx.lineTo(cx,cy+q*1.5);offCtx.lineTo(cx-q*1.25,cy+q*.75);offCtx.lineTo(cx-q*1.25,cy-q*.75);offCtx.closePath();offCtx.stroke();}
-        else if(motif===9){for(let k=-1;k<=1;k++){offCtx.beginPath();offCtx.moveTo(cx+k*q,cy-tileSize*.3);offCtx.lineTo(cx+k*q,cy+tileSize*.3);offCtx.stroke();}}
-        else if(motif===10){offCtx.beginPath();offCtx.moveTo(cx-tileSize*.32,cy);offCtx.quadraticCurveTo(cx-q,cy-q,cx,cy);offCtx.quadraticCurveTo(cx+q,cy+q,cx+tileSize*.32,cy);offCtx.stroke();}
-        else{offCtx.beginPath();offCtx.moveTo(cx-q*1.4,cy-q*1.4);offCtx.lineTo(cx+q*1.4,cy+q*1.4);offCtx.moveTo(cx+q*1.4,cy-q*1.4);offCtx.lineTo(cx-q*1.4,cy+q*1.4);offCtx.moveTo(cx,cy-q*1.6);offCtx.lineTo(cx,cy+q*1.6);offCtx.stroke();}
-        offCtx.globalAlpha=.52;offCtx.strokeStyle='rgba(255,255,255,.45)';offCtx.lineWidth=Math.max(1,tileSize*.025);roundRectPath(offCtx,cx-tileSize*.5+1,cy-tileSize*.5+1,tileSize-2,tileSize-2,Math.max(2,rad-1));offCtx.stroke();offCtx.restore();
+        // ZenPath 14: calm, uniform tile surface. Visual identity comes from
+        // the path and obstacle pieces, not noisy patterns on every single tile.
+        const tileGrad = offCtx.createLinearGradient(cx, cy-tileSize*.5, cx, cy+tileSize*.5);
+        tileGrad.addColorStop(0, 'rgba(255,255,255,.075)');
+        tileGrad.addColorStop(1, 'rgba(0,0,0,.12)');
+        offCtx.fillStyle = th.tileOff;
+        roundRectPath(offCtx, cx-tileSize*.5, cy-tileSize*.5, tileSize, tileSize, rad);
+        offCtx.fill();
+        offCtx.save();
+        roundRectPath(offCtx, cx-tileSize*.5+1, cy-tileSize*.5+1, tileSize-2, tileSize-2, Math.max(2,rad-1));
+        offCtx.clip(); offCtx.fillStyle = tileGrad;
+        offCtx.fillRect(cx-tileSize*.5, cy-tileSize*.5, tileSize, tileSize);
+        offCtx.restore();
+        offCtx.strokeStyle = 'rgba(255,255,255,.16)';
+        offCtx.lineWidth = Math.max(1, tileSize*.025);
+        roundRectPath(offCtx, cx-tileSize*.5+1, cy-tileSize*.5+1, tileSize-2, tileSize-2, Math.max(2,rad-1));
+        offCtx.stroke();
 
         if (idx === levelData.portalACell || idx === levelData.portalBCell) {
-          offCtx.strokeStyle = '#22d3ee'; offCtx.lineWidth = Math.max(2, tileSize * 0.08);
+          offCtx.strokeStyle = th.accent || '#22d3ee'; offCtx.lineWidth = Math.max(2, tileSize * 0.065);
           offCtx.beginPath(); offCtx.arc(cx, cy, tileSize * 0.28, 0, 6.2831853); offCtx.stroke();
         }
       }
@@ -1267,13 +1326,13 @@
     for (let v=0; v<levelData.ice.length; v++) if (levelData.ice[v]) {
       const x = levelData.cellX[v], y = levelData.cellY[v], a = th.accent || '#8bd8ee', l = th.line || '#e8f7ff';
       ctx.save();
-      const g=ctx.createLinearGradient(x-tileSize*.42,y-tileSize*.42,x+tileSize*.4,y+tileSize*.4);
-      g.addColorStop(0,'#f8fdff');g.addColorStop(.28,a+'cc');g.addColorStop(.72,th.tileOff+'ee');g.addColorStop(1,'#d9f4ff');
+      const g=ctx.createLinearGradient(x,y-tileSize*.42,x,y+tileSize*.42);
+      g.addColorStop(0,'rgba(255,255,255,.82)');g.addColorStop(.48,a+'cc');g.addColorStop(1,th.tileOff);
       ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x-tileSize*.43,y-tileSize*.43,tileSize*.86,tileSize*.86,tileSize*.19);ctx.fill();
-      ctx.strokeStyle=l;ctx.lineWidth=Math.max(1.5,tileSize*.045);ctx.stroke();
-      ctx.globalAlpha=.82;ctx.strokeStyle=th.line||'#ffffff';ctx.lineWidth=Math.max(1,tileSize*.025);
-      ctx.beginPath();ctx.moveTo(x-tileSize*.27,y-tileSize*.2);ctx.lineTo(x-tileSize*.05,y-tileSize*.02);ctx.lineTo(x+tileSize*.04,y-tileSize*.27);ctx.moveTo(x-tileSize*.05,y-tileSize*.02);ctx.lineTo(x+tileSize*.25,y+tileSize*.23);ctx.moveTo(x+tileSize*.04,y-tileSize*.27);ctx.lineTo(x+tileSize*.27,y-tileSize*.1);ctx.stroke();
-      ctx.fillStyle='#ffffff';ctx.shadowColor=a;ctx.shadowBlur=tileSize*.16;ctx.font=`bold ${(tileSize*.34)|0}px sans-serif`;ctx.fillText('✣',x,y+tileSize*.06);ctx.restore();
+      ctx.strokeStyle=l;ctx.lineWidth=Math.max(1.5,tileSize*.04);ctx.stroke();
+      ctx.globalAlpha=.58;ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1,tileSize*.025);
+      ctx.beginPath();ctx.moveTo(x-tileSize*.22,y);ctx.lineTo(x+tileSize*.22,y);ctx.moveTo(x,y-tileSize*.22);ctx.lineTo(x,y+tileSize*.22);ctx.stroke();
+      ctx.restore();
     }
     // Theme-material wall segments: rounded inset bars read as part of the tile board.
     const wallColor = th.accent || '#f59e0b';
@@ -1281,8 +1340,8 @@
     for (const e of levelData.walls) {
       const a=(e/1024)|0,b=e%1024,x=(levelData.cellX[a]+levelData.cellX[b])/2,y=(levelData.cellY[a]+levelData.cellY[b])/2;
       const horizontal=b-a===1, dx=horizontal?tileSize*.40:tileSize*.105, dy=horizontal?tileSize*.105:tileSize*.40;
-      const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);g.addColorStop(0,th.line||'#fff');g.addColorStop(.35,wallColor);g.addColorStop(1,th.tileOff||wallColor);
-      ctx.shadowColor=wallColor;ctx.shadowBlur=tileSize*.10;ctx.fillStyle=g;
+      const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);g.addColorStop(0,wallColor);g.addColorStop(1,th.tileOff||wallColor);
+      ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=tileSize*.035;ctx.fillStyle=g;
       roundRectPath(ctx,x-dx,y-dy,dx*2,dy*2,Math.max(2,tileSize*.06));ctx.fill();
       ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.42)';ctx.lineWidth=Math.max(1,tileSize*.018);
       ctx.beginPath();if(horizontal){ctx.moveTo(x-dx*.62,y);ctx.lineTo(x+dx*.62,y);}else{ctx.moveTo(x,y-dy*.62);ctx.lineTo(x,y+dy*.62);}ctx.stroke();
@@ -1292,13 +1351,14 @@
     // a soft inset plate, a theme-colored rim, and a readable high-contrast glyph.
     const specialFill = th.tileOn || th.accent, specialRim = th.line || '#ffffff';
     const specialPlate = v => {
-      const x=levelData.cellX[v], y=levelData.cellY[v], z=tileSize*.34;ctx.save();
-      const plate=ctx.createLinearGradient(x-z,y-z,x+z,y+z);
-      plate.addColorStop(0,th.accent||th.tileOn);plate.addColorStop(.46,th.tileOff);plate.addColorStop(1,th.bg||th.tileOff);
-      ctx.fillStyle=plate;ctx.globalAlpha=.98;roundRectPath(ctx,x-z,y-z,tileSize*.68,tileSize*.68,tileSize*.13);ctx.fill();
-      ctx.globalAlpha=.34;ctx.strokeStyle=th.line||'#fff';ctx.lineWidth=Math.max(1,tileSize*.022);
-      ctx.beginPath();ctx.moveTo(x-z*.72,y-z*.25);ctx.lineTo(x+z*.68,y-z*.25);ctx.moveTo(x-z*.5,y+z*.42);ctx.lineTo(x+z*.5,y+z*.42);ctx.moveTo(x-z*.28,y-z*.72);ctx.lineTo(x-z*.28,y+z*.72);ctx.stroke();
-      ctx.globalAlpha=1;ctx.strokeStyle=specialRim;ctx.lineWidth=Math.max(1.2,tileSize*.035);roundRectPath(ctx,x-z,y-z,tileSize*.68,tileSize*.68,tileSize*.13);ctx.stroke();ctx.restore();
+      const x=levelData.cellX[v], y=levelData.cellY[v], z=tileSize*.34;
+      ctx.save();
+      ctx.fillStyle=th.tileOn || th.accent;
+      roundRectPath(ctx,x-z,y-z,tileSize*.68,tileSize*.68,tileSize*.14);ctx.fill();
+      ctx.strokeStyle=th.line||'#fff';ctx.globalAlpha=.82;
+      ctx.lineWidth=Math.max(1.2,tileSize*.035);
+      roundRectPath(ctx,x-z,y-z,tileSize*.68,tileSize*.68,tileSize*.14);ctx.stroke();
+      ctx.restore();
     };
     const mark = (v, t, angle) => { if(v<0 || v>=G.rank.length)return; specialPlate(v);ctx.save();ctx.translate(levelData.cellX[v],levelData.cellY[v]);ctx.rotate(angle || 0);ctx.fillText(t,0,0);ctx.restore(); };
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`900 ${(tileSize*.48)|0}px sans-serif`;ctx.fillStyle=specialRim;
@@ -1453,16 +1513,36 @@
   document.getElementById('btnDaily').addEventListener('click', () => { homeScreen.classList.add('hidden'); loadLevel(1, true); });
   document.getElementById('btnNext').addEventListener('click', () => {
     const winModal = document.getElementById('winModal');
-    if (!isWon) return;
-    if (state.currentLevel >= MAX_LEVELS) {
-      winModal.classList.remove('open'); pikoSay('5000 seviyenin tamamını bitirdin! Muhteşem bir yolculuktu.', 7000); return;
+    // The modal itself is the authoritative success state as well as isWon.
+    // This avoids a stale flag preventing progression after an animation/replay.
+    if (!isWon && !winModal.classList.contains('open')) return;
+    const current = Math.max(1, Number(state.currentLevel || 1));
+    if (current >= MAX_LEVELS) {
+      winModal.classList.remove('open');
+      pikoSay('5000 seviyenin tamamını bitirdin! Muhteşem bir yolculuktu.', 7000);
+      return;
     }
-    const nextLevel = Math.min(MAX_LEVELS, Number(state.currentLevel || 1) + 1);
+    const nextLevel = Math.min(MAX_LEVELS, current + 1);
+    const btn = document.getElementById('btnNext');
+    btn.disabled = true;
     winModal.classList.remove('open');
     pikoDock.classList.add('hidden'); pikoHelp.classList.remove('hidden');
-    state.currentLevel = nextLevel; state.maxUnlocked = Math.max(state.maxUnlocked || 1, nextLevel);
-    state.saved = null; saveState(); syncHomeStats();
-    loadLevel(nextLevel, false);
+    state.currentLevel = nextLevel;
+    state.maxUnlocked = Math.max(Number(state.maxUnlocked || 1), nextLevel);
+    state.saved = null;
+    saveState(); syncHomeStats();
+    try {
+      loadLevel(nextLevel, false);
+      // Explicitly dismiss any stale overlays and return to the live board.
+      winModal.classList.remove('open');
+      document.getElementById('homeScreen').classList.add('hidden');
+      pikoDock.classList.add('hidden');
+    } catch (err) {
+      console.error('ZenPath next-level load failed:', err);
+      pikoSay('Sonraki bölüm yüklenemedi. Tekrar deneyelim.', 5000);
+    } finally {
+      setTimeout(() => { btn.disabled = false; }, 350);
+    }
   });
   document.getElementById('btnReplay').addEventListener('click', () => { document.getElementById('winModal').classList.remove('open'); replayActive = true; replayIdx = 1; replayAcc = 0; });
   function spendHint() {
