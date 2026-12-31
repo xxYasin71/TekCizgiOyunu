@@ -37,3 +37,9 @@ This is a partial implementation, not the complete redesign originally requested
 
 ## 14.2 sandık odası ve duvar
 Tam ekran animasyonlu sandık açma deneyimi ve kenar yönü belirginleştirilmiş turuncu duvar çizimi eklendi. Ayrıntılar ve test sınırları için `UPDATE_14_2.md`.
+
+## v14.7 Royal Reliquary sandığı
+- Önceki SVG/CSS sandık çizimi yerine projeye yeni, yüksek detaylı 3D Royal Reliquary sandık görseli eklendi.
+- Kapak ve gövde aynı görselin hizalı ayrı katmanları olarak işlendi; açılışta kapak bağımsız kalkar.
+- Sıradan, Nadir, Epik ve Efsanevi nadirliklerinde ayrı materyal tonlamaları ve ışık renkleri uygulanır.
+- Dokunuş, nadirlik yükseltme ve açılış animasyonları mevcut ödül/Envanter mantığı korunarak güncellendi.

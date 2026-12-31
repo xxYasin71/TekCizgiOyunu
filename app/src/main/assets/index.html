@@ -502,6 +502,18 @@
 @keyframes luckyChestOpen{0%{transform:translateY(0) scale(1) rotate(0)}35%{transform:translateY(-18px) scale(1.13) rotate(-3deg)}70%{transform:translateY(-8px) scale(1.2) rotate(3deg)}100%{transform:translateY(-12px) scale(1.16)}}
 @media(max-height:690px){.lucky-chest-scene{height:220px}.lucky-chest-art{height:220px}}
 
+/* v14.6: new Royal Reliquary chest silhouette — vaulted crown lid, octagonal body and enamel crest. */
+.lucky-chest-art-v2{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 13px 10px #0008)}
+.lucky-chest-art-v2 .lucky-chest-lid{transform-box:view-box;transform-origin:190px 145px;transition:transform .78s cubic-bezier(.16,.78,.2,1)}
+.lucky-chest-art-v2 .lucky-chest-inner-light{mix-blend-mode:screen}
+.chest-screen.rarity-1 .lucky-chest-art-v2{filter:drop-shadow(0 0 12px #eaf4ff88) drop-shadow(0 13px 10px #0008)}
+.chest-screen.rarity-2 .lucky-chest-art-v2{filter:sepia(.08) saturate(1.28) drop-shadow(0 0 18px #ffad55) drop-shadow(0 13px 10px #0008)}
+.chest-screen.rarity-3 .lucky-chest-art-v2{filter:hue-rotate(24deg) saturate(1.25) drop-shadow(0 0 22px #bd8aff) drop-shadow(0 13px 10px #0008)}
+.chest-screen.rarity-4 .lucky-chest-art-v2{filter:hue-rotate(118deg) saturate(1.16) drop-shadow(0 0 27px #e9ffff) drop-shadow(0 13px 10px #0008)}
+.chest-screen.opening .lucky-chest-art-v2 .lucky-chest-lid{transform:translate(-4px,-52px) rotate(-31deg)}
+.chest-screen.opening .lucky-chest-art-v2 .lucky-chest-inner-light{opacity:1;animation:chestInnerPulse .9s ease-out both}
+@keyframes royalChestReveal{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-22px) scale(1.1) rotate(-2deg)}70%{transform:translateY(-12px) scale(1.16) rotate(2deg)}100%{transform:translateY(-14px) scale(1.14)}}
+.chest-screen.opening .lucky-chest-art-v2{animation:royalChestReveal .95s cubic-bezier(.16,.78,.2,1) forwards}
 /* v14.5.1: cinematic lid opening and lightweight chest-room entrance */
 #chestModal.open .chest-screen{animation:chestRoomEnter .42s cubic-bezier(.2,.75,.25,1) both}
 @keyframes chestRoomEnter{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
@@ -515,6 +527,38 @@
 #chestModal.open .chest-screen:before,#chestModal.open .chest-screen:after{animation:none}
 .chest-particle{box-shadow:0 0 5px var(--particle-color)}
 @media(prefers-reduced-motion:reduce){#chestModal.open .chest-screen,.lucky-chest-lid,.lucky-chest-inner-light{animation:none!important;transition:none!important}}
+
+/* Final v14.6 overrides: keep the new crown-vault lid animation above legacy chest rules. */
+.chest-screen.opening .chest-3d-scene .lucky-chest-art-v2{animation:royalChestReveal .95s cubic-bezier(.16,.78,.2,1) forwards}
+.chest-screen.opening .chest-3d-scene .lucky-chest-art-v2 .lucky-chest-lid{transform:translate(-4px,-52px) rotate(-31deg)}
+
+/* v14.7 — original rendered Royal Reliquary artwork; split lid layer for opening animation. */
+.chest-3d-scene.lucky-chest-scene{width:min(86vw,340px);height:min(42vh,300px);min-height:235px;display:grid;place-items:center;perspective:1050px;transform-style:preserve-3d}
+.chest-3d-scene .chest-3d-shadow{display:none}
+.royal-chest-render{position:relative;width:100%;height:100%;isolation:isolate;transform-style:preserve-3d;filter:drop-shadow(0 20px 17px #0009)}
+.royal-chest-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:inset(47% 0 0 0);user-select:none;-webkit-user-drag:none}
+.royal-chest-lid-layer{position:absolute;inset:0;clip-path:inset(0 0 53% 0);transform-origin:50% 47%;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.16,.78,.2,1);backface-visibility:visible}
+.royal-chest-lid-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.royal-chest-opening-glow{position:absolute;left:18%;right:18%;top:24%;height:38%;border-radius:50%;background:radial-gradient(ellipse,#fff 0%,var(--chest-main) 22%,transparent 72%);opacity:0;filter:blur(14px);pointer-events:none;transition:opacity .25s}
+.chest-screen.rarity-1 .royal-chest-render img{filter:grayscale(.58) brightness(1.2) saturate(.48)}
+.chest-screen.rarity-2 .royal-chest-render img{filter:sepia(.38) saturate(1.55) hue-rotate(-18deg) brightness(1.08)}
+.chest-screen.rarity-3 .royal-chest-render img{filter:hue-rotate(55deg) saturate(1.32) brightness(1.04)}
+.chest-screen.rarity-4 .royal-chest-render img{filter:hue-rotate(150deg) saturate(.78) brightness(1.2)}
+.chest-screen.rarity-1 .royal-chest-render{filter:drop-shadow(0 0 12px #eaf4ff77) drop-shadow(0 20px 17px #0009)}
+.chest-screen.rarity-2 .royal-chest-render{filter:drop-shadow(0 0 18px #ffad5599) drop-shadow(0 20px 17px #0009)}
+.chest-screen.rarity-3 .royal-chest-render{filter:drop-shadow(0 0 22px #bd8affaa) drop-shadow(0 20px 17px #0009)}
+.chest-screen.rarity-4 .royal-chest-render{filter:drop-shadow(0 0 27px #e9ffffcc) drop-shadow(0 20px 17px #0009)}
+.chest-screen.opening .royal-chest-lid-layer{transform:translate3d(-3px,-35px,28px) rotateX(-68deg) scale(.94)}
+.chest-screen.opening .royal-chest-opening-glow{opacity:.92;animation:royalChestLight .95s ease-out both}
+#chestTapTarget.tap-bounce .royal-chest-render{animation:royalChestHit .5s cubic-bezier(.2,.8,.3,1)}
+#chestTapTarget.rarity-rise .royal-chest-render{animation:royalChestUpgrade .82s cubic-bezier(.18,.8,.2,1)}
+.chest-screen.opening .royal-chest-render{animation:royalChestOpen .95s cubic-bezier(.16,.78,.2,1) forwards}
+@keyframes royalChestHit{0%,100%{transform:translateY(0) rotate(0) scale(1)}24%{transform:translateY(-24px) rotate(-4deg) scale(1.07)}54%{transform:translateY(3px) rotate(3deg) scale(.98)}78%{transform:translateY(-7px) rotate(-1deg)} }
+@keyframes royalChestUpgrade{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-36px) scale(1.14) rotate(4deg)}65%{transform:translateY(-10px) scale(1.08) rotate(-3deg)}100%{transform:translateY(0) scale(1)}}
+@keyframes royalChestOpen{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-20px) scale(1.1) rotate(-2deg)}72%{transform:translateY(-12px) scale(1.14) rotate(2deg)}100%{transform:translateY(-10px) scale(1.12)}}
+@keyframes royalChestLight{0%{opacity:0;transform:scale(.55)}32%{opacity:1;transform:scale(1.18)}100%{opacity:.28;transform:scale(1.35)}}
+@media(max-height:690px){.chest-3d-scene.lucky-chest-scene{height:220px;min-height:205px}.royal-chest-render{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){.royal-chest-lid-layer,.royal-chest-opening-glow{transition:none!important}}
 
 </style>
 </head>
@@ -661,40 +705,11 @@
     <button class="chest-tap-target" id="chestTapTarget" type="button" aria-label="Sandığa dokun">
       <div class="chest-3d-scene lucky-chest-scene" role="img" aria-label="ZenPath özel tasarım üç boyutlu şanslı hazine sandığı">
         <div class="chest-3d-shadow"></div><div class="chest-ground-glow"></div>
-        <svg class="lucky-chest-art" viewBox="0 0 360 280" aria-hidden="true">
-          <defs>
-            <linearGradient id="lcWood" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffdc91"/><stop offset=".42" stop-color="#c87935"/><stop offset="1" stop-color="#542b22"/></linearGradient>
-            <linearGradient id="lcSide" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#9b5429"/><stop offset="1" stop-color="#321c20"/></linearGradient>
-            <linearGradient id="lcGold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff4c7"/><stop offset=".28" stop-color="#e9bd62"/><stop offset=".62" stop-color="#a76a2c"/><stop offset="1" stop-color="#5d351f"/></linearGradient>
-            <linearGradient id="lcLid" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffe8ae"/><stop offset=".45" stop-color="#c9823d"/><stop offset="1" stop-color="#67321f"/></linearGradient>
-            <radialGradient id="lcGem"><stop stop-color="#fff"/><stop offset=".3" stop-color="#bffff5"/><stop offset="1" stop-color="#4d9eae"/></radialGradient>
-            <filter id="lcGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <ellipse cx="180" cy="245" rx="132" ry="19" fill="#000" opacity=".35"/>
-          <path d="M66 125 112 91 291 105 317 132 317 218 270 245 83 228 51 204Z" fill="url(#lcSide)" stroke="#39201d" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M66 125 112 91 291 105 317 132 270 157 83 149Z" fill="#e4a85b" stroke="#55301f" stroke-width="7"/>
-          <path d="M83 149 270 157 270 245 83 228Z" fill="url(#lcWood)" stroke="#48251c" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M270 157 317 132 317 218 270 245Z" fill="url(#lcSide)" stroke="#48251c" stroke-width="7"/>
-          <path d="M101 163 101 217 M119 160 119 222 M244 165 244 237" stroke="#6a351f" stroke-width="5" opacity=".55"/>
-          <path d="M82 154 270 162 270 179 82 171Z M82 213 270 229 270 244 82 228Z" fill="url(#lcGold)" stroke="#55351f" stroke-width="4"/>
-          <ellipse class="lucky-chest-inner-light" cx="185" cy="139" rx="92" ry="38" fill="#fff4c2" opacity="0"/>
-          <g class="lucky-chest-lid" id="luckyChestLid">
-            <path d="M95 116 115 83 Q181 42 280 89 L305 122 270 155 83 147Z" fill="url(#lcLid)" stroke="#48251c" stroke-width="9" stroke-linejoin="round"/>
-            <path d="M115 83 Q181 42 280 89 L305 122 Q210 106 95 116Z" fill="#f6c875" stroke="#6a3b22" stroke-width="5"/>
-            <path d="M95 116 Q194 103 305 122 L270 155 83 147Z" fill="url(#lcLid)" stroke="#5a301e" stroke-width="5"/>
-            <path d="M116 91 Q185 59 277 96" fill="none" stroke="#fff1c5" stroke-width="7" stroke-linecap="round" opacity=".72"/>
-            <path d="M103 116 113 92 128 96 119 121Z M278 97 292 103 304 124 289 128Z" fill="url(#lcGold)" stroke="#684323" stroke-width="4"/>
-            <path d="M168 110 181 85 197 87 207 115Z" fill="url(#lcGold)" stroke="#59351f" stroke-width="5"/>
-            <path d="M188 65 198 82 188 99 178 82Z" fill="url(#lcGem)" stroke="#fff" stroke-width="3" filter="url(#lcGlow)"/>
-          </g>
-          <path d="M173 115 207 115 207 237 190 242 173 236Z" fill="url(#lcGold)" stroke="#59351f" stroke-width="5"/>
-          <path d="M174 125 201 126 201 166 174 165Z" fill="#68401f" stroke="#f9df9b" stroke-width="4"/>
-          <path d="M181 135 Q187 126 194 135 L194 151 Q188 160 181 151Z" fill="#39251d"/>
-          <path d="M187 145 187 155" stroke="#fff0bd" stroke-width="3"/>
-          <path d="M91 160 105 162 M251 168 264 169 M91 211 105 213 M251 222 264 223" stroke="#fff0bf" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="76" cy="139" r="6" fill="#fff0ba" stroke="#6b4328" stroke-width="3"/><circle cx="280" cy="150" r="6" fill="#fff0ba" stroke="#6b4328" stroke-width="3"/>
-          <path d="M53 190 62 194 M292 203 305 196" stroke="#f8d68b" stroke-width="5" stroke-linecap="round"/>
-        </svg>
+        <div class="royal-chest-render" aria-hidden="true">
+          <img class="royal-chest-base" src="royal-reliquary-chest.png" alt="" draggable="false">
+          <div class="royal-chest-lid-layer"><img src="royal-reliquary-chest.png" alt="" draggable="false"></div>
+          <div class="royal-chest-opening-glow"></div>
+        </div>
       </div>
       <span class="chest-tap-hint" id="chestTapHint">DOKUN VE ŞANSINI DENE</span>
     </button>
